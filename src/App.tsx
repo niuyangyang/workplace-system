@@ -67,7 +67,7 @@ export default function App() {
     <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* 门户顶部导航：待办事项 / 通知公告 / 使用手册 */}
+        {/* 门户顶部导航：待办事项 / 通知公告（使用手册入口已隐藏，路由保留可直达） */}
         <Route path="/todos" element={<TodoCenter />} />
         <Route path="/notices" element={<NoticeCenter />} />
         <Route path="/manual" element={<Manual />} />
