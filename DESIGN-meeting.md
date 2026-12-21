@@ -59,3 +59,41 @@
 1. 品牌 focus 环（teal）2. 多层染色阴影（面板）3. 按钮内高光 + :active 按压
 4. 签名交互：格子 hover 时间揭示 5. ::selection teal 定制 6. 面板内细滚动条
 7. 编辑细节：hairline + 12px/600 区块标签
+
+---
+
+# v2 · Flat Design 迁移（2026-12-18，来源 ui-ux-pro-max skill）
+
+> 用户安装 `ui-ux-pro-max`（nextlevelbuilder/ui-ux-pro-max-skill，MIT）后要求重新设计。
+> 生成命令：`search.py "productivity tool enterprise internal scheduling resource dashboard flat minimal" --design-system`
+> （首次查询被 "booking" 带偏到 Hotel/Hospitality 语料，按该 skill 的 Query Contract 用窄查询重试后命中。）
+> 数据已持久化：`design-system/meeting-booking/MASTER.md`（覆盖了错误的首版）。
+
+## 1. 生成的方向（与 v1 的一致性）
+- **Style**: Flat Design（Best For: Web apps, dashboards, corporate）——性能成本 low、无障碍风险 low
+- **Product**: Productivity Tool → Primary: Flat Design + Micro-interactions; Secondary: Minimalism & Swiss Style
+- **Colors**: Teal focus + action orange
+- **Typography**: Inter / Inter（Minimal Swiss；Best For: dashboards, admin panels, enterprise apps）
+- **Effects**: 无渐变/阴影；hover 用色彩/透明度变化；150–200ms ease
+- **AVOID**: 复杂 onboarding、性能慢、Poor photos + Complex booking
+
+## 2. v2 Token 映射（v1 → v2）
+| 角色 | v1 | v2 |
+|---|---|---|
+| 主色（选中/强调） | teal `#0fb5a0` | `#0D9488` |
+| 主色 hover | `#0da392` | `#0F766E` |
+| 行动 CTA（预订/提交） | teal | **橙 `#EA580C`**，hover `#C2410C` |
+| 画布/浅 teal 底 | `#eafaf7` | `#F0FDFA` |
+| 浅 teal 描边 | `#cdeee8` | `#A9DFD8` |
+| 卡片描边 | 阴影 | `1px solid #DCE8E6`（无阴影） |
+| 字体 | 系统栈 | `Inter, 系统栈`（无 webfont，本地缺失自动回退） |
+
+## 3. Flat 规则（v2 新增禁令）
+- 禁：box-shadow（状态角标、卡片、面板、CTA 全部去阴影；仅保留 focus ring 与 disabled none）
+- hover：只改 border-color / background（150–200ms），禁 translateY 位移 + 阴影组合
+- 卡片/面板：1px 描边替代阴影层级；选中态仍用 teal 环（inset ring）
+- 状态色（绿/橙/红语义）与 RSVP 色不变
+
+## 4. 落地范围
+- `meeting.css`（列表卡片画廊）+ `meetingDetail.css`（预约详情页）全量迁移
+- TSX 未动（数据层 STATUS_META / RSVP 语义色保留）

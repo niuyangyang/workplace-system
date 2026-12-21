@@ -37,7 +37,7 @@ const columns = [
     key: 'action',
     width: 100,
     render: () => (
-      <Button type="link" size="small" style={{ color: '#C8161E', padding: 0 }}>
+      <Button type="link" size="small" style={{ color: '#1f4bc1', padding: 0 }}>
         处理
       </Button>
     ),

@@ -60,7 +60,7 @@
   content: '';
   width: 3px;
   height: 13px;
-  background: #3b5bff;
+  background: #1f4bc1;
   border-radius: 2px;
 }
 .dw-upload-tips-list {
@@ -157,7 +157,7 @@
   padding-left: 22px;
 }
 .dw-tree-node:hover {
-  background: rgba(59, 91, 255, 0.06);
+  background: rgba(31, 75, 193, 0.06);
 }
 .dw-tree-title {
   font-size: 13.5px;
@@ -217,7 +217,7 @@
 .dw-sec-title-ro.lv1 {
   font-size: 15px;
   padding-left: 12px;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
 }
 .dw-sec-content-ro {
   margin: 0;
@@ -240,11 +240,11 @@
 }
 .dw-sec-title:focus {
   box-shadow: none !important;
-  border-bottom-color: #3b5bff !important;
+  border-bottom-color: #1f4bc1 !important;
 }
 .dw-sec-content:focus {
   box-shadow: none !important;
-  border-color: #3b5bff !important;
+  border-color: #1f4bc1 !important;
 }
 
 /* 步骤4：预览（居中，段落首行缩进） */
@@ -303,7 +303,7 @@
 .dw-psec.lv1 .dw-psec-title {
   font-size: 16px;
   padding-left: 14px;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
 }
 .dw-psec-content {
   margin: 0;

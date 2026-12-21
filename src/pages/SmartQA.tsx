@@ -89,6 +89,18 @@ const INITIAL_SESSIONS: Session[] = [
     messages: [
       { role: 'user', text: '这 5 个需求帮我排优先级，本期只能做 3 个：退款原因标签、客服工单合并、订单改地址、社区晒单、积分商城。' },
       { role: 'assistant', text: BUILD_ANSWER, refs: 12 },
+      { role: 'user', text: '如果老板坚持要上社区晒单，怎么把风险降到最低？' },
+      {
+        role: 'assistant',
+        text: `可以上，但按「最小验证」而不是「完整功能」来做：
+
+- **砍掉激励**：先不做积分和排名，只保留「晒单 + 浏览」，避免为了拉动发布量而扭曲内容质量。
+- **设边界**：本期只在一个品类灰度，日曝光上限 500，观察 1 周。
+- **定判定线**：7 天内晒单率低于 3% 或人均浏览时长低于 20 秒，就下线，不再投入。
+
+把它定位成「一次假设验证」而不是「一个功能上线」，评审也好交代。`,
+        refs: 4,
+      },
     ],
   },
   {
@@ -109,6 +121,18 @@ const INITIAL_SESSIONS: Session[] = [
 
 把这几张拆分表拉出来，基本能锁定是「量」的问题还是「产品」的问题。`,
         refs: 8,
+      },
+      { role: 'user', text: '拆完发现是投放渠道 A 放量了，但老板说不能停投放，怎么办？' },
+      {
+        role: 'assistant',
+        text: `不停投放，就把「渠道 A 单独看」：
+
+- **分层口径**：把 A 渠道用户从大盘留存里单列，报表同时展示「含 A / 不含 A」两条线，避免大盘指标失去解释力。
+- **区分质量**：看 A 渠道的次留和 7 留曲线形状——如果发现是「首日就流失」而非「逐步流失」，说明是流量匹配问题，不是产品问题。
+- **产品兜底**：给 A 渠道用户单独配一版首启引导，在首次进入时先问一句意图，把无关用户引到对应入口。
+
+这样既不砍量，也能证明大盘下跌不是产品变差造成的。`,
+        refs: 6,
       },
     ],
   },
@@ -144,6 +168,19 @@ const INITIAL_SESSIONS: Session[] = [
 - 上线后 2 周看板：签到率、人均签到天数、7 日留存变化。`,
         refs: 9,
       },
+      { role: 'user', text: '补签规则怎么写才不会被薅羊毛？' },
+      {
+        role: 'assistant',
+        text: `补签的本质是「给断签一个补救成本」，别做成免费核销：
+
+- **限次**：每月最多 2 次，且只能补最近 3 天内的缺签。
+- **收费**：用积分或看激励视频兑换，不用现金；成本要低于连续签到获得的奖励，否则精算用户会故意断签再补。
+- **不计入连签**：补签只补当天奖励，不恢复连续天数，避免刷满整月。
+- **风控**：同设备多账号补签直接拦截，异常频率走人工审核。
+
+验收时专门让测试用「故意断签 3 天再补」的路径跑一遍，看是否还能拿到连签大奖。`,
+        refs: 5,
+      },
     ],
   },
   {
@@ -151,6 +188,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: 'B 端权限体系怎么设计',
     group: '昨天',
     messages: [
+      { role: 'user', text: '我们在做 B 端后台，权限体系应该怎么设计？功能和数据权限总混在一起。' },
       {
         role: 'assistant',
         text: `B 端权限建议拆成三层，别混在一起做：
@@ -161,6 +199,18 @@ const INITIAL_SESSIONS: Session[] = [
 
 落地建议：权限点用「资源:动作」命名（order:read、order:export），角色只做权限点的集合，不要给角色写死业务逻辑。数据权限单独做一套规则表，跟着组织架构变动自动继承，否则每次组织调整都要手工改一遍。`,
         refs: 6,
+      },
+      { role: 'user', text: '角色越来越多，怎么避免配权值越配越乱？' },
+      {
+        role: 'assistant',
+        text: `给角色做「收敛」而不是一直新增：
+
+- **基础角色只留 3 到 5 个**：管理员、编辑、只读、审批人，其余都靠权限点差异表达。
+- **临时权限走有效期**：给某人的额外权限带起止时间，到期自动回收，避免历史遗留。
+- **每季度做一次权限审计**：导出「角色 → 权限点 → 用户」清单，让业务方确认哪些还有效，删掉没人用的角色。
+
+一个判断标准：如果新角色和已有角色只差一两个权限点，就应该复用而不是新建。`,
+        refs: 4,
       },
     ],
   },
@@ -182,6 +232,18 @@ const INITIAL_SESSIONS: Session[] = [
 提醒一点：不要在实验中途看显著性就停，容易假阳性；预先定好观察周期和判定规则。`,
         refs: 7,
       },
+      { role: 'user', text: '日活只有 5000，凑不够 3.2 万样本怎么办？' },
+      {
+        role: 'assistant',
+        text: `三个方向选一个：
+
+- **降低敏感度**：把最小可检测提升从 2 个点放宽到 4 个点，样本量会大幅下降，但只能验证「大改动」。
+- **换指标**：用更靠上的中间指标（如「引导页下一步点击率」）做主判定，它的基线更高、方差更小，所需样本更少；转化作为辅助观察。
+- **延长周期**：5000 日活、全量分流跑 14 天约 7 万 UV，够用；但要避开节假日等异常时段。
+
+不建议的做法：凑不够就按单次访问看结果——同一用户多次进组会破坏独立性，结论不可信。`,
+        refs: 5,
+      },
     ],
   },
   {
@@ -189,6 +251,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '竞品拆解：飞书 vs 钉钉',
     group: '7 天内',
     messages: [
+      { role: 'user', text: '领导让我拆解飞书和钉钉，输出一份能指导我们产品的竞品分析，怎么做？' },
       {
         role: 'assistant',
         text: `按四个维度拆，最后落到「哪些能抄、哪些不能抄」：
@@ -201,6 +264,19 @@ const INITIAL_SESSIONS: Session[] = [
 可借鉴：把高频任务做成「一个入口直达」。不可照抄：对方的组织关系链优势，我们没有。`,
         refs: 11,
       },
+      { role: 'user', text: '结论怎么写才不像功能罗列？' },
+      {
+        role: 'assistant',
+        text: `把结论写成「三个判断 + 一个动作」：
+
+- **判断一**：我们用户更接近哪一类（知识型还是执行型），决定整体信息密度和入口策略。
+- **判断二**：竞品的核心壁垒是关系链还是内容资产，我们有没有对应筹码；没有就别从那个方向切。
+- **判断三**：哪些体验差异是目标用户真正在意的，哪些只是设计师偏好。
+- **动作**：本期只借鉴一条最短路径设计，下个季度验证后再决定要不要跟。
+
+竞品分析的价值不在「他们有什么」，而在「我们因此不做什么」。`,
+        refs: 6,
+      },
     ],
   },
   {
@@ -208,6 +284,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '用户访谈提纲（Mom Test）',
     group: '7 天内',
     messages: [
+      { role: 'user', text: '下周要访谈几个目标用户，帮我按 Mom Test 写一份提纲。' },
       {
         role: 'assistant',
         text: `访谈的核心是问「过去做了什么」，不要问「你以后会不会用」。可以按这组问题走：
@@ -222,6 +299,18 @@ const INITIAL_SESSIONS: Session[] = [
 收尾别问「你觉得这个功能怎么样」，改问「你身边还有谁也有这个问题，能帮我引荐吗」。`,
         refs: 5,
       },
+      { role: 'user', text: '用户一直说「挺好的」「挺方便」，怎么挖到真实信号？' },
+      {
+        role: 'assistant',
+        text: `「挺好的」是社交客套，不是需求信号。三个追法：
+
+- **追问具体事件**：「挺好的」→「上一次用是什么时候？当时卡在哪一步？」把抽象评价拉回具体行为。
+- **问付出而非感受**：「你为这件事花过多少钱、加过多少次班？」真实成本比主观评价可靠。
+- **问替代方案**：「如果明天没这个工具，你打算怎么办？」答不上来的，说明问题不够痛。
+
+还有个反向技巧：故意说「我们可能不做这个功能了」，看对方是否追问上线时间——愿意追问的才是真需求。`,
+        refs: 4,
+      },
     ],
   },
   {
@@ -229,6 +318,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '埋点方案：下单转化漏斗',
     group: '7 天内',
     messages: [
+      { role: 'user', text: '帮我设计下单转化漏斗的埋点方案。' },
       {
         role: 'assistant',
         text: `漏斗埋点建议按「页面 + 动作 + 结果」三层命名，避免后期对不上数据：
@@ -240,6 +330,18 @@ const INITIAL_SESSIONS: Session[] = [
 每个事件统一带 user_id、session_id、page_from、device、ab_group、version 六个公共字段。验收时按「同一 session 能否串起完整链路」自测一遍，比看文档靠谱。`,
         refs: 10,
       },
+      { role: 'user', text: '研发说公共字段太多，想砍掉几个，哪些不能砍？' },
+      {
+        role: 'assistant',
+        text: `有三个绝对不能砍：
+
+- **session_id**：没有它就无法串漏斗，只能看孤立事件，整个方案作废。
+- **user_id**：算转化率和去重的基础，缺了就无法区分「一个人点了 10 次」和「10 个人各点 1 次」。
+- **version**：上线后对比新旧版本效果全靠它，事后补不回来。
+
+可以砍的是 page_from（能从事件序列反推）和 device（可以从 UA 解析）。跟研发谈的时候说清楚：这三个是「不可补采」字段，砍掉等于永久失去这块数据。`,
+        refs: 5,
+      },
     ],
   },
   {
@@ -247,6 +349,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: 'Q4 版本路线图排期',
     group: '7 天内',
     messages: [
+      { role: 'user', text: '帮我做一版 Q4 的版本路线图。' },
       {
         role: 'assistant',
         text: `排路线图先定「本季度只证明一件事」，再谈功能清单：
@@ -259,6 +362,18 @@ const INITIAL_SESSIONS: Session[] = [
 评审时带上「如果只能做一半，砍哪一半」，团队对优先级的判断会清楚很多。`,
         refs: 4,
       },
+      { role: 'user', text: '中途插进来一个老板要的紧急需求，怎么调整而不打乱节奏？' },
+      {
+        role: 'assistant',
+        text: `别直接加进去，先做一次「等价交换」：
+
+- **明确成本**：告诉老板这个需求要占多少人周，以及从哪个既定里程碑里挪出来。
+- **砍掉等量的支线**：用「不做清单」里的项来换，主线切片尽量不动。
+- **留痕**：把调整写进路线图版本记录，注明是谁在什么时候提的，避免季度末没人认账。
+
+如果对方不愿意砍任何东西，就直说「三条都做的结果是三条都延期」——把取舍摆到台面上，是产品经理的职责。`,
+        refs: 3,
+      },
     ],
   },
   {
@@ -266,6 +381,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '需求评审常见卡点',
     group: '7 天内',
     messages: [
+      { role: 'user', text: '我的需求评审总被打回，常见问题有哪些？' },
       {
         role: 'assistant',
         text: `评审被打回，通常不是方案不够好，而是这几件事没说清：
@@ -279,6 +395,18 @@ const INITIAL_SESSIONS: Session[] = [
 把这五项做成评审清单，会前逐条自查，通过率会明显提升。`,
         refs: 6,
       },
+      { role: 'user', text: '研发总说「这个做不了」，怎么区分真做不了和不想做？' },
+      {
+        role: 'assistant',
+        text: `问三个问题，基本能分辨：
+
+- **「卡在哪」**：能说出具体技术约束（接口不支持、数据量级扛不住）的是真问题；只说「复杂」「麻烦」的多半是估工偏高。
+- **「要多少成本」**：问清楚是实现成本还是排期成本。很多时候不是做不了，是这个迭代塞不进。
+- **「有没有替代方案」**：真做不了的人通常会给替代路径；只否定不提方案，往往是没认真想过。
+
+追问时保持一个姿态：我不是要你让步，我是要把约束写进 PRD。这样对方更愿意说真话。`,
+        refs: 4,
+      },
     ],
   },
   {
@@ -286,6 +414,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: 'DAU/MAU 指标口径定义',
     group: '30 天内',
     messages: [
+      { role: 'user', text: '怎么定义 DAU 和 MAU 的口径？' },
       {
         role: 'assistant',
         text: `口径要先定死，否则每次汇报都要重新吵一遍：
@@ -298,6 +427,18 @@ const INITIAL_SESSIONS: Session[] = [
 落地时把口径写进指标字典，包含：定义、SQL、负责人、更新频率，避免同一指标多个版本。`,
         refs: 3,
       },
+      { role: 'user', text: '运营和业务方算出来的 DAU 跟我们的对不上，怎么对齐？' },
+      {
+        role: 'assistant',
+        text: `对不上通常不是数错了，是三个地方没统一：
+
+- **时间口径**：自然日还是凌晨 5 点切日？跨时区用户算哪天？
+- **去重口径**：按 user_id 还是设备 ID？同一人多设备会被算两次。
+- **有效行为**：对方是不是把「打开 App」也算进去了？我们只算核心动作。
+
+对齐办法：拉同一天的明细，用 user_id 做关联，逐层看差异落在哪一类。把结论写进指标字典并让双方签字——比反复口头解释有效得多。`,
+        refs: 4,
+      },
     ],
   },
   {
@@ -305,6 +446,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '上线复盘：支付故障 40 分钟',
     group: '30 天内',
     messages: [
+      { role: 'user', text: '上周支付故障 40 分钟，帮我组织一份复盘。' },
       {
         role: 'assistant',
         text: `复盘的目标是改系统，不是找人背锅。建议按这个结构写：
@@ -318,6 +460,17 @@ const INITIAL_SESSIONS: Session[] = [
 只写「加强测试意识」这种改进项的复盘，等于没做。`,
         refs: 7,
       },
+      { role: 'user', text: '根因到底写「证书过期」还是写「监控缺失」？' },
+      {
+        role: 'assistant',
+        text: `两个都写，但分成两层：
+
+- **直接原因**：证书过期——解释「这次为什么出问题」，让技术同事知道具体修什么。
+- **系统原因**：没有到期提醒、没有灰度验证、回滚要人工审批——解释「为什么没提前发现、没快速恢复」。
+
+复盘的价值在第二层。只写直接原因，下次换个触发点照样出事；只写系统原因，又显得空泛。两层同时写，才能既落地又治本。`,
+        refs: 5,
+      },
     ],
   },
   {
@@ -325,6 +478,7 @@ const INITIAL_SESSIONS: Session[] = [
     title: '定价方案：按席位 vs 按用量',
     group: '30 天内',
     messages: [
+      { role: 'user', text: '我们的 B 端产品定价，按席位还是按用量好？' },
       {
         role: 'assistant',
         text: `两种模式没有绝对优劣，看你的价值交付方式：
@@ -335,6 +489,18 @@ const INITIAL_SESSIONS: Session[] = [
 
 验证方法：先算「客户价值 / 我们收费」的比值，再看同行的定价锚点。定价不是一次定终身，建议留 2 档可调空间做小范围测试。`,
         refs: 5,
+      },
+      { role: 'user', text: '客户说「太贵了」，怎么判断是真贵还是没感知到价值？' },
+      {
+        role: 'assistant',
+        text: `别急着降价，先问三个问题：
+
+- **对比对象是什么**：「贵」是跟竞品比、跟预算比，还是跟自己上一版比？对象不同，解法完全不同。
+- **用起来了吗**：如果核心功能还没用起来，客户是按「预期价值」付费，自然觉得贵——这属于价值传递问题，降价解决不了。
+- **谁在说贵**：使用方、采购方、老板，三者的价格敏感度完全不同。
+
+把这三个答案拿到手，再决定是调价、调套餐结构，还是补一版价值说明。直接打折最容易，但通常也最伤产品。`,
+        refs: 4,
       },
     ],
   },
@@ -535,7 +701,7 @@ export default function SmartQA() {
       {/* 左侧会话导航 */}
       <aside className="qa-sidebar">
         <div className="qa-side-head">
-          <button type="button" className="qa-brand" onClick={() => navigate('/')} title="返回应用中心">
+          <button type="button" className="qa-brand" onClick={() => navigate('/home')} title="返回应用中心">
             <span className="qa-logo">
               <MessageOutlined />
             </span>
@@ -577,25 +743,9 @@ export default function SmartQA() {
         </div>
 
         <div className="qa-side-foot">
-          <button type="button" className="qa-back" onClick={() => navigate('/')}>
+          <button type="button" className="qa-back" onClick={() => navigate('/home')}>
             <LeftOutlined /> 返回应用中心
           </button>
-          <div className="qa-user">
-            <div className="qa-user-trigger">
-              <Avatar size={30} src={withBase('/avatar.webp')} />
-              <span className="qa-user-name">张明</span>
-            </div>
-            <div className="qa-user-menu">
-              <div className="qa-user-menu-item">
-                <SettingOutlined />
-                <span>账号设置</span>
-              </div>
-              <div className="qa-user-menu-item qa-user-menu-logout">
-                <LogoutOutlined />
-                <span>退出登录</span>
-              </div>
-            </div>
-          </div>
         </div>
       </aside>
 
@@ -615,6 +765,22 @@ export default function SmartQA() {
             <button type="button" className="qa-ico" title="更多">
               <MoreOutlined />
             </button>
+            <div className="qa-user">
+              <div className="qa-user-trigger">
+                <Avatar size={30} src={withBase('/avatar.webp')} />
+                <span className="qa-user-name">张明</span>
+              </div>
+              <div className="qa-user-menu">
+                <div className="qa-user-menu-item">
+                  <SettingOutlined />
+                  <span>账号设置</span>
+                </div>
+                <div className="qa-user-menu-item qa-user-menu-logout">
+                  <LogoutOutlined />
+                  <span>退出登录</span>
+                </div>
+              </div>
+            </div>
           </div>
         </header>
 

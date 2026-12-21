@@ -20,7 +20,7 @@
 
 /* 通知公告：标题链接 */
 .notice-title-link {
-  color: #c8161e;
+  color: #1f4bc1;
   cursor: pointer;
   text-decoration: none;
 }
@@ -53,7 +53,7 @@
 }
 
 .notice-rich strong {
-  color: #c8161e;
+  color: #1f4bc1;
 }
 
 /* 详情抽屉内的附件区：整行可点，点击即下载 */
@@ -93,14 +93,14 @@
 }
 
 .notice-file:hover {
-  border-color: rgba(200, 22, 30, 0.35);
+  border-color: rgba(31, 75, 193, 0.35);
   background: #fff6f6;
 }
 
 .notice-file-icon {
   flex: 0 0 auto;
   font-size: 16px;
-  color: #c8161e;
+  color: #1f4bc1;
 }
 
 .notice-file-name {
@@ -114,7 +114,7 @@
 }
 
 .notice-file:hover .notice-file-name {
-  color: #c8161e;
+  color: #1f4bc1;
 }
 
 .notice-file-size {
@@ -132,7 +132,7 @@
 }
 
 .notice-file:hover .notice-file-dl {
-  color: #c8161e;
+  color: #1f4bc1;
   transform: translateY(1px);
 }
 

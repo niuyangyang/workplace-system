@@ -16,6 +16,7 @@ import {
   LogoutOutlined,
   SearchOutlined,
   PictureOutlined,
+  CheckOutlined,
 } from '@ant-design/icons'
 // 复用脚手架的通用后台布局与专属样式，保证“样式一模一样”
 import './orgCenter.css'
@@ -51,6 +52,7 @@ type Block =
   | { t: 'quote'; v: string }
   | { t: 'code'; v: string }
   | { t: 'table'; head: string[]; rows: string[][] }
+  | { t: 'flow'; flows: FlowSpec[] }
 
 function renderBlock(b: Block, i: number): ReactNode {
   switch (b.t) {
@@ -66,6 +68,8 @@ function renderBlock(b: Block, i: number): ReactNode {
       return <blockquote key={i} className="ws-doc-quote">{b.v}</blockquote>
     case 'code':
       return <pre key={i} className="ws-doc-code"><code>{b.v}</code></pre>
+    case 'flow':
+      return <FlowChart flows={b.flows} key={i} />
     case 'table':
       return (
         <div key={i} className="ws-doc-table-wrap">
@@ -83,6 +87,172 @@ function renderBlock(b: Block, i: number): ReactNode {
       )
   }
 }
+
+type FlowNodeKind = 'start' | 'end' | 'process' | 'decision'
+interface FlowNodeSpec { x: number; y: number; label: string; kind?: FlowNodeKind }
+interface FlowEdgeSpec { d: string; label?: string; lx?: number; ly?: number; dashed?: boolean }
+interface FlowSpec {
+  title: string
+  accent: string
+  lanes: { name: string; color: string }[]
+  nodes: FlowNodeSpec[]
+  edges: FlowEdgeSpec[]
+}
+
+const FLOW_ROW_TOP = [19, 109, 199]
+const FLOW_ROW_H = 74
+
+function FlowNodeShape({ node, accent }: { node: FlowNodeSpec; accent: string }) {
+  const { x, y, label, kind = 'process' } = node
+  if (kind === 'decision') {
+    return (
+      <g>
+        <path d={`M${x} ${y - 28} L${x + 60} ${y} L${x} ${y + 28} L${x - 60} ${y} Z`} fill="#fff" stroke={accent} strokeWidth="1.6" strokeLinejoin="round" />
+        <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="11" fontWeight="500" fill="#1f2733">{label}</text>
+      </g>
+    )
+  }
+  if (kind === 'start' || kind === 'end') {
+    return (
+      <g>
+        <rect x={x - 31} y={y - 16} width="62" height="32" rx="16" fill={accent} fillOpacity="0.1" stroke={accent} strokeWidth="1.4" />
+        <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="11.5" fontWeight="600" fill={accent}>{label}</text>
+      </g>
+    )
+  }
+  return (
+    <g>
+      <rect x={x - 50} y={y - 20} width="100" height="40" rx="8" fill="#fff" stroke={accent} strokeWidth="1.3" />
+      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="11" fill="#1f2733">{label}</text>
+    </g>
+  )
+}
+
+function FlowChart({ flows }: { flows: FlowSpec[] }) {
+  return (
+    <div className="ws-flowchart">
+      {flows.map((flow, fi) => (
+        <div className="ws-flow-item" key={flow.title}>
+          <div className="ws-flow-title">{flow.title}</div>
+          <svg viewBox="0 0 880 290" className="ws-flow-svg" role="img" aria-label={flow.title}>
+            <defs>
+              <marker id={`flow-arrow-${fi}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke={flow.accent} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </marker>
+            </defs>
+            {flow.lanes.map((lane, li) => (
+              <g key={lane.name}>
+                <rect x="10" y={FLOW_ROW_TOP[li]} width="860" height={FLOW_ROW_H} rx="10" fill={li % 2 === 0 ? '#f8fafc' : '#f2f6fc'} />
+                <rect x="16" y={FLOW_ROW_TOP[li] + 24} width="84" height="26" rx="6" fill={lane.color} fillOpacity="0.12" />
+                <text x="58" y={FLOW_ROW_TOP[li] + 37} textAnchor="middle" dominantBaseline="central" fontSize="10.5" fontWeight="600" fill={lane.color}>{lane.name}</text>
+              </g>
+            ))}
+            {flow.edges.map((e, i) => (
+              <g key={i}>
+                <path
+                  d={e.d}
+                  fill="none"
+                  stroke={flow.accent}
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  markerEnd={`url(#flow-arrow-${fi})`}
+                  strokeDasharray={e.dashed ? '4 4' : undefined}
+                />
+                {e.label && <text x={e.lx} y={e.ly} fontSize="10.5" fill="#7b8499">{e.label}</text>}
+              </g>
+            ))}
+            {flow.nodes.map((n) => <FlowNodeShape key={`${n.label}-${n.x}-${n.y}`} node={n} accent={flow.accent} />)}
+          </svg>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const CORE_FLOWS: FlowSpec[] = [
+  {
+    title: '入职流程',
+    accent: '#1f4bc1',
+    lanes: [
+      { name: 'HR / 管理员', color: '#1f4bc1' },
+      { name: '系统', color: '#0ea5e9' },
+      { name: '新员工', color: '#0d9488' },
+    ],
+    nodes: [
+      { x: 150, y: 56, label: '开始', kind: 'start' },
+      { x: 280, y: 56, label: '提交入职信息' },
+      { x: 410, y: 146, label: '信息完整？', kind: 'decision' },
+      { x: 410, y: 56, label: '退回补充资料' },
+      { x: 540, y: 146, label: '自动创建账号' },
+      { x: 670, y: 146, label: '分配角色权限' },
+      { x: 670, y: 236, label: '员工激活账号' },
+      { x: 800, y: 236, label: '结束', kind: 'end' },
+    ],
+    edges: [
+      { d: 'M181 56 H230' },
+      { d: 'M280 76 V146 H350' },
+      { d: 'M410 118 V76', label: '否', lx: 418, ly: 102 },
+      { d: 'M410 36 V18 H280 V36', dashed: true },
+      { d: 'M470 146 H490', label: '是', lx: 474, ly: 138 },
+      { d: 'M590 146 H620' },
+      { d: 'M670 166 V216' },
+      { d: 'M720 236 H769' },
+    ],
+  },
+  {
+    title: '审批流程',
+    accent: '#8b5cf6',
+    lanes: [
+      { name: '申请人', color: '#8b5cf6' },
+      { name: '审批人', color: '#1f4bc1' },
+      { name: '业务系统', color: '#0ea5e9' },
+    ],
+    nodes: [
+      { x: 150, y: 56, label: '开始', kind: 'start' },
+      { x: 280, y: 56, label: '提交申请' },
+      { x: 410, y: 146, label: '路由审批人' },
+      { x: 540, y: 146, label: '审批通过？', kind: 'decision' },
+      { x: 670, y: 236, label: '回写业务系统' },
+      { x: 800, y: 236, label: '结束', kind: 'end' },
+      { x: 540, y: 56, label: '驳回通知申请人' },
+    ],
+    edges: [
+      { d: 'M181 56 H230' },
+      { d: 'M280 76 V146 H360' },
+      { d: 'M460 146 H480' },
+      { d: 'M540 118 V76', label: '否', lx: 550, ly: 102 },
+      { d: 'M600 146 H670 V216', label: '是', lx: 610, ly: 138 },
+      { d: 'M720 236 H769' },
+      { d: 'M590 56 H800 V220' },
+    ],
+  },
+  {
+    title: '制度发布流程',
+    accent: '#0d9488',
+    lanes: [
+      { name: '起草人', color: '#0d9488' },
+      { name: '评审人', color: '#f59e0b' },
+      { name: '超级管理员', color: '#1f4bc1' },
+    ],
+    nodes: [
+      { x: 150, y: 56, label: '开始', kind: 'start' },
+      { x: 280, y: 56, label: '起草制度' },
+      { x: 410, y: 146, label: '评审通过？', kind: 'decision' },
+      { x: 410, y: 56, label: '退回修改' },
+      { x: 540, y: 236, label: '发布并同步前台' },
+      { x: 670, y: 236, label: '结束', kind: 'end' },
+    ],
+    edges: [
+      { d: 'M181 56 H230' },
+      { d: 'M280 76 V146 H350' },
+      { d: 'M410 118 V76', label: '否', lx: 418, ly: 102 },
+      { d: 'M410 36 V18 H280 V36', dashed: true },
+      { d: 'M470 146 H540 V216', label: '是', lx: 480, ly: 138 },
+      { d: 'M590 236 H639' },
+    ],
+  },
+]
 
 function DocView({ updatedAt, sections }: { updatedAt: string; sections: { title: string; blocks: Block[] }[] }) {
   return (
@@ -125,7 +295,8 @@ function PrdView() {
       {
         title: '四、核心流程',
         blocks: [
-          { t: 'ol', v: ['入职流程：录入教师/学生 → 自动同步创建用户 → 分配角色 → 开通账号。', '审批流程：发起申请 → 按规则路由审批人 → 通过/驳回 → 回写业务系统。', '制度发布流程：起草 → 评审 → 超级管理员发布 → 前台门户可见。'] } as Block,
+          { t: 'p', v: '以下为核心业务的流程图，按角色泳道划分职责，菱形为条件判断节点，虚线为不通过时的回退路径。' },
+          { t: 'flow', flows: CORE_FLOWS } as Block,
         ] as Block[],
       },
       {
@@ -273,160 +444,73 @@ const ENVS: EnvDoc[] = [
   },
 ]
 
-/* 仓库按前后端拆分 */
-const REPOS = [
-  { name: '前端仓库', url: 'https://github.com/niuyangyang/workplace-system-web' },
-  { name: '后端仓库', url: 'https://github.com/niuyangyang/workplace-system-backend' },
+
+/* Git 仓库地址：中心「制度管理与服务平台」→ 前端 / 后端 → 前台 / 后台 */
+const REPO_ROOT = 'https://git.example.com/demo/policy/'  // 演示地址，已脱敏
+const REPO_MAP = [
+  {
+    side: '前端',
+    color: '#8b5cf6',
+    repos: [
+      { label: '前台', url: REPO_ROOT + 'policy-portal' },
+      { label: '后台', url: REPO_ROOT + 'policy-manage' },
+    ],
+  },
+  {
+    side: '后端',
+    color: '#10b981',
+    repos: [
+      { label: '前台', url: REPO_ROOT + 'nies-smsp-web-api' },
+      { label: '后台', url: REPO_ROOT + 'nies-smsp-manage-api' },
+    ],
+  },
 ]
 
-/* 分支模型「知识图谱」：应用 → 前端/后端 仓库 → dev / test / master 三分支 */
-const APP_NAME = '职场综合应用系统'
-
-const GC = {
-  dev: '#12b886',
-  test: '#f59e0b',
-  master: '#3b5bff',
-  feat: '#8b5cf6',
-  merge: '#94a3b8',
-  ink: '#1f2733',
-  sub: '#7b8499',
-}
-
-function EnvChip({ x, y, color, text }: { x: number; y: number; color: string; text: string }) {
+/* Git 仓库脑图：中心 → 前端/后端 → 前台/后台，与开发文档截图一致 */
+function RepoMindMap() {
+  const all = REPO_MAP.flatMap((g) => g.repos.map((r) => r.url))
   return (
-    <g>
-      <rect x={x} y={y - 13} width={100} height={26} rx={13} fill={color} opacity={0.12} />
-      <circle cx={x + 14} cy={y} r={4} fill={color} />
-      <text x={x + 26} y={y + 4} fontSize={11} fontWeight={600} fill={color}>
-        {text}
-      </text>
-    </g>
-  )
-}
+    <div className="ws-repo-map">
+      <svg viewBox="0 0 800 250" role="img" aria-label="Git 仓库地址脑图">
+        <g>
+          {/* 中心节点 */}
+          <rect x="24" y="103" width="132" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+          <text x="90" y="130" textAnchor="middle" fontSize="12" fontWeight="600" fill="#1f2733">制度管理与服务平台</text>
 
-function RepoFlow({ name, url, top }: { name: string; url: string; top: number }) {
-  const devY = top + 30
-  const testY = top + 90
-  const masterY = top + 150
-  const x0 = 130
-  const x1 = 742
-  const featXa = 250
-  const featXb = 440
-  const m1X = 545
-  const m2X = 675
-  return (
-    <g>
-      {/* 仓库标签 */}
-      <rect x={18} y={top + 68} width={98} height={48} rx={9} fill="#f4f7fb" stroke="#dbe3ef" />
-      <text x={67} y={top + 90} textAnchor="middle" fontSize={13} fontWeight={700} fill={GC.ink}>
-        {name}
-      </text>
-      <text x={67} y={top + 107} textAnchor="middle" fontSize={9} fill={GC.sub}>
-        {url}
-      </text>
+          {/* 前端分支（紫） */}
+          <path d="M156 125 C196 125 196 64 236 64" fill="none" stroke="#8b5cf6" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M236 64 L296 64" fill="none" stroke="#8b5cf6" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M236 64 C266 64 266 108 296 108" fill="none" stroke="#8b5cf6" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="200" y="52" fontSize="11" fill="#8b5cf6">前端</text>
+          {REPO_MAP[0].repos.map((r, i) => (
+            <text key={r.label} x="302" y={i === 0 ? 68 : 112} fontSize="12" fill="#1f4bc1">
+              {r.label}({r.url})
+            </text>
+          ))}
 
-      {/* 三条主分支线 */}
-      <line x1={x0} y1={devY} x2={x1} y2={devY} stroke={GC.dev} strokeWidth={3} strokeLinecap="round" />
-      <line x1={x0} y1={testY} x2={x1} y2={testY} stroke={GC.test} strokeWidth={3} strokeLinecap="round" />
-      <line x1={x0} y1={masterY} x2={x1} y2={masterY} stroke={GC.master} strokeWidth={3} strokeLinecap="round" />
-
-      {/* feature 功能分支：从 dev 拉取 → 合回 dev */}
-      <path
-        d={`M${featXa},${devY} C${featXa + 50},${devY - 46} ${featXb - 50},${devY - 46} ${featXb},${devY}`}
-        fill="none"
-        stroke={GC.feat}
-        strokeWidth={2.2}
-        strokeDasharray="5 4"
-      />
-      <circle cx={featXa} cy={devY} r={4.5} fill={GC.dev} />
-      <circle cx={featXb} cy={devY} r={4.5} fill={GC.dev} />
-      <text x={(featXa + featXb) / 2} y={devY - 52} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={GC.feat}>
-        feature/* 从 dev 拉取
-      </text>
-
-      {/* dev → test 合并发布测试 */}
-      <path
-        d={`M${m1X},${devY} C${m1X + 12},${devY + 30} ${m1X + 12},${testY - 30} ${m1X + 18},${testY}`}
-        fill="none"
-        stroke={GC.merge}
-        strokeWidth={2}
-        markerEnd="url(#ws-arrow)"
-      />
-      <text x={m1X + 26} y={(devY + testY) / 2 - 2} fontSize={9.5} fill={GC.sub}>
-        发布测试
-      </text>
-
-      {/* test → master 合并发布正式 */}
-      <path
-        d={`M${m2X},${testY} C${m2X + 12},${testY + 30} ${m2X + 12},${masterY - 30} ${m2X + 18},${masterY}`}
-        fill="none"
-        stroke={GC.merge}
-        strokeWidth={2}
-        markerEnd="url(#ws-arrow)"
-      />
-      <text x={m2X + 26} y={(testY + masterY) / 2 - 2} fontSize={9.5} fill={GC.sub}>
-        发布正式
-      </text>
-
-      {/* 右侧环境标签 */}
-      <EnvChip x={x1 + 8} y={devY} color={GC.dev} text="开发环境" />
-      <EnvChip x={x1 + 8} y={testY} color={GC.test} text="测试环境" />
-      <EnvChip x={x1 + 8} y={masterY} color={GC.master} text="生产环境" />
-    </g>
-  )
-}
-
-function BranchGraph() {
-  return (
-    <div className="ws-graph-wrap">
-      <svg className="ws-branch-graph" viewBox="0 0 880 510" role="img" aria-label="分支模型知识图谱">
-        <defs>
-          <marker id="ws-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8" />
-          </marker>
-        </defs>
-
-        {/* 应用名称节点 */}
-        <rect x={290} y={14} width={300} height={40} rx={11} fill="#1f2733" />
-        <text x={440} y={39} textAnchor="middle" fontSize={15} fontWeight={700} fill="#fff">
-          {APP_NAME}
-        </text>
-        {/* 应用 → 前端 / 后端 仓库（左侧树状连线，避让分支区） */}
-        <path d="M290,34 L67,34 L67,368" stroke="#c9d6ee" strokeWidth={1.6} fill="none" />
-        <circle cx={67} cy={160} r={4.5} fill="#3b5bff" />
-        <circle cx={67} cy={368} r={4.5} fill="#3b5bff" />
-
-        <RepoFlow name="前端仓库" url="workplace-system-web" top={92} />
-        <RepoFlow name="后端仓库" url="workplace-system-backend" top={300} />
-
-        {/* 图例 */}
-        <g transform="translate(18,482)">
-          <rect x={0} y={0} width={14} height={14} rx={3} fill={GC.dev} />
-          <text x={20} y={11} fontSize={10.5} fill="#5b647a">
-            dev 开发环境
-          </text>
-          <rect x={130} y={0} width={14} height={14} rx={3} fill={GC.test} />
-          <text x={150} y={11} fontSize={10.5} fill="#5b647a">
-            test 测试环境
-          </text>
-          <rect x={260} y={0} width={14} height={14} rx={3} fill={GC.master} />
-          <text x={280} y={11} fontSize={10.5} fill="#5b647a">
-            master 生产环境
-          </text>
-          <line x1={400} y1={7} x2={424} y2={7} stroke={GC.merge} strokeWidth={2} markerEnd="url(#ws-arrow)" />
-          <text x={430} y={11} fontSize={10.5} fill="#5b647a">
-            合并发布
-          </text>
-          <line x1={520} y1={7} x2={544} y2={7} stroke={GC.feat} strokeWidth={2} strokeDasharray="5 4" />
-          <text x={550} y={11} fontSize={10.5} fill="#5b647a">
-            feature 功能分支
-          </text>
+          {/* 后端分支（绿） */}
+          <path d="M156 145 C196 145 196 164 236 164" fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M236 164 L296 164" fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M236 164 C266 164 266 208 296 208" fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" />
+          <text x="200" y="158" fontSize="11" fill="#10b981">后端</text>
+          {REPO_MAP[1].repos.map((r, i) => (
+            <text key={r.label} x="302" y={i === 0 ? 168 : 212} fontSize="12" fill="#0ea5e9">
+              {r.label}({r.url})
+            </text>
+          ))}
         </g>
       </svg>
+      <div className="ws-repo-links">
+        {all.map((url) => (
+          <span key={url}><CodeOutlined /> {url.replace(REPO_ROOT, '')}</span>
+        ))}
+        <span className="ws-repo-mask-note">演示地址，已脱敏</span>
+      </div>
     </div>
   )
 }
 
+/* 分支模型「知识图谱」：应用 → 前端/后端 仓库 → dev / test / master 三分支 */
 function KvTable({ rows }: { rows: Kv[] }) {
   return (
     <table className="ws-kv-table">
@@ -505,6 +589,8 @@ function DevView() {
                   ))}
                 </ul>
               )}
+
+
             </li>
           ))}
         </ul>
@@ -513,37 +599,13 @@ function DevView() {
       <div className="ws-doc-main" ref={scrollRef}>
         <section className="ws-doc-sec2" id="docsec-git" data-docsec="git">
           <h2 className="ws-doc-h2">Git 仓库地址</h2>
-          <div className="ws-git-cards">
-            {REPOS.map((r) => (
-              <div className="ws-git-card" key={r.name}>
-                <div className="ws-git-card-head">
-                  <CodeOutlined className="ws-git-card-ico" />
-                  <span className="ws-git-name">{r.name}</span>
-                </div>
-                <code className="ws-git-url">{r.url}</code>
-                <Button
-                  type="primary"
-                  size="small"
-                  icon={<CodeOutlined />}
-                  className="ws-git-copy"
-                  onClick={() => navigator.clipboard?.writeText(r.url)}
-                >
-                  复制
-                </Button>
-              </div>
-            ))}
-          </div>
+          <RepoMindMap />
           <p className="ws-doc-p">
-            仓库按前后端拆分：<code className="scaf-mono">workplace-system-web</code> 为前端（React + Vite），
-            <code className="scaf-mono">workplace-system-backend</code> 为后端（Spring Boot）。两端遵循统一的
-            <code className="scaf-mono">dev / test / master</code> 分支模型：<b>dev</b> 对应开发环境、<b>test</b> 对应测试环境、<b>master</b> 对应生产环境。
+            仓库按「前端 / 后端 × 前台 / 后台」拆成四个：<code className="scaf-mono">policy-portal</code>（前台）、
+            <code className="scaf-mono">policy-manage</code>（前端后台）、<code className="scaf-mono">nies-smsp-web-api</code>（后端前台）、
+            <code className="scaf-mono">nies-smsp-manage-api</code>（后端后台）。演示地址已脱敏，仅用于展示仓库组织方式。
           </p>
-          <BranchGraph />
-          <ul className="ws-graph-legend">
-            <li>开发新功能：从 <code className="scaf-mono">dev</code> 拉取 <code className="scaf-mono">feature/*</code> 分支，开发完成后合并回 <code className="scaf-mono">dev</code>（开发环境）。</li>
-            <li><code className="scaf-mono">dev</code> 稳定后合并到 <code className="scaf-mono">test</code>，发布到测试环境。</li>
-            <li>测试通过后，从 <code className="scaf-mono">test</code> 合并到 <code className="scaf-mono">master</code>，发布到正式（生产）环境。</li>
-          </ul>
+
         </section>
 
         {ENVS.map((env) => (
@@ -592,138 +654,250 @@ function ExcelToolbar({ title, kw, setKw }: { title: string; kw: string; setKw: 
   )
 }
 
-/* ----------------------------- 功能权限 ----------------------------- */
-interface FuncRow {
-  id: number
-  module: string
-  fn: string
-  roles: string
-  op: string
-  status: string
-}
-
 function FuncPermView() {
   const [kw, setKw] = useState('')
-  const data: FuncRow[] = [
-    { id: 1, module: '用户管理', fn: '用户列表查看', roles: '超级管理员、教师', op: '查看', status: '启用' },
-    { id: 2, module: '用户管理', fn: '新增 / 编辑用户', roles: '超级管理员', op: '编辑', status: '启用' },
-    { id: 3, module: '用户管理', fn: '删除用户', roles: '超级管理员', op: '删除', status: '启用' },
-    { id: 4, module: '考勤管理', fn: '打卡记录查看', roles: '超级管理员、教师', op: '查看', status: '启用' },
-    { id: 5, module: '考勤管理', fn: '考勤规则配置', roles: '超级管理员', op: '管理', status: '启用' },
-    { id: 6, module: '薪资管理', fn: '工资条查看', roles: '员工本人', op: '查看', status: '启用' },
-    { id: 7, module: '薪资管理', fn: '薪资核算', roles: '超级管理员', op: '编辑', status: '禁用' },
-    { id: 8, module: '制度管理', fn: '制度起草', roles: '制度管理员、超级管理员', op: '编辑', status: '启用' },
-    { id: 9, module: '制度管理', fn: '制度发布', roles: '超级管理员', op: '管理', status: '启用' },
-    { id: 10, module: '数据大屏', fn: '大屏查看', roles: '全部角色', op: '查看', status: '启用' },
-    { id: 11, module: '通讯录', fn: '同事信息查询', roles: '全部角色', op: '查看', status: '启用' },
-    { id: 12, module: '系统设置', fn: '参数配置', roles: '超级管理员', op: '管理', status: '启用' },
-  ]
-  const list = useMemo(
-    () => (kw ? data.filter((r) => Object.values(r).join(' ').includes(kw)) : data),
-    [kw],
-  )
-  const columns: TableColumnsType<FuncRow> = [
-    { title: '模块', dataIndex: 'module', key: 'module', width: 120, fixed: 'left', render: (v: string) => <span className="xl-cell-strong">{v}</span> },
-    { title: '功能点', dataIndex: 'fn', key: 'fn' },
-    { title: '可见角色', dataIndex: 'roles', key: 'roles', render: (v: string) => v.split('、').map((r) => <Tag key={r} color="blue">{r}</Tag>) },
+  const roles = ['超级管理员', '学院管理员', '教师', '学生', '普通员工']
+  /* 每个模块下的菜单/操作按钮，roles 中列出具备该操作权限的角色 */
+  const modules: { module: string; items: { menu: string; op: string; roles: string[] }[] }[] = [
     {
-      title: '操作权限',
-      dataIndex: 'op',
-      key: 'op',
-      width: 96,
-      align: 'center',
-      render: (v: string) => <Tag color={v === '管理' ? 'purple' : v === '删除' ? 'red' : 'default'}>{v}</Tag>,
+      module: '用户管理',
+      items: [
+        { menu: '用户列表', op: '查看', roles: ['超级管理员', '学院管理员'] },
+        { menu: '用户列表', op: '新增', roles: ['超级管理员'] },
+        { menu: '用户列表', op: '编辑', roles: ['超级管理员', '学院管理员'] },
+        { menu: '用户列表', op: '删除', roles: ['超级管理员'] },
+        { menu: '角色管理', op: '查看', roles: ['超级管理员'] },
+        { menu: '角色管理', op: '配置', roles: ['超级管理员'] },
+      ],
     },
     {
-      title: '状态',
-      dataIndex: 'status',
-      key: 'status',
-      width: 80,
-      align: 'center',
-      render: (v: string) => <Tag color={v === '启用' ? 'green' : 'default'}>{v}</Tag>,
+      module: '考勤管理',
+      items: [
+        { menu: '打卡记录', op: '查看', roles: ['超级管理员', '学院管理员', '教师', '普通员工'] },
+        { menu: '打卡记录', op: '导出', roles: ['超级管理员', '学院管理员'] },
+        { menu: '考勤规则', op: '配置', roles: ['超级管理员'] },
+        { menu: '请假审批', op: '审批', roles: ['超级管理员', '学院管理员', '教师'] },
+      ],
+    },
+    {
+      module: '制度管理',
+      items: [
+        { menu: '制度清单', op: '查看', roles: ['超级管理员', '学院管理员', '教师', '学生', '普通员工'] },
+        { menu: '制度起草', op: '新增', roles: ['超级管理员', '学院管理员'] },
+        { menu: '制度评审', op: '评审', roles: ['超级管理员', '学院管理员'] },
+        { menu: '制度发布', op: '发布', roles: ['超级管理员'] },
+      ],
+    },
+    {
+      module: '薪资管理',
+      items: [
+        { menu: '工资条', op: '查看', roles: ['超级管理员', '普通员工'] },
+        { menu: '薪资核算', op: '编辑', roles: ['超级管理员'] },
+      ],
+    },
+    {
+      module: '系统设置',
+      items: [
+        { menu: '参数配置', op: '管理', roles: ['超级管理员'] },
+        { menu: '操作日志', op: '查看', roles: ['超级管理员'] },
+      ],
     },
   ]
+  const flat = modules.flatMap((m) => m.items.map((it) => ({ ...it, module: m.module })))
+  const list = kw ? flat.filter((r) => Object.values(r).join(' ').includes(kw)) : flat
   return (
     <div className="ws-view">
       <ExcelToolbar title="功能权限" kw={kw} setKw={setKw} />
       <Card className="org-table-card" styles={{ body: { padding: 0 } }}>
-        <Table<FuncRow>
-          className="xl-table"
-          columns={columns}
-          dataSource={list}
-          rowKey="id"
-          size="small"
-          bordered
-          scroll={{ x: 640 }}
-          pagination={{ pageSize: 10, showTotal: (t) => `共 ${t} 条权限` }}
-        />
+        <div className="ws-matrix-wrap">
+          <table className="ws-matrix">
+            <thead>
+              <tr>
+                <th rowSpan={2}>模块</th>
+                <th rowSpan={2}>菜单名称</th>
+                <th rowSpan={2}>操作按钮</th>
+                <th colSpan={roles.length}>角色</th>
+              </tr>
+              <tr>
+                {roles.map((r) => <th key={r}>{r}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((r, i) => {
+                const prev = list[i - 1]
+                const showModule = !prev || prev.module !== r.module
+                const sameMenuRun = list.filter((x) => x.module === r.module && x.menu === r.menu)
+                const firstOfMenu = list.findIndex((x) => x.module === r.module && x.menu === r.menu) === i
+                return (
+                  <tr key={`${r.module}-${r.menu}-${r.op}`}>
+                    {showModule && (
+                      <td className="ws-matrix-module" rowSpan={list.filter((x) => x.module === r.module).length}>
+                        {r.module}
+                      </td>
+                    )}
+                    {firstOfMenu && (
+                      <td className="ws-matrix-menu" rowSpan={sameMenuRun.length}>{r.menu}</td>
+                    )}
+                    <td>{r.op}</td>
+                    {roles.map((role) => (
+                      <td key={role} className="ws-matrix-check">
+                        {r.roles.includes(role) ? <CheckOutlined className="ws-check-yes" /> : <span className="ws-check-no">—</span>}
+                      </td>
+                    ))}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </Card>
     </div>
   )
 }
 
-/* ----------------------------- 数据权限 ----------------------------- */
-interface DataRow {
-  id: number
-  object: string
-  scope: string
-  roles: string
-  fields: string
-  rule: string
-  status: string
-}
 
 function DataPermView() {
   const [kw, setKw] = useState('')
-  const data: DataRow[] = [
-    { id: 1, object: '员工基本信息', scope: '全量', roles: '超级管理员', fields: '全部字段', rule: '无限制', status: '启用' },
-    { id: 2, object: '员工基本信息', scope: '本学院', roles: '学院管理员', fields: '脱敏(手机/邮箱)', rule: 'dept = 当前学院', status: '启用' },
-    { id: 3, object: '考勤记录', scope: '全量', roles: '超级管理员', fields: '全部字段', rule: '无限制', status: '启用' },
-    { id: 4, object: '考勤记录', scope: '本学院', roles: '学院管理员、教师', fields: '全部字段', rule: 'dept = 当前学院', status: '启用' },
-    { id: 5, object: '薪资数据', scope: '本人', roles: '员工本人', fields: '仅本人字段', rule: 'owner = 当前用户', status: '启用' },
-    { id: 6, object: '薪资数据', scope: '全量', roles: '超级管理员', fields: '全部字段', rule: '无限制', status: '启用' },
-    { id: 7, object: '学生信息', scope: '本班', roles: '班主任', fields: '全部字段', rule: 'class = 当前班级', status: '启用' },
-    { id: 8, object: '课程数据', scope: '任教课程', roles: '教师', fields: '全部字段', rule: 'teacher = 当前用户', status: '启用' },
-    { id: 9, object: '制度文档', scope: '全量', roles: '全部角色', fields: '公开字段', rule: '无限制', status: '启用' },
-    { id: 10, object: '操作日志', scope: '全量', roles: '超级管理员', fields: '全部字段', rule: '无限制', status: '启用' },
-  ]
-  const list = useMemo(
-    () => (kw ? data.filter((r) => Object.values(r).join(' ').includes(kw)) : data),
-    [kw],
-  )
-  const columns: TableColumnsType<DataRow> = [
-    { title: '数据对象', dataIndex: 'object', key: 'object', width: 130, fixed: 'left', render: (v: string) => <span className="xl-cell-strong">{v}</span> },
-    { title: '数据范围', dataIndex: 'scope', key: 'scope', width: 100, align: 'center' },
-    { title: '可见角色', dataIndex: 'roles', key: 'roles', render: (v: string) => v.split('、').map((r) => <Tag key={r} color="blue">{r}</Tag>) },
-    { title: '字段权限', dataIndex: 'fields', key: 'fields' },
-    { title: '行级规则', dataIndex: 'rule', key: 'rule', render: (v: string) => <span className="scaf-mono">{v}</span> },
+  const roles = ['超级管理员', '学院管理员', '部门负责人', '教师', '普通员工']
+  /* 单元格内容直接用自然语言描述该角色对接口的可见数据范围 */
+  const ALL = '访问全部数据'
+  const NONE = '无权限'
+  const modules: { menu: string; rows: { api: string; desc: Record<string, string> }[] }[] = [
     {
-      title: '状态',
-      dataIndex: 'status',
-      key: 'status',
-      width: 80,
-      align: 'center',
-      render: (v: string) => <Tag color={v === '启用' ? 'green' : 'default'}>{v}</Tag>,
+      menu: '用户管理',
+      rows: [
+        {
+          api: '用户分页列表',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: '查看本学院及下级部门的用户数据',
+            部门负责人: '查看本部门及下级部门的用户数据',
+            教师: '查看本人所授班级学生数据',
+            普通员工: '仅查看本人信息',
+          },
+        },
+        {
+          api: '用户详情',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: '本学院用户，手机号/邮箱脱敏',
+            部门负责人: '本部门用户，敏感字段脱敏',
+            教师: '所授班级学生，仅基础字段',
+            普通员工: '仅本人，可编辑个人资料',
+          },
+        },
+      ],
+    },
+    {
+      menu: '考勤管理',
+      rows: [
+        {
+          api: '考勤分页列表',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: '查看本学院全部考勤记录',
+            部门负责人: '查看本部门及下级部门考勤记录',
+            教师: '查看所授班级学生考勤',
+            普通员工: '仅查看本人考勤记录',
+          },
+        },
+        {
+          api: '考勤统计',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: '本学院出勤率与异常统计',
+            部门负责人: '本部门及下级部门出勤统计',
+            教师: '所授班级出勤汇总',
+            普通员工: NONE,
+          },
+        },
+      ],
+    },
+    {
+      menu: '薪资管理',
+      rows: [
+        {
+          api: '薪资分页列表',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: NONE,
+            部门负责人: NONE,
+            教师: NONE,
+            普通员工: '仅查看本人工资条',
+          },
+        },
+        {
+          api: '薪资核算',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: NONE,
+            部门负责人: NONE,
+            教师: NONE,
+            普通员工: NONE,
+          },
+        },
+      ],
+    },
+    {
+      menu: '制度管理',
+      rows: [
+        {
+          api: '制度分页列表',
+          desc: {
+            超级管理员: ALL,
+            学院管理员: '查看已发布及本学院起草的制度',
+            部门负责人: '查看已发布制度',
+            教师: '查看已发布制度',
+            普通员工: '查看已发布制度',
+          },
+        },
+      ],
     },
   ]
+  const flat = modules.flatMap((m) => m.rows.map((r) => ({ ...r, menu: m.menu })))
+  const list = kw ? flat.filter((r) => (r.menu + r.api + Object.values(r.desc).join(' ')).includes(kw)) : flat
   return (
     <div className="ws-view">
       <ExcelToolbar title="数据权限" kw={kw} setKw={setKw} />
       <Card className="org-table-card" styles={{ body: { padding: 0 } }}>
-        <Table<DataRow>
-          className="xl-table"
-          columns={columns}
-          dataSource={list}
-          rowKey="id"
-          size="small"
-          bordered
-          scroll={{ x: 720 }}
-          pagination={{ pageSize: 10, showTotal: (t) => `共 ${t} 条数据规则` }}
-        />
+        <div className="ws-matrix-wrap">
+          <table className="ws-matrix ws-matrix-data">
+            <thead>
+              <tr>
+                <th rowSpan={2}>菜单名称</th>
+                <th rowSpan={2}>数据对象</th>
+                <th colSpan={roles.length}>角色</th>
+              </tr>
+              <tr>
+                {roles.map((r) => <th key={r}>{r}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((r, i) => {
+                const firstOfMenu = list.findIndex((x) => x.menu === r.menu) === i
+                const sameMenuRun = list.filter((x) => x.menu === r.menu)
+                return (
+                  <tr key={r.api}>
+                    {firstOfMenu && (
+                      <td className="ws-matrix-menu" rowSpan={sameMenuRun.length}>{r.menu}</td>
+                    )}
+                    <td className="ws-matrix-object">{r.api}</td>
+                    {roles.map((role) => (
+                      <td key={role} className={r.desc[role] === NONE ? 'ws-matrix-none' : 'ws-matrix-desc'}>
+                        {r.desc[role] || NONE}
+                      </td>
+                    ))}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </Card>
     </div>
   )
 }
+
 
 /* ----------------------------- 走查清单 ----------------------------- */
 interface CheckRow {
@@ -808,7 +982,7 @@ function ChecklistView() {
           size="small"
           bordered
           scroll={{ x: 920 }}
-          pagination={{ pageSize: 10, showTotal: (t) => `共 ${t} 项检查` }}
+          pagination={false}
         />
       </Card>
       <Modal
@@ -844,10 +1018,10 @@ export default function WorkSummary() {
       <Header className="site-header site-header--solid">
         <div className="header-inner">
           <div className="header-left">
-            <Link to="/" className="brand">
+            <Link to="/home" className="brand">
               <span className="brand-logo" aria-hidden>
                 <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-                  <rect x="2" y="2" width="28" height="28" rx="8" fill="#3b5bff" />
+                  <rect x="2" y="2" width="28" height="28" rx="8" fill="#1f4bc1" />
                   <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
                   <rect x="17" y="8" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />
                   <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />

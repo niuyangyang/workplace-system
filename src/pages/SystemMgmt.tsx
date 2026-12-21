@@ -706,7 +706,7 @@ export default function SystemMgmt() {
     return {
       tooltip: { trigger: 'item', formatter: '{b}：{c} 项（{d}%）' },
       legend: { bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#64748b' } },
-      color: ['#22a06b', '#3b5bff', '#13c2c2', '#bfbfbf', '#f5222d'],
+      color: ['#22a06b', '#1f4bc1', '#13c2c2', '#bfbfbf', '#f5222d'],
       series: [
         {
           type: 'pie',
@@ -745,7 +745,7 @@ export default function SystemMgmt() {
           type: 'bar',
           barWidth: 28,
           data: CATEGORIES.map((c) => policies.filter((p) => p.category === c).length),
-          itemStyle: { borderRadius: [6, 6, 0, 0], color: '#3b5bff' },
+          itemStyle: { borderRadius: [6, 6, 0, 0], color: '#1f4bc1' },
           label: { show: true, position: 'top', color: '#64748b', fontSize: 12 },
         },
       ],
@@ -816,8 +816,8 @@ export default function SystemMgmt() {
           smooth: true,
           symbolSize: 7,
           data: counts,
-          lineStyle: { width: 3, color: '#3b5bff' },
-          itemStyle: { color: '#3b5bff' },
+          lineStyle: { width: 3, color: '#1f4bc1' },
+          itemStyle: { color: '#1f4bc1' },
           areaStyle: {
             color: {
               type: 'linear',
@@ -826,8 +826,8 @@ export default function SystemMgmt() {
               x2: 0,
               y2: 1,
               colorStops: [
-                { offset: 0, color: 'rgba(59, 91, 255, 0.35)' },
-                { offset: 1, color: 'rgba(59, 91, 255, 0)' },
+                { offset: 0, color: 'rgba(31, 75, 193, 0.35)' },
+                { offset: 1, color: 'rgba(31, 75, 193, 0)' },
               ],
             },
           },
@@ -841,7 +841,7 @@ export default function SystemMgmt() {
     return {
       tooltip: { trigger: 'item', formatter: '{b}：{c} 场（{d}%）' },
       legend: { bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#64748b' } },
-      color: ['#3b5bff', '#bfbfbf', '#22a06b'],
+      color: ['#1f4bc1', '#bfbfbf', '#22a06b'],
       series: [
         {
           type: 'pie',

@@ -56,10 +56,10 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: linear-gradient(135deg, #5b7bff, #3b5bff);
+  background: linear-gradient(135deg, #5b7fe0, #1f4bc1);
   color: #fff;
   font-size: 15px;
-  box-shadow: 0 2px 8px rgba(59, 91, 255, 0.4);
+  box-shadow: 0 2px 8px rgba(31, 75, 193, 0.4);
 }
 
 .qa-brand-name {
@@ -150,7 +150,7 @@
 }
 .qa-item.is-active {
   background: #eef1ff;
-  color: #3b5bff;
+  color: #1f4bc1;
   font-weight: 500;
 }
 
@@ -181,9 +181,10 @@
   color: #334155;
 }
 
-/* 底部用户入口：与后台系统（如脚手架）保持一致 —— 头像 + 姓名 + hover 下拉 */
+/* 右上角用户入口：头像 + 姓名 + hover 向下展开的下拉 */
 .qa-user {
   position: relative;
+  margin-left: 6px;
 }
 
 .qa-user-trigger {
@@ -210,8 +211,8 @@
 
 .qa-user-menu {
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
+  right: 0;
+  top: calc(100% + 8px);
   width: 168px;
   padding: 6px;
   border: 1px solid #eef1f6;
@@ -234,7 +235,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -12px;
+  top: -12px;
   height: 12px;
   background: transparent;
 }
@@ -423,7 +424,7 @@
   color: #4b5160;
 }
 .qa-act.is-on {
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 /* 空态 / 新会话欢迎 */
@@ -443,7 +444,7 @@
   place-items: center;
   margin-bottom: 18px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #5b7bff, #3b5bff);
+  background: linear-gradient(135deg, #5b7fe0, #1f4bc1);
   color: #fff;
   font-size: 27px;
   box-shadow: 0 8px 24px rgba(77, 107, 254, 0.28);
@@ -480,7 +481,7 @@
 .qa-sug:hover {
   border-color: #c7d0ff;
   background: #f7f9ff;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 /* -------------------------------- 输入区 -------------------------------- */
@@ -557,7 +558,7 @@
 .qa-toggle.is-on {
   border-color: #c7d0ff;
   background: #eef1ff;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .qa-composer-right {
@@ -574,7 +575,7 @@
   margin-left: 2px;
   border: none;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5b7bff, #4d6bfe);
+  background: linear-gradient(135deg, #5b7fe0, #4d6bfe);
   color: #fff;
   font-size: 15px;
   cursor: pointer;

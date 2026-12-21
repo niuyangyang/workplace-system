@@ -57,7 +57,7 @@ export default function NoticeCenter() {
         <Button
           type="link"
           size="small"
-          style={{ color: '#C8161E', padding: 0 }}
+          style={{ color: '#1f4bc1', padding: 0 }}
           onClick={() => openDetail(row)}
         >
           查看

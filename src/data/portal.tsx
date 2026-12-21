@@ -13,8 +13,18 @@ export interface TodoItem {
   content: string
 }
 
-export interface NoticeAttachment {
-  name: string
+export interface DoneItem {
+  id: string
+  title: string
+  type: string
+  system: string
+  /** 办结时间 */
+  time: string
+  /** 处理结果 */
+  result: string
+}
+
+export interface NoticeAttachment {  name: string
   size: string
   url: string
 }
@@ -63,6 +73,46 @@ export const todos: TodoItem[] = [
   { id: 'TD-6003', title: '审批：需求优先级调整申请', time: '2026-09-19 18:00', type: '审批', system: '需求管理', content: '产品中心申请将「移动端审批」提升至 P0，请确认资源与排期' },
   { id: 'TD-6004', title: '评审：「移动端审批」交互稿', time: '2026-09-26 18:00', type: '评审', system: '需求管理', content: '交互稿含待办列表、审批详情与批量操作，请确认交互流程' },
   { id: 'TD-6005', title: '确认：数据权限申请表（市场部）', time: '2026-09-30 18:00', type: '确认', system: '需求管理', content: '市场部申请 3 张数据表的只读权限，请确认授权范围与期限' },
+]
+
+export const doneItems: DoneItem[] = [
+  { id: 'DB-2001', title: '审批：《员工考勤管理办法》修订稿', type: '审批', system: '制度管理', time: '2026-09-15 17:42', result: '同意' },
+  { id: 'DB-2002', title: '确认：《数据安全管理制度》适用范围', type: '确认', system: '制度管理', time: '2026-09-15 11:20', result: '已确认' },
+  { id: 'DB-2003', title: '填写：《制度年度修订计划》部门意见', type: '填写', system: '制度管理', time: '2026-09-14 16:05', result: '已提交' },
+  { id: 'DB-2004', title: '评审：《供应商准入制度》评审投票', type: '评审', system: '制度管理', time: '2026-09-14 10:30', result: '已评审' },
+  { id: 'DB-2005', title: '审批：《差旅费报销细则》废止申请', type: '审批', system: '制度管理', time: '2026-09-12 15:18', result: '同意' },
+  { id: 'DB-2006', title: '确认：制度库目录结构调整方案', type: '确认', system: '制度管理', time: '2026-09-11 09:50', result: '已确认' },
+
+  { id: 'DB-2007', title: '审批：数据科技部 3 人转正申请', type: '审批', system: '人员组织', time: '2026-09-15 14:10', result: '同意' },
+  { id: 'DB-2008', title: '确认：新员工张一鸣的部门归属', type: '确认', system: '人员组织', time: '2026-09-13 17:35', result: '已确认' },
+  { id: 'DB-2009', title: '填写：2026 下半年人员编制需求', type: '填写', system: '人员组织', time: '2026-09-12 11:45', result: '已提交' },
+  { id: 'DB-2010', title: '评审：《员工职级晋升标准》修订说明', type: '评审', system: '人员组织', time: '2026-09-10 16:20', result: '已评审' },
+  { id: 'DB-2011', title: '确认：岗位调整人员权限回收结果', type: '确认', system: '人员组织', time: '2026-09-09 10:05', result: '已确认' },
+  { id: 'DB-2012', title: '审批：试用期考核结果汇总表', type: '审批', system: '人员组织', time: '2026-09-08 15:30', result: '同意' },
+
+  { id: 'DB-2013', title: '评审：《数据中台建设方案 V2.3》', type: '评审', system: '企业文档', time: '2026-09-14 18:02', result: '已评审' },
+  { id: 'DB-2014', title: '填写：《BI 平台操作手册》第 4 章', type: '填写', system: '企业文档', time: '2026-09-13 11:15', result: '已提交' },
+  { id: 'DB-2015', title: '确认：文档空间迁移清单', type: '确认', system: '企业文档', time: '2026-09-11 14:40', result: '已确认' },
+  { id: 'DB-2016', title: '评审：《2026 年度数据资产报告》', type: '评审', system: '企业文档', time: '2026-09-09 16:55', result: '已评审' },
+
+  { id: 'DB-2017', title: '评审：《员工手册》评审会意见', type: '评审', system: '评审管理', time: '2026-09-15 09:25', result: '已评审' },
+  { id: 'DB-2018', title: '确认：《信息安全红线管理办法》会签单', type: '确认', system: '评审管理', time: '2026-09-12 17:10', result: '已确认' },
+  { id: 'DB-2019', title: '评审：《数据治理规范》评审结论', type: '评审', system: '评审管理', time: '2026-09-10 11:30', result: '已评审' },
+  { id: 'DB-2020', title: '填写：评审专家回避声明', type: '填写', system: '评审管理', time: '2026-09-08 09:40', result: '已提交' },
+
+  { id: 'DB-2021', title: '填写：「办公环境改善」意见征集', type: '填写', system: '意见征集', time: '2026-09-13 15:22', result: '已提交' },
+  { id: 'DB-2022', title: '填写：「2027 数字化规划」调研问卷', type: '填写', system: '意见征集', time: '2026-09-11 10:08', result: '已提交' },
+  { id: 'DB-2023', title: '确认：「食堂满意度调查」结果处理意见', type: '确认', system: '意见征集', time: '2026-09-09 14:50', result: '已确认' },
+  { id: 'DB-2024', title: '填写：《员工餐厅菜品意见征集》反馈', type: '填写', system: '意见征集', time: '2026-09-05 16:12', result: '已提交' },
+  { id: 'DB-2025', title: '填写：《差旅费报销细则》废止意见', type: '填写', system: '意见征集', time: '2026-09-04 11:05', result: '已提交' },
+
+  { id: 'DB-2026', title: '评审：「数据看板自定义」需求文档', type: '评审', system: '需求管理', time: '2026-09-14 14:35', result: '已评审' },
+  { id: 'DB-2027', title: '确认：「权限矩阵 V2」功能清单', type: '确认', system: '需求管理', time: '2026-09-12 09:18', result: '已确认' },
+  { id: 'DB-2028', title: '审批：需求优先级调整申请', type: '审批', system: '需求管理', time: '2026-09-10 15:44', result: '同意' },
+  { id: 'DB-2029', title: '评审：「移动端审批」交互稿', type: '评审', system: '需求管理', time: '2026-09-08 17:26', result: '已评审' },
+  { id: 'DB-2030', title: '确认：数据权限申请表（市场部）', type: '确认', system: '需求管理', time: '2026-09-06 10:32', result: '已确认' },
+  { id: 'DB-2031', title: '审批：数据中台二期上线申请', type: '审批', system: '需求管理', time: '2026-09-03 16:00', result: '同意' },
+  { id: 'DB-2032', title: '评审：研发效能平台代码评审规范', type: '评审', system: '需求管理', time: '2026-09-02 11:48', result: '已评审' },
 ]
 
 export const announcements: Announcement[] = [

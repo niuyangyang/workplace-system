@@ -668,7 +668,7 @@ export default function DraftWizard({ onBack, onFinish, initial }: Props) {
                 <div className="dw-file-list-title">已上传文件</div>
                 <div className="dw-file-card">
                   <span className="dw-file-icon">
-                    {file.type === 'pdf' ? <FilePdfOutlined style={{ color: '#e11d48' }} /> : <FileWordOutlined style={{ color: '#2563eb' }} />}
+                    {file.type === 'pdf' ? <FilePdfOutlined style={{ color: '#e11d48' }} /> : <FileWordOutlined style={{ color: '#1f4bc1' }} />}
                   </span>
                   <span className="dw-file-name">{file.name}</span>
                   <Popconfirm title="移除该文件？" onConfirm={() => { setFile(null); setParsed(false); setProgress(0); setTree([]) }} okText="移除" cancelText="取消">

@@ -1,64 +1,172 @@
-/* 制度前台 · 提交意见页（左目录 + 右正文） */
+/* 制度前台 · 意见详情页（banner + 左目录/批注 + 右公文正文） */
 .os-page {
   min-height: 100vh;
   background: #f5f7fb;
-  padding-bottom: 56px;
+  padding-bottom: 0;
 }
 
-/* 主体：左目录 + 右正文 */
-.os-layout {
+/* ——— 顶部 banner：深蓝渐变（与意见征集列表页一致） ——— */
+.os-banner {
+  background: linear-gradient(135deg, #0f2456 0%, #1f4bc1 48%, #4a6fe0 100%);
+}
+.os-banner-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 24px 0;
+  padding: 36px 24px 46px;
+}
+.os-banner-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  margin-bottom: 18px;
+  transition: color 0.15s;
+}
+.os-banner-back:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.os-banner-back .anticon {
+  font-size: 12px;
+}
+.os-banner-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  line-height: 1.35;
+}
+.os-banner-desc {
+  max-width: 860px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.82);
+}
+.os-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 34px;
+  margin-top: 18px;
+}
+.os-banner-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.os-banner-cell label {
+  color: rgba(255, 255, 255, 0.62);
+}
+.os-banner-cell b {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ——— 主体：左目录 + 中正文 + 右我的反馈 ——— */
+.os-layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
   display: flex;
   align-items: flex-start;
   gap: 20px;
 }
 
-.os-toc {
-  flex: 0 0 240px;
-  width: 240px;
+/* 左侧栏：目录（拉长占满视口高度，内部滚动） */
+.os-side {
+  flex: 0 0 264px;
+  width: 264px;
   position: sticky;
   top: 84px;
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
+  height: calc(100vh - 104px);
+  overflow: hidden;
+}
+.os-toc,
+.os-fb-panel {
   background: #fff;
   border: 1px solid #eaeef5;
   border-radius: 12px;
-  padding: 14px 14px 18px;
+  padding: 16px 14px 14px;
+}
+.os-toc {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
 }
 .os-toc-title {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'SimHei', '黑体', 'Heiti SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
   font-weight: 700;
   color: #1f2440;
+  letter-spacing: 2px;
   margin-bottom: 10px;
+  padding: 0 6px;
+}
+.os-toc-title .anticon {
+  color: #1f4bc1;
+  font-size: 13px;
+  letter-spacing: 0;
 }
 .os-toc ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+/* 目录占满左侧卡片剩余高度，超长时卡片内滚动 */
+.os-toc ul {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.os-toc ul::-webkit-scrollbar,
+.os-fb-list::-webkit-scrollbar {
+  width: 6px;
+}
+.os-toc ul::-webkit-scrollbar-thumb,
+.os-fb-list::-webkit-scrollbar-thumb {
+  background: #d7deea;
+  border-radius: 3px;
+}
 .os-toc-item {
-  font-size: 13.5px;
+  font-family: 'FangSong_GB2312', '仿宋_GB2312', 'FangSong', '仿宋', 'STFangsong', 'Songti SC', serif;
+  font-size: 17px;
   color: #475569;
-  line-height: 1.5;
-  padding: 7px 10px;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  padding: 8px 10px;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s, color 0.15s;
 }
 .os-toc-item:hover {
   background: #eef2ff;
-  color: #1e3a8a;
+  color: #1f4bc1;
 }
 .os-toc-item.lv1 {
-  padding-left: 22px;
-  font-size: 13px;
+  padding-left: 24px;
+  font-size: 15.5px;
   color: #64748b;
 }
-.os-toc-item.lv2 {
-  padding-left: 34px;
-  font-size: 12.5px;
-  color: #94a3b8;
+.os-toc-item.lv2,
+.os-toc-item.lv3 {
+  padding-left: 36px;
+  font-size: 15px;
+  color: #7b8699;
 }
 .os-toc-empty {
   font-size: 13px;
@@ -66,89 +174,538 @@
   padding: 4px 10px;
 }
 
+/* 右侧：我的反馈面板（吸顶，可收起为窄条；列表内部滚动） */
+.os-fb-panel {
+  flex: 0 0 300px;
+  width: 300px;
+  position: sticky;
+  top: 84px;
+  height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 12px;
+  transition: flex-basis 0.2s ease, width 0.2s ease, padding 0.2s ease;
+}
+.os-fb-panel.collapsed {
+  flex: 0 0 54px;
+  width: 54px;
+  padding: 14px 6px;
+  align-items: center;
+}
+/* 收起态：竖排窄条按钮，点击展开 */
+.os-fb-expand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 6px 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #1f4bc1;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.os-fb-expand:hover {
+  background: #f3f7ff;
+}
+.os-fb-expand > .anticon {
+  font-size: 16px;
+}
+.os-fb-expand-txt {
+  writing-mode: vertical-rl;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2440;
+  letter-spacing: 3px;
+}
+.os-fb-expand-cnt {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  background: #1f4bc1;
+  border-radius: 999px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  padding: 0 5px;
+}
+.os-fb-expand-arrow {
+  margin-top: auto;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+}
+/* 展开态：标题栏 + 收起按钮 */
+.os-fb-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 11px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #f0f3f8;
+}
+.os-fb-head-ico {
+  color: #1f4bc1;
+  font-size: 14px;
+}
+.os-fb-head-title {
+  font-family: 'SimHei', '黑体', 'Heiti SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2440;
+  letter-spacing: 1.5px;
+}
+.os-fb-head-cnt {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1f4bc1;
+  background: #eef3ff;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.os-fb-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #8a94a6;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.os-fb-toggle:hover {
+  color: #1f4bc1;
+  background: #eef3ff;
+}
+.os-fb-toggle .anticon {
+  font-size: 10px;
+}
+.os-fb-empty {
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.7;
+  padding: 6px 6px 4px;
+}
+
+/* 反馈卡片列表 */
+.os-fb-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.os-fb-card {
+  padding: 11px 12px 10px;
+  border: 1px solid #edf0f6;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.os-fb-card:hover {
+  border-color: #cfdbf3;
+  box-shadow: 0 2px 8px rgba(31, 75, 193, 0.06);
+}
+.os-fb-card.on {
+  border-color: #9db5ea;
+  background: #f7faff;
+}
+.os-fb-card-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.os-fb-type-label {
+  font-size: 12px;
+  color: #8a94a6;
+}
+.os-annot-type {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18px;
+  padding: 0 7px;
+  border-radius: 4px;
+}
+.os-annot-type.t-approve {
+  color: #1a7f37;
+  background: #e3f7e9;
+}
+.os-annot-type.t-modify {
+  color: #a16207;
+  background: #fff1b8;
+}
+.os-annot-type.t-delete {
+  color: #c92a2a;
+  background: #ffe3e3;
+}
+.os-annot-del {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #b6bfce;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.os-annot-del:hover {
+  color: #e5484d;
+  background: #fff0f0;
+}
+/* 卡片内字段：标签 + 内容 */
+.os-fb-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 7px;
+}
+.os-fb-field label {
+  flex: 0 0 56px;
+  font-size: 12px;
+  color: #8a94a6;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+.os-fb-text,
+.os-fb-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: #1f2438;
+  line-height: 1.65;
+  word-break: break-word;
+}
+.os-fb-text {
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.os-fb-val {
+  word-break: break-all;
+}
+/* 附件：图片缩略图（可预览）/ 其他文件与音视频显示名称（可下载） */
+.os-fb-attach {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.os-fb-thumb {
+  display: inline-flex;
+  line-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e6ebf5;
+  cursor: zoom-in;
+}
+.os-fb-thumb-img {
+  display: block;
+  object-fit: cover;
+  border-radius: 0 !important;
+}
+.os-fb-attach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid #e6ebf5;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #4a5568;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.os-fb-attach-chip:hover {
+  border-color: #9db5ea;
+  background: #f2f6ff;
+  color: #1f4bc1;
+}
+.os-fb-attach-chip .anticon {
+  flex: none;
+  color: #1f4bc1;
+  font-size: 12px;
+}
+.os-fb-attach-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 右侧正文面板 */
 .os-body {
   flex: 1 1 auto;
   min-width: 0;
   background: #fff;
   border: 1px solid #eaeef5;
   border-radius: 12px;
-  padding: 22px 28px 30px;
+  padding: 22px 34px 40px;
+  box-shadow: 0 1px 3px rgba(15, 23, 55, 0.04);
 }
-
 .os-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   background: #f0f5ff;
   border: 1px dashed #c7d6ff;
-  color: #3b5bff;
+  color: #1f4bc1;
   font-size: 13px;
   line-height: 1.6;
   padding: 10px 14px;
   border-radius: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+}
+.os-tip .anticon {
+  font-size: 14px;
+  flex: none;
 }
 
+/* ——— 公文版式正文（与制度详情页一致） ——— */
+.os-doc {
+  max-width: 860px;
+  margin: 0 auto;
+  font-family: 'FangSong_GB2312', '仿宋_GB2312', 'FangSong', '仿宋', 'STFangsong', 'Songti SC', serif;
+}
+.os-doc-title {
+  margin: 6px 0 6px;
+  text-align: center;
+  font-family: 'SimHei', '黑体', 'Heiti SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1f2438;
+  line-height: 1.5;
+}
+.os-doc-meta {
+  text-align: center;
+  font-size: 16px;
+  color: #5b647a;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
 .os-sec {
-  padding: 12px 0 16px;
-  border-bottom: 1px dashed #f1f4f9;
   scroll-margin-top: 84px;
 }
-.os-sec:last-child {
-  border-bottom: none;
-}
 .os-sec-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 8px;
-  font-size: 16px;
+  font-family: 'SimHei', '黑体', 'Heiti SC', 'STHeiti', 'Microsoft YaHei', sans-serif;
+  font-size: 21px;
   font-weight: 700;
-  color: #1f2440;
+  line-height: 1.7;
+  color: #1f2438;
+  text-indent: 2em;
+  letter-spacing: 0.5px;
+  margin: 28px 0 8px;
 }
 .os-sec.lv1 .os-sec-title {
-  font-size: 15px;
-  color: #334155;
+  font-family: 'KaiTi_GB2312', '楷体_GB2312', 'KaiTi', '楷体', 'STKaiti', serif;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 20px 0 8px;
 }
-.os-sec.lv2 .os-sec-title {
-  font-size: 14px;
-  color: #475569;
-}
-.os-sec-btn.ant-btn {
-  margin-left: auto;
-  padding: 0 6px;
-  height: auto;
-  opacity: 0.72;
-  transition: opacity 0.15s ease;
-}
-.os-sec:hover .os-sec-btn.ant-btn {
-  opacity: 1;
-}
-.os-sec-badge {
-  font-size: 12px;
-  font-weight: 600;
-  color: #15803d;
-  background: #eafaf1;
-  border-radius: 999px;
-  padding: 1px 8px;
+.os-sec.lv2 .os-sec-title,
+.os-sec.lv3 .os-sec-title {
+  font-family: 'FangSong_GB2312', '仿宋_GB2312', 'FangSong', '仿宋', 'STFangsong', 'Songti SC', serif;
+  font-size: 21px;
+  font-weight: 700;
 }
 .os-sec-content {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.95;
-  color: #334155;
+  margin: 0 0 6px;
+  font-family: 'FangSong_GB2312', '仿宋_GB2312', 'FangSong', '仿宋', 'STFangsong', 'Songti SC', serif;
+  font-size: 21px;
+  line-height: 1.85;
+  letter-spacing: 0.3px;
+  color: #1f2438;
   text-indent: 2em;
+  user-select: text;
 }
 
-/* 弹窗内引用的段落 */
+/* 批注高亮：按反馈类型区分颜色（赞成-绿 / 修改-黄 / 删除-红） */
+.os-mark {
+  background: #fff1b8;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+  border-bottom: 2px solid #f0b400;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.os-mark-approve {
+  background: #e3f7e9;
+  border-bottom-color: #34a853;
+}
+.os-mark-approve:hover,
+.os-mark-approve.on {
+  background: #c8efd4;
+}
+.os-mark-modify {
+  background: #fff1b8;
+  border-bottom-color: #f0b400;
+}
+.os-mark-modify:hover,
+.os-mark-modify.on {
+  background: #ffe58f;
+}
+.os-mark-delete {
+  background: #ffe3e3;
+  border-bottom-color: #e5484d;
+  text-decoration: line-through;
+  text-decoration-color: rgba(229, 72, 77, 0.7);
+}
+.os-mark-delete:hover,
+.os-mark-delete.on {
+  background: #ffd0d0;
+}
+
+/* 选中文字后浮出的反馈类型菜单（赞成 / 修改 / 删除） */
+.os-fb-menu {
+  position: fixed;
+  z-index: 60;
+  transform: translate(-50%, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e2e8f4;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 55, 0.16);
+  animation: os-pop 0.14s ease-out;
+}
+.os-fb-opt {
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.os-fb-opt.t-approve {
+  color: #1a7f37;
+}
+.os-fb-opt.t-approve:hover {
+  background: #e3f7e9;
+}
+.os-fb-opt.t-modify {
+  color: #a16207;
+}
+.os-fb-opt.t-modify:hover {
+  background: #fff1b8;
+}
+.os-fb-opt.t-delete {
+  color: #c92a2a;
+}
+.os-fb-opt.t-delete:hover {
+  background: #ffe3e3;
+}
+@keyframes os-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* 弹窗内引用的选中内容 */
 .os-quote {
-  background: #f7f9fc;
-  border-left: 3px solid #c7d6ff;
+  background: #fff9e6;
+  border-left: 3px solid #f0b400;
   border-radius: 6px;
   padding: 10px 12px;
   margin-bottom: 14px;
-  max-height: 120px;
+  max-height: 140px;
   overflow: auto;
+}
+.os-quote-label {
+  display: block;
+  font-size: 12px;
+  color: #a3862e;
+  margin-bottom: 4px;
+}
+.os-quote p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #5c4a12;
+}
+
+/* 反馈弹窗表单 */
+.os-fb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.os-fb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.os-fb-label {
+  flex: 0 0 76px;
+  padding-top: 6px;
   font-size: 13px;
-  line-height: 1.7;
-  color: #64748b;
+  font-weight: 600;
+  color: #5b647a;
+  text-align: right;
+  white-space: nowrap;
+}
+.os-fb-req {
+  color: #e5484d;
+  font-style: normal;
+  margin-left: 2px;
+}
+.os-fb-ctrl {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.os-fb-ctrl .ant-upload-list {
+  margin-top: 6px;
+}
+.os-fb-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.6;
 }
 
 .os-main {
@@ -162,14 +719,55 @@
   text-align: center;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .os-layout {
     flex-direction: column;
   }
-  .os-toc {
+  .os-side,
+  .os-fb-panel {
     position: static;
     width: 100%;
-    flex: 1 1 auto;
-    max-height: none;
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+  .os-toc ul {
+    max-height: 260px;
+    flex: none;
+  }
+  .os-fb-list {
+    max-height: 340px;
+    flex: none;
+  }
+  .os-fb-panel.collapsed {
+    width: 100%;
+    flex: none;
+    padding: 12px 14px;
+    align-items: stretch;
+  }
+  .os-fb-expand {
+    flex-direction: row;
+    justify-content: center;
+    height: auto;
+    padding: 6px 0;
+  }
+  .os-fb-expand-txt {
+    writing-mode: horizontal-tb;
+    letter-spacing: 1.5px;
+  }
+  .os-fb-expand-arrow {
+    margin-top: 0;
+    transform: rotate(90deg);
+  }
+}
+@media (max-width: 900px) {
+  .os-body {
+    padding: 18px 18px 28px;
+  }
+  .os-banner-title {
+    font-size: 24px;
+  }
+  .os-doc-title {
+    font-size: 22px;
   }
 }

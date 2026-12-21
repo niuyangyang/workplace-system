@@ -9,24 +9,25 @@ import './appGrid.css'
    仅把子系统数据换成本项目的应用清单。
    交互与源项目一致：点击卡片 = 新标签页打开对应系统。 */
 
-// 首页应用中心只展示以下应用（其余应用入口已隐藏，路由保留可直达）
+// 首页应用中心展示的应用及顺序（其余应用入口已隐藏，路由保留可直达）
 const HOME_APP_IDS = [
   'bigscreen', // 数据大屏
-  'qa', // 智能问答
+  'persona', // 人物画像
+  'policy', // 制度前台
+  'system', // 制度管理（制度后台）
   'worksummary', // 工作总结
+  'qa', // 智能问答
   'meeting', // 会议室预订
   'meal', // 员工订餐
   'docs', // 企业文档中心
   'org', // 人员组织
-  'system', // 制度管理
-  'policy', // 制度前台
-  'persona', // 人物画像
-  'agile', // 敏捷开发
-  'scaffold', // 脚手架
 ]
 
 export default function AppGrid() {
-  const homeApps = apps.filter((a) => HOME_APP_IDS.includes(a.id))
+  // 按 HOME_APP_IDS 的顺序展示（而非 apps 原始顺序）
+  const homeApps = HOME_APP_IDS.map((id) => apps.find((a) => a.id === id)).filter(
+    Boolean,
+  ) as typeof apps
   return (
     <section className="app-grid">
       <div className="portal-section-head">

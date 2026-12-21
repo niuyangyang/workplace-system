@@ -36,9 +36,9 @@
   border-radius: 6px;
   transition: all .15s;
 }
-.prd-toc-link:hover { color: #3b5bff; background: #f5f7ff; }
+.prd-toc-link:hover { color: #1f4bc1; background: #f5f7ff; }
 .prd-toc-link.is-active {
-  color: #3b5bff;
+  color: #1f4bc1;
   background: #eef2ff;
   font-weight: 600;
 }
@@ -74,7 +74,7 @@
 
 .prd-story {
   background: #f5f7ff;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
   padding: 8px 14px;
   margin: 10px 0;
   border-radius: 0 6px 6px 0;
@@ -82,7 +82,7 @@
   font-size: 13.5px;
   line-height: 1.7;
 }
-.prd-story b { color: #3b5bff; }
+.prd-story b { color: #1f4bc1; }
 
 .prd-flow {
   background: #0f1729;
@@ -113,7 +113,7 @@
   color: #5b647a;
   margin: 16px 0 0;
   padding-left: 10px;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
   line-height: 1.6;
 }
 
@@ -164,14 +164,14 @@
   border-radius: 8px;
 }
 .dp-tip b {
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 .dp-obj {
   font-weight: 600;
   color: #1f2a44;
 }
 .dp-scope {
-  color: #3b5bff;
+  color: #1f4bc1;
   background: #eef2ff;
   border-radius: 4px;
   padding: 1px 8px;

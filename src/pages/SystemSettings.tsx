@@ -40,12 +40,7 @@ import {
   SearchOutlined,
   LogoutOutlined,
   DeleteOutlined,
-  UserOutlined,
   ReadOutlined,
-  SafetyOutlined,
-  AppstoreOutlined,
-  ToolOutlined,
-  FileSearchOutlined,
   ApartmentOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -60,7 +55,6 @@ import type { OrgNode } from '../data/org'
 import './orgCenter.css'
 import './scaffold.css'
 import { Link } from 'react-router-dom'
-import './agileDev.css'
 
 const { Content, Header } = Layout
 const { Title, Text } = Typography
@@ -144,9 +138,6 @@ function rolesFromDuties(duties: string[] = []): string[] {
   duties.forEach((d) => (DUTY_ROLE_MAP[d] || []).forEach((r) => set.add(r)))
   return Array.from(set)
 }
-
-// 系统设置子树对应的菜单 key（仅超级管理员可见）
-const SYSTEM_KEYS = new Set<MenuKey>(['user', 'role', 'menuMgmt', 'config', 'secret', 'token', 'apiLog', 'taskTool', 'logs'])
 
 /* ================================ 种子数据 ================================ */
 
@@ -324,32 +315,23 @@ const seedConfigs: ConfigRow[] = [
 
 /* ================================ 视图：控制面板 ================================ */
 
-function DashboardView({ onNavigate, isSuper }: { onNavigate: (m: MenuKey) => void; isSuper: boolean }) {
+function DashboardView({ onNavigate }: { onNavigate: (m: MenuKey) => void }) {
   const now = new Date()
   const hour = now.getHours()
   const greeting = hour < 6 ? '凌晨好' : hour < 9 ? '早上好' : hour < 12 ? '上午好' : hour < 14 ? '中午好' : hour < 18 ? '下午好' : '晚上好'
   const dateStr = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(now)
 
   const quickEntries: { key: MenuKey; label: string; icon: React.ReactNode; color: string }[] = [
-    { key: 'teacher', label: '教师管理', icon: <IdcardOutlined />, color: '#3b5bff' },
+    { key: 'teacher', label: '教师管理', icon: <IdcardOutlined />, color: '#1f4bc1' },
     { key: 'student', label: '学生管理', icon: <ReadOutlined />, color: '#0ea5e9' },
-    { key: 'user', label: '用户管理', icon: <UserOutlined />, color: '#7c3aed' },
     { key: 'org', label: '组织管理', icon: <ApartmentOutlined />, color: '#10b981' },
-    { key: 'role', label: '角色管理', icon: <SafetyOutlined />, color: '#f59e0b' },
-    { key: 'menuMgmt', label: '菜单管理', icon: <AppstoreOutlined />, color: '#ef4444' },
-    { key: 'config', label: '系统配置', icon: <ToolOutlined />, color: '#14b8a6' },
-    { key: 'logs', label: '操作日志', icon: <FileSearchOutlined />, color: '#6366f1' },
   ]
 
   const todos: { label: string; count: number; target: MenuKey }[] = [
-    { label: '待审核用户新增申请', count: 3, target: 'user' },
-    { label: '待处理角色权限变更', count: 2, target: 'role' },
-    { label: '待确认菜单授权调整', count: 1, target: 'menuMgmt' },
-    { label: '待更新系统配置项', count: 1, target: 'config' },
+    { label: '待完善教师档案信息', count: 3, target: 'teacher' },
+    { label: '待核对新生分班名单', count: 2, target: 'student' },
   ]
   const todoTotal = todos.reduce((acc, t) => acc + t.count, 0)
-  // 非超级管理员看不到系统设置相关待办
-  const visibleTodos = todos.filter((t) => isSuper || !SYSTEM_KEYS.has(t.target))
 
   const dynamics: { color: string; text: string; time: string }[] = [
     { color: 'green', text: '张明 新增了配置项 oauth.clientId', time: '10 分钟前' },
@@ -386,7 +368,7 @@ function DashboardView({ onNavigate, isSuper }: { onNavigate: (m: MenuKey) => vo
       {/* 快捷入口 */}
       <Card className="org-card" title="快捷入口" style={{ marginTop: 16 }}>
         <div className="scaf-quick-grid">
-          {quickEntries.filter((q) => isSuper || !SYSTEM_KEYS.has(q.key)).map((q) => (
+          {quickEntries.map((q) => (
             <div key={q.key} className="scaf-quick-item" onClick={() => onNavigate(q.key)}>
               <div className="scaf-quick-icon" style={{ color: q.color, background: `${q.color}14` }}>
                 {q.icon}
@@ -400,10 +382,10 @@ function DashboardView({ onNavigate, isSuper }: { onNavigate: (m: MenuKey) => vo
       {/* 待办事项 + 系统动态 */}
       <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
         <Col xs={24} lg={14}>
-          <Card className="org-card" title={`待办事项（${visibleTodos.length}）`}>
+          <Card className="org-card" title={`待办事项（${todos.length}）`}>
             <div className="scaf-todo-list">
-              {visibleTodos.length === 0 && <div className="scaf-menu-empty">暂无待办事项</div>}
-              {visibleTodos.map((t) => (
+              {todos.length === 0 && <div className="scaf-menu-empty">暂无待办事项</div>}
+              {todos.map((t) => (
                 <div key={t.label} className="scaf-todo-row">
                   <span className="scaf-todo-label">{t.label}</span>
                   <Tag color="blue">{t.count}</Tag>
@@ -1240,7 +1222,7 @@ function UserView({
     message.success(u.locked ? '用户已解锁' : '用户已锁定，需在后台手动解锁')
   }
 
-  const AVATAR_COLORS = ['#3b5bff', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#7c3aed', '#14b8a6', '#ec4899']
+  const AVATAR_COLORS = ['#1f4bc1', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#7c3aed', '#14b8a6', '#ec4899']
 
   const columns: TableColumnsType<SysUser> = [
     {
@@ -1873,7 +1855,7 @@ function TaskToolView() {
           <Progress
             percent={progress}
             status={status === 'running' ? 'active' : status === 'success' ? 'success' : 'normal'}
-            strokeColor={{ from: '#7c3aed', to: '#3b5bff' }}
+            strokeColor={{ from: '#7c3aed', to: '#1f4bc1' }}
           />
         </div>
 
@@ -2782,14 +2764,47 @@ function OrgView() {
   return <OrgTreeView orgTree={orgTree} setOrgTree={setOrgTree} />
 }
 
+/* ----------------------------- 系统设置（已整体迁入「人员组织」应用） ----------------------------- */
+
+/** 系统设置子模块 key（人员组织应用侧边栏「系统设置」子菜单使用） */
+export type SystemSettingsKey =
+  | 'user'
+  | 'role'
+  | 'menuMgmt'
+  | 'config'
+  | 'secret'
+  | 'token'
+  | 'apiLog'
+  | 'taskTool'
+  | 'logs'
+
+/** 系统设置模块视图集合：按 view 渲染对应的管理页面（供人员组织应用使用） */
+export function SystemSettingsView({ view }: { view: SystemSettingsKey }) {
+  const [users, setUsers] = useState<SysUser[]>(() => buildSeedUsers())
+  const [roles, setRoles] = useState<Role[]>(() => seedRoles.map((r) => ({ ...r })))
+  return (
+    <>
+      {view === 'user' && <UserView users={users} setUsers={setUsers} />}
+      {view === 'config' && <ConfigView />}
+      {view === 'secret' && <SecretView />}
+      {view === 'token' && <TokenView />}
+      {view === 'apiLog' && <ApiLogView />}
+      {view === 'role' && <RoleView roles={roles} setRoles={setRoles} users={users} />}
+      {view === 'menuMgmt' && <MenuView />}
+      {view === 'taskTool' && <TaskToolView />}
+      {view === 'logs' && <LogsView />}
+    </>
+  )
+}
+
 /* ----------------------------- 主组件 ----------------------------- */
 
-type MenuKey = 'dashboard' | 'teacher' | 'student' | 'user' | 'config' | 'role' | 'menuMgmt' | 'taskTool' | 'secret' | 'token' | 'apiLog' | 'logs' | 'org'
+type MenuKey = 'dashboard' | 'teacher' | 'student' | 'org'
 
 const MENU_STORAGE_KEY = 'scaffold:menu'
 
-// 菜单项：人员管理 + 系统设置（仅超级管理员可见）
-const buildMenuItems = (isSuper: boolean): MenuProps['items'] => [
+// 菜单项：控制面板 / 组织管理 / 人员管理（系统设置已整体迁入「人员组织」应用）
+const buildMenuItems: MenuProps['items'] = [
   { key: 'dashboard', icon: <DashboardOutlined />, label: '控制面板' },
   { key: 'org', icon: <ApartmentOutlined />, label: '组织管理' },
   {
@@ -2801,48 +2816,21 @@ const buildMenuItems = (isSuper: boolean): MenuProps['items'] => [
       { key: 'student', label: '学生管理' },
     ],
   },
-  ...(isSuper
-    ? [
-        {
-          key: 'settings',
-          icon: <SettingOutlined />,
-          label: '系统设置',
-          children: [
-            { key: 'user', label: '用户管理' },
-            { key: 'role', label: '角色管理' },
-            { key: 'menuMgmt', label: '菜单管理' },
-            { key: 'config', label: '系统配置' },
-      { key: 'secret', label: '密钥管理' },
-      { key: 'token', label: '令牌管理' },
-      { key: 'apiLog', label: '对接日志' },
-            { key: 'taskTool', label: '任务工具' },
-            { key: 'logs', label: '操作日志' },
-          ],
-        },
-      ]
-    : []),
 ]
 
 const menuLabelMap: Record<MenuKey, string[]> = {
   dashboard: ['控制面板'],
   teacher: ['人员管理', '教师管理'],
   student: ['人员管理', '学生管理'],
-  user: ['系统设置', '用户管理'],
-  config: ['系统设置', '系统配置'],
-  secret: ['系统设置', '密钥管理'],
-  token: ['系统设置', '令牌管理'],
-  apiLog: ['系统设置', '对接日志'],
-  role: ['系统设置', '角色管理'],
-  menuMgmt: ['系统设置', '菜单管理'],
-  taskTool: ['系统设置', '任务工具'],
-  logs: ['系统设置', '操作日志'],
   org: ['组织管理'],
 }
 
 export default function Scaffold() {
   const [menu, setMenu] = useState<MenuKey>(() => {
-    const saved = localStorage.getItem(MENU_STORAGE_KEY)
-    return (saved as MenuKey) || 'dashboard'
+    const saved = localStorage.getItem(MENU_STORAGE_KEY) as MenuKey
+    return (['dashboard', 'teacher', 'student', 'org'] as MenuKey[]).includes(saved)
+      ? saved
+      : 'dashboard'
   })
   const [collapsed, setCollapsed] = useState(false)
   const [openKeys, setOpenKeys] = useState<string[]>(['personnel'])
@@ -2859,7 +2847,6 @@ export default function Scaffold() {
   const [teachers, setTeachers] = useState<Teacher[]>(() => seedTeachers.map((t) => ({ ...t })))
   const [students, setStudents] = useState<Student[]>(() => seedStudents.map((s) => ({ ...s })))
   const [users, setUsers] = useState<SysUser[]>(() => buildSeedUsers())
-  const [roles, setRoles] = useState<Role[]>(() => seedRoles.map((r) => ({ ...r })))
 
   // 切换页面时持久化，刷新后停留在原页面
   useEffect(() => {
@@ -2871,16 +2858,10 @@ export default function Scaffold() {
     const u = users.find((x) => x.username === username)
     if (!u) return
     setImpersonated(u)
-    if (u.type !== '超级管理员' && SYSTEM_KEYS.has(menu)) {
-      setMenu('dashboard')
-    }
   }
 
   const exitImpersonate = () => {
     setImpersonated(null)
-    if (currentRole !== '超级管理员' && SYSTEM_KEYS.has(menu)) {
-      setMenu('dashboard')
-    }
   }
 
   const pickList = useMemo(() => {
@@ -2901,10 +2882,10 @@ export default function Scaffold() {
       <Header className="site-header site-header--solid">
         <div className="header-inner">
           <div className="header-left">
-            <Link to="/" className="brand">
+            <Link to="/home" className="brand">
               <span className="brand-logo" aria-hidden>
                 <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-                  <rect x="2" y="2" width="28" height="28" rx="8" fill="#3b5bff" />
+                  <rect x="2" y="2" width="28" height="28" rx="8" fill="#1f4bc1" />
                   <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
                   <rect x="17" y="8" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />
                   <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />
@@ -2997,30 +2978,21 @@ export default function Scaffold() {
               const latest = (keys as string[]).find((k) => !openKeys.includes(k))
               setOpenKeys(latest ? [latest] : [])
             }}
-            items={buildMenuItems(isSuper)}
+            items={buildMenuItems}
             onClick={({ key }) => {
-              if (key !== 'personnel' && key !== 'settings') setMenu(key as MenuKey)
+              if (key !== 'personnel') setMenu(key as MenuKey)
             }}
           />
         </aside>
         <Content className="org-content">
           <div className="org-container">
-            {menu === 'dashboard' && <DashboardView onNavigate={setMenu} isSuper={isSuper} />}
+            {menu === 'dashboard' && <DashboardView onNavigate={setMenu} />}
             {menu === 'teacher' && (
               <TeacherView teachers={teachers} setTeachers={setTeachers} users={users} setUsers={setUsers} />
             )}
             {menu === 'student' && (
               <StudentView students={students} setStudents={setStudents} users={users} setUsers={setUsers} />
             )}
-            {menu === 'user' && <UserView users={users} setUsers={setUsers} />}
-            {menu === 'config' && <ConfigView />}
-            {menu === 'secret' && <SecretView />}
-            {menu === 'token' && <TokenView />}
-            {menu === 'apiLog' && <ApiLogView />}
-            {menu === 'role' && <RoleView roles={roles} setRoles={setRoles} users={users} />}
-            {menu === 'menuMgmt' && <MenuView />}
-            {menu === 'taskTool' && <TaskToolView />}
-            {menu === 'logs' && <LogsView />}
             {menu === 'org' && <OrgView />}
           </div>
         </Content>

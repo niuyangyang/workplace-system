@@ -1,8 +1,9 @@
+/* 底部页脚：背景统一系统主色 #1f4bc1，文字用白色系保证可读 */
 .site-footer {
   width: 100%;
   padding: 0 !important;
-  background: #1f2430 !important;
-  color: #cbd5e1;
+  background: #1f4bc1 !important;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .footer-inner {
@@ -24,21 +25,24 @@
 .footer-contact .ant-space-item .ant-typography,
 .footer-follow .ant-typography,
 .footer-follow .ant-space-item .ant-typography {
-  color: #cbd5e1 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
   font-size: 13px;
 }
 
-.site-footer .ant-typography a {
-  color: #94a3b8 !important;
+.site-footer .ant-typography a,
+.site-footer a.ant-typography {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
-.site-footer .ant-typography a:hover {
-  color: #3b5bff !important;
+.site-footer .ant-typography a:hover,
+.site-footer a.ant-typography:hover {
+  color: #fff !important;
+  text-decoration: underline;
 }
 
 .footer-divider {
   margin: 32px 0 20px;
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 .footer-bottom {
@@ -51,8 +55,14 @@
 
 .footer-record,
 .footer-copyright {
-  color: #94a3b8 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
   font-size: 12px !important;
+}
+
+/* 备案号：主色底上白字高亮 */
+.footer-record {
+  color: #fff !important;
+  font-weight: 500 !important;
 }
 
 @media (max-width: 768px) {

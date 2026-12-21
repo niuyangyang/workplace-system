@@ -435,7 +435,7 @@ export default function CompanySite() {
             </button>
           ))}
         </nav>
-        <Link className="cs-ghost cs-ghost--sm" to="/">
+        <Link className="cs-ghost cs-ghost--sm" to="/home">
           进入数字总部
         </Link>
       </header>
@@ -459,7 +459,7 @@ export default function CompanySite() {
             星辉科技集团把组织、协作与决策收进同一个数字总部。{TOP_ORGS.length} 个一级组织、{ORG_PEOPLE.length} 名员工、16 间会议室，在同一套系统里运转。
           </p>
           <div className="cs-actions" data-reveal>
-            <Link className="cs-ghost" to="/">
+            <Link className="cs-ghost" to="/home">
               进入数字总部
             </Link>
             <button type="button" className="cs-textlink" onClick={() => goTo('system')}>

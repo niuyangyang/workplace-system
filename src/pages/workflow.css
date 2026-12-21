@@ -1,0 +1,206 @@
+/* 工作流程页：沿用门户次级页骨架（hero + portal），内容区全白极简 */
+.wf-layout { background: #f4f5f7; }
+
+.wf-portal { padding-bottom: 48px; }
+
+/* ---------- 流程时间轴 ---------- */
+.wf-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #fff;
+  border: 1px solid #e9edf5;
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+.wf-tl-item {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.wf-tl-dot {
+  flex: 0 0 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef1ff;
+  color: #1f4bc1;
+  font-size: 12px;
+  font-weight: 500;
+}
+.wf-tl-name {
+  font-size: 13px;
+  color: #1f2733;
+  white-space: nowrap;
+}
+.wf-tl-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: #dfe5f0;
+  margin: 0 14px;
+  min-width: 8px;
+}
+
+.wf-intro {
+  background: #f5f7ff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #5b647a;
+  margin-bottom: 20px;
+}
+
+/* ---------- 阶段卡 ---------- */
+.wf-stages {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.wf-stage {
+  background: #fff;
+  border: 1px solid #e9edf5;
+  border-radius: 10px;
+  padding: 24px;
+}
+.wf-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.wf-stage-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #eef1ff;
+  color: #1f4bc1;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.wf-stage-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1f2733;
+}
+.wf-goal {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #5b647a;
+}
+.wf-stage-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.wf-block h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2733;
+}
+.wf-block ul { margin: 0; padding-left: 18px; }
+.wf-block li {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #5b647a;
+}
+.wf-output {
+  margin: 0;
+  background: #f7f9fc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #5b647a;
+}
+.wf-evidence-title { margin-top: 18px !important; }
+.wf-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e9edf5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #1f4bc1;
+  cursor: pointer;
+}
+.wf-link:hover { background: #f6f8ff; }
+.wf-link span { flex: 0 0 auto; }
+
+/* ---------- 交付物清单 ---------- */
+.wf-deliverables { margin-top: 28px; }
+.wf-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.wf-sec-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  border-radius: 4px;
+  background: #eef1ff;
+  color: #1f4bc1;
+  font-size: 14px;
+}
+.wf-sec-head h2 { margin: 0; font-size: 18px; font-weight: 500; color: #1f2733; }
+
+.wf-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 8px;
+}
+.wf-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.wf-table th {
+  text-align: left;
+  background: #f7f9fc;
+  color: #5b647a;
+  font-weight: 500;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.wf-table td {
+  padding: 12px 14px;
+  border-top: 1px solid #eef1f6;
+  color: #4a5570;
+  line-height: 1.6;
+  vertical-align: top;
+}
+.wf-table .wf-strong { color: #1f2733; font-weight: 500; white-space: nowrap; }
+.wf-table .wf-muted { color: #7b8499; }
+
+@media (max-width: 768px) {
+  .wf-timeline { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; }
+  .wf-tl-line { display: none; }
+  .wf-stage { padding: 20px; }
+  .wf-stage-body { grid-template-columns: 1fr; gap: 20px; }
+  .wf-stage-head h2 { font-size: 16px; }
+}

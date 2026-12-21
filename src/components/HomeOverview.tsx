@@ -19,7 +19,7 @@ export default function HomeOverview() {
             title="待办事项"
             variant="borderless"
             extra={
-              <a onClick={() => navigate('/todos')} style={{ color: '#C8161E' }}>
+              <a onClick={() => navigate('/todos')} style={{ color: '#1f4bc1' }}>
                 更多
               </a>
             }
@@ -44,7 +44,7 @@ export default function HomeOverview() {
             title="通知公告"
             variant="borderless"
             extra={
-              <a onClick={() => navigate('/notices')} style={{ color: '#C8161E' }}>
+              <a onClick={() => navigate('/notices')} style={{ color: '#1f4bc1' }}>
                 更多
               </a>
             }

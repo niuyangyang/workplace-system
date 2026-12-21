@@ -556,7 +556,7 @@ export default function FloorPlan() {
 
       {/* 顶栏 */}
       <header className="fp-topbar">
-        <Link to="/" className="fp-back">‹ 应用中心</Link>
+        <Link to="/home" className="fp-back">‹ 应用中心</Link>
         <span className="fp-tb-date">{TODAY}</span>
         <div className="fp-tb-title">
           <span className="fp-tb-deco l">

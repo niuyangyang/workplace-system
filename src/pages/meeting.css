@@ -5,8 +5,10 @@
   margin: 0 auto;
 }
 
-.meeting-page {
+.portal.meeting-page {
   min-height: 60vh;
+  max-width: 1720px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
 }
 
 /* ---- 筛选栏 ---- */
@@ -27,7 +29,8 @@
 .filter-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 .filter-label {
   font-size: 13px;
@@ -49,14 +52,13 @@
   transition: all 0.18s ease;
 }
 .filter-pill:hover {
-  border-color: #0fb5a0;
-  color: #0fb5a0;
+  border-color: #1f4bc1;
+  color: #1f4bc1;
 }
 .filter-pill.is-active {
-  background: #0fb5a0;
-  border-color: #0fb5a0;
+  background: #1f4bc1;
+  border-color: #1f4bc1;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(15, 181, 160, 0.28);
 }
 .meeting-count {
   margin: 2px 0 18px;
@@ -73,8 +75,8 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  background: linear-gradient(90deg, #eafaf7 0%, #ffffff 60%);
-  border: 1px solid #cdeee8;
+  background: #eef3ff;
+  border: 1px solid #c7d6f5;
   border-radius: 10px;
   padding: 10px 14px;
   margin-bottom: 18px;
@@ -88,7 +90,7 @@
 }
 .rec-go {
   margin-left: 8px;
-  color: #0fb5a0;
+  color: #1f4bc1;
   font-weight: 600;
   cursor: pointer;
 }
@@ -96,141 +98,331 @@
   text-decoration: underline;
 }
 
-/* ---- 卡片画廊 ---- */
+/* ---- 会议室 banner 轮播 ---- */
+.meet-hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+.mh-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+  cursor: pointer;
+}
+.mh-slide.is-on {
+  opacity: 1;
+}
+.mh-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);
+  transition: transform 6.5s linear;
+}
+.mh-slide.is-on .mh-img {
+  transform: scale(1.09);
+}
+.mh-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 18, 28, 0.42) 0%,
+    rgba(8, 18, 28, 0.3) 42%,
+    rgba(8, 18, 28, 0.72) 100%
+  );
+}
+.mh-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 96px;
+}
+.mh-eyebrow {
+  font-size: 12.5px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+.mh-center h1 {
+  margin: 10px 0 0;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.mh-center p {
+  margin: 14px 0 0;
+  max-width: 640px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+.mh-date {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.mh-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(10, 22, 34, 0.28);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+  font-family: inherit;
+}
+.mh-arrow:hover {
+  background: rgba(10, 22, 34, 0.5);
+}
+.mh-prev {
+  left: 20px;
+}
+.mh-next {
+  right: 20px;
+}
+.mh-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.mh-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.mh-dots i.on {
+  width: 22px;
+  background: #fff;
+}
+
+/* ---- 左侧筛选 + 右侧主内容 ---- */
+.meeting-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.meeting-side {
+  flex: 0 0 236px;
+  position: sticky;
+  top: 76px;
+  background: #fff;
+  border: 1px solid #d6e0f5;
+  border-radius: 14px;
+  padding: 16px 15px 10px;
+}
+.meeting-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.meeting-filters {
+  margin-bottom: 0;
+}
+.meeting-filters .filter-row {
+  margin-bottom: 16px;
+}
+.meeting-filters .filter-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.meeting-filters .filter-label {
+  min-width: 0;
+  text-align: left;
+}
+.meeting-search {
+  width: 100%;
+}
+
+/* ---- 卡片画廊（全幅影像卡 · Bento 节奏） ---- */
 .meeting-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  grid-auto-flow: dense;
+}
+@media (min-width: 1500px) {
+  .meeting-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .room-card {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: 12px;
+  border: 1px solid #d6e0f5;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
 }
 .room-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(20, 30, 60, 0.12);
+  border-color: #1f4bc1;
+}
+.room-card--xl {
+  grid-column: span 2;
 }
 .room-cover {
   position: relative;
-  height: 160px;
-  background-size: cover;
-  background-position: center;
+  flex: 1 1 auto;
+  min-height: 226px;
   overflow: hidden;
 }
+.room-card--xl .room-cover {
+  min-height: 296px;
+}
+.room-cover-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.room-card:hover .room-cover-img {
+  transform: scale(1.05);
+}
 .room-cover::after {
-  /* 照片压暗渐变，保证状态角标与人数徽标可读 */
+  /* 底部渐变遮罩：压住房名与房号 */
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 55, 0.08) 0%, rgba(15, 23, 55, 0) 40%, rgba(15, 23, 55, 0.22) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(10, 22, 34, 0.28) 0%,
+    rgba(10, 22, 34, 0) 36%,
+    rgba(8, 18, 28, 0.74) 100%
+  );
   pointer-events: none;
 }
 .room-status {
   position: absolute;
   top: 12px;
-  right: 12px;
+  left: 12px;
   z-index: 2;
   color: #fff;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 .room-cap {
   position: absolute;
   top: 12px;
-  left: 12px;
+  right: 12px;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(15, 23, 55, 0.42);
+  background: rgba(10, 22, 34, 0.5);
   color: #fff;
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   padding: 3px 10px;
   border-radius: 999px;
 }
-.room-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-  padding: 16px 16px 14px;
+.room-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 2;
 }
 .room-name {
   margin: 0;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.25;
-  color: #1f2433;
+  color: #fff;
 }
 .room-loc {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
-  color: #5b647a;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 2px;
 }
-.room-devices {
+.room-body {
+  padding: 10px 14px 12px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-direction: column;
+  gap: 9px;
+  background: #fff;
 }
-.room-device-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0;
-  padding: 2px 8px;
-  font-size: 12px;
-  background: #eef6f5;
-  color: #0a8f7e;
-  border: 1px solid #d4ece8;
-  border-radius: 6px;
+.room-slice {
+  position: relative;
+  height: 5px;
+  border-radius: 3px;
+  background: #eaf2f0;
+  overflow: hidden;
+}
+.room-slice .sl-occ {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #b9c6c2;
+}
+.room-slice .sl-now {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 1.5px;
+  background: #ef4444;
 }
 .room-foot {
-  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 6px;
+  gap: 10px;
 }
 .room-next {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: 12.5px;
   color: #5b647a;
+  min-width: 0;
 }
-.book-btn {
-  height: auto;
-  padding: 5px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  color: #fff;
-  background: #0fb5a0;
-  border-color: #0fb5a0;
-  box-shadow: 0 4px 12px rgba(15, 181, 160, 0.25);
-}
-.book-btn:hover:not(:disabled) {
-  color: #fff !important;
-  background: #0da48f !important;
-  border-color: #0da48f !important;
-}
-.book-btn:active:not(:disabled) {
-  transform: scale(0.96);
-}
-.book-btn:disabled {
-  color: #9aa3b2 !important;
-  background: #e8ebf2 !important;
-  border-color: #e8ebf2 !important;
-  box-shadow: none;
+.room-devices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .meeting-empty {
@@ -267,11 +459,356 @@
   color: #9aa3b2;
 }
 
-@media (max-width: 768px) {
-  .meeting-search {
+@media (max-width: 1100px) {
+  .meeting-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .meeting-layout {
+    flex-direction: column;
+  }
+  .meeting-side {
+    position: static;
+    flex: none;
     width: 100%;
+  }
+  .meeting-filters .filter-group {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 720px) {
+  .meet-hero {
+    height: 320px;
+  }
+  .mh-center {
+    padding: 0 64px;
+  }
+  .mh-center h1 {
+    font-size: 26px;
+  }
+  .mh-center p {
+    font-size: 13px;
+  }
+  .mh-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+  .mh-prev {
+    left: 12px;
+  }
+  .mh-next {
+    right: 12px;
   }
   .meeting-grid {
     grid-template-columns: 1fr;
   }
+  .room-card--xl {
+    grid-column: auto;
+  }
+  .room-cover,
+  .room-card--xl .room-cover {
+    min-height: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-cover-img {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- 视图切换器 ---- */
+.meeting-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.view-switch {
+  display: inline-flex;
+  gap: 3px;
+  background: #eceff5;
+  padding: 3px;
+  border-radius: 9px;
+}
+.vs-btn {
+  border: 0;
+  background: transparent;
+  color: #5b647a;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+.vs-btn:hover {
+  color: #1f4bc1;
+}
+.vs-btn.on {
+  background: #fff;
+  color: #1f4bc1;
+  box-shadow: 0 1px 3px rgba(20, 30, 50, 0.1);
+}
+
+/* ---- 紧凑行视图 ---- */
+.meeting-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #d6e0f5;
+  border-radius: 12px;
+  padding: 12px 16px 12px 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.mrow:hover {
+  border-color: #1f4bc1;
+  background: #eef3ff;
+}
+.mrow-cover {
+  flex: 0 0 168px;
+  height: 112px;
+  border-radius: 9px;
+  background-size: cover;
+  background-position: center;
+}
+.mrow-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mrow-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mrow-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2433;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mrow-tag {
+  flex: none;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.mrow-meta {
+  font-size: 12.5px;
+  color: #5b647a;
+  font-variant-numeric: tabular-nums;
+}
+.mrow-time {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mrow-time-label {
+  font-size: 11px;
+  color: #9aa3b2;
+  font-variant-numeric: tabular-nums;
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 10px);
+  gap: 3px;
+}
+.slot {
+  width: 10px;
+  height: 16px;
+  border-radius: 2.5px;
+  background: #e3f0ed;
+}
+.slot.busy {
+  background: #b9c6c2;
+}
+.slot.nowcol {
+  outline: 1.5px solid #ef4444;
+  outline-offset: 1px;
+}
+.mrow .book-btn {
+  flex: none;
+}
+
+/* ---- 信息面板视图 ---- */
+.meeting-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.mpanel {
+  display: flex;
+  background: #fff;
+  border: 1px solid #d6e0f5;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.mpanel:hover {
+  border-color: #1f4bc1;
+  background: #eef3ff;
+}
+.mpanel-cover {
+  position: relative;
+  flex: 0 0 200px;
+  min-height: 216px;
+  overflow: hidden;
+}
+.mpanel-cover .room-cover-img {
+  transition: none;
+}
+.mpanel-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mpanel-titlerow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.mpanel-titlerow h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2433;
+}
+.mpanel-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  color: #9aa3b2;
+  font-weight: 600;
+}
+.mpanel-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  color: #5b647a;
+}
+.room-cap-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.mpanel-state {
+  font-weight: 600;
+}
+.mpanel-free {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  background: #eef3ff;
+  border: 1px dashed #c7d6f5;
+  border-radius: 9px;
+}
+.mpanel-free-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+.mpanel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.free-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a40a8;
+  background: #fff;
+  border: 1px solid #c7d6f5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.free-none {
+  font-size: 12px;
+  color: #9aa3b2;
+}
+.mpanel-foot {
+  margin-top: auto;
+}
+
+@media (max-width: 1100px) {
+  .meeting-panels {
+    grid-template-columns: 1fr;
+  }
+  .mrow-time {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .mrow {
+    flex-wrap: wrap;
+  }
+  .mrow-cover {
+    flex: 0 0 120px;
+    height: 90px;
+  }
+  .mrow-main {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .mrow .book-btn {
+    margin-left: auto;
+  }
+  .mpanel {
+    flex-direction: column;
+  }
+  .mpanel-cover {
+    flex: none;
+    height: 150px;
+    min-height: 0;
+    width: 100%;
+  }
+}
+
+/* ---- 预订按钮（统一主色 #1f4bc1） ---- */
+.book-btn {
+  height: auto;
+  padding: 5px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff !important;
+  background: #1f4bc1 !important;
+  border-color: #1f4bc1 !important;
+}
+.book-btn:hover:not(:disabled) {
+  color: #fff !important;
+  background: #1a40a8 !important;
+  border-color: #1a40a8 !important;
+}
+.book-btn:disabled {
+  color: #fff !important;
+  background: #c9d2d8 !important;
+  border-color: #c9d2d8 !important;
 }

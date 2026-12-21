@@ -27,10 +27,10 @@ export interface Dish {
 }
 
 export const MEAL_CATEGORIES: MealCategory[] = [
-  { id: 'lunch', name: '午餐套餐', dot: '#e8543f' },
+  { id: 'lunch', name: '午餐套餐', dot: '#5b7fe0' },
   { id: 'dinner', name: '晚餐套餐', dot: '#1f8a5d' },
-  { id: 'night', name: '加班夜宵', dot: '#a5661f' },
-  { id: 'drink', name: '饮品小食', dot: '#2a7fd4' },
+  { id: 'night', name: '加班夜宵', dot: '#3d63d6' },
+  { id: 'drink', name: '饮品小食', dot: '#1f4bc1' },
 ]
 
 const G = {

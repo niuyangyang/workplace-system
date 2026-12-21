@@ -132,7 +132,7 @@ export default function MealOrdering() {
         {/* 点餐页头 */}
         {tab === 'order' && (
           <header className="meal-apphead">
-            <button type="button" className="meal-back" onClick={() => navigate('/')}>
+            <button type="button" className="meal-back" onClick={() => navigate('/home')}>
               <LeftOutlined /> 应用中心
             </button>
             <h1 className="meal-apphead-title">今天吃什么</h1>

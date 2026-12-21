@@ -27,6 +27,7 @@ import {
   HomeOutlined,
   TeamOutlined,
   ApartmentOutlined,
+  SettingOutlined,
   PlusOutlined,
   UserOutlined,
   UserSwitchOutlined,
@@ -39,6 +40,8 @@ import Navbar from '../components/Navbar'
 import EChart from '../components/EChart'
 import type { EChartsOption } from 'echarts'
 import './orgCenter.css'
+import './scaffold.css'
+import { SystemSettingsView, type SystemSettingsKey } from './SystemSettings'
 import { ORG_TREE, ORG_PEOPLE } from '../data/org'
 
 const { Content } = Layout
@@ -969,7 +972,7 @@ function HomeView({ orgTree }: { orgTree: OrgNode[] }) {
 
   // 通用折线图配置（单系列）
   const buildLineOption = (name: string, labels: string[], data: number[]): EChartsOption => ({
-    color: ['#3b5bff'],
+    color: ['#1f4bc1'],
     tooltip: { trigger: 'axis' },
     grid: { left: 40, right: 24, top: 24, bottom: 48 },
     xAxis: {
@@ -1011,7 +1014,7 @@ function HomeView({ orgTree }: { orgTree: OrgNode[] }) {
   ]
 
   const rateOption: EChartsOption = {
-    color: ['#3b5bff', '#ff7875'],
+    color: ['#1f4bc1', '#ff7875'],
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v) => `${v}%` },
     legend: { data: ['入职率', '离职率'], bottom: 0 },
     grid: { left: 36, right: 16, top: 24, bottom: 64 },
@@ -1126,7 +1129,35 @@ function HomeView({ orgTree }: { orgTree: OrgNode[] }) {
 
 /* ----------------------------- 主组件 ----------------------------- */
 
-type MenuKey = 'home' | 'people' | 'org'
+type MenuKey = 'home' | 'people' | 'org' | SystemSettingsKey
+
+// 菜单标签（面包屑用）：系统设置子菜单沿用原脚手架的分组路径
+const MENU_LABELS: Record<MenuKey, string[]> = {
+  home: ['首页'],
+  people: ['人员管理'],
+  org: ['组织管理'],
+  user: ['系统设置', '用户管理'],
+  role: ['系统设置', '角色管理'],
+  menuMgmt: ['系统设置', '菜单管理'],
+  config: ['系统设置', '系统配置'],
+  secret: ['系统设置', '密钥管理'],
+  token: ['系统设置', '令牌管理'],
+  apiLog: ['系统设置', '对接日志'],
+  taskTool: ['系统设置', '任务工具'],
+  logs: ['系统设置', '操作日志'],
+}
+
+const SETTINGS_KEYS = new Set<string>([
+  'user',
+  'role',
+  'menuMgmt',
+  'config',
+  'secret',
+  'token',
+  'apiLog',
+  'taskTool',
+  'logs',
+])
 
 // 记住当前所在子页面，刷新后恢复到该页面
 const MENU_STORAGE_KEY = 'orgcenter:menu'
@@ -1142,6 +1173,7 @@ export default function OrgCenter() {
   })
   const [orgTree, setOrgTree] = useState<OrgNode[]>(initialOrgTree)
   const [collapsed, setCollapsed] = useState(false)
+  const [openKeys, setOpenKeys] = useState<string[]>(['settings'])
 
   // 进入系统后清除 entry 标记，保证后续刷新按保存的页面恢复
   useEffect(() => {
@@ -1159,9 +1191,25 @@ export default function OrgCenter() {
     { key: 'home', icon: <HomeOutlined />, label: '首页' },
     { key: 'people', icon: <TeamOutlined />, label: '人员管理' },
     { key: 'org', icon: <ApartmentOutlined />, label: '组织管理' },
+    {
+      key: 'settings',
+      icon: <SettingOutlined />,
+      label: '系统设置',
+      children: [
+        { key: 'user', label: '用户管理' },
+        { key: 'role', label: '角色管理' },
+        { key: 'menuMgmt', label: '菜单管理' },
+        { key: 'config', label: '系统配置' },
+        { key: 'secret', label: '密钥管理' },
+        { key: 'token', label: '令牌管理' },
+        { key: 'apiLog', label: '对接日志' },
+        { key: 'taskTool', label: '任务工具' },
+        { key: 'logs', label: '操作日志' },
+      ],
+    },
   ]
 
-  const menuLabel = menu === 'home' ? '首页' : menu === 'people' ? '人员管理' : '组织管理'
+  const crumbs = MENU_LABELS[menu] ?? ['首页']
   const breadcrumb = (
     <>
       <Button
@@ -1171,7 +1219,9 @@ export default function OrgCenter() {
         onClick={() => setCollapsed((c) => !c)}
         aria-label="收起/展开菜单"
       />
-      <Breadcrumb items={[{ title: '人员组织' }, { title: menuLabel }]} />
+      <Breadcrumb
+        items={[{ title: '人员组织' }, ...crumbs.map((c) => ({ title: c }))]}
+      />
     </>
   )
 
@@ -1184,8 +1234,16 @@ export default function OrgCenter() {
             mode="inline"
             inlineCollapsed={collapsed}
             selectedKeys={[menu]}
+            openKeys={openKeys}
+            onOpenChange={(keys) => {
+              // 手风琴模式：同时只展开一个一级菜单
+              const latest = (keys as string[]).find((k) => !openKeys.includes(k))
+              setOpenKeys(latest ? [latest] : [])
+            }}
             items={menuItems}
-            onClick={({ key }) => setMenu(key as MenuKey)}
+            onClick={({ key }) => {
+              if (key !== 'settings') setMenu(key as MenuKey)
+            }}
           />
         </aside>
         <Content className="org-content">
@@ -1193,6 +1251,7 @@ export default function OrgCenter() {
             {menu === 'home' && <HomeView orgTree={orgTree} />}
             {menu === 'people' && <PeopleView orgTree={orgTree} />}
             {menu === 'org' && <OrgTreeView orgTree={orgTree} setOrgTree={setOrgTree} />}
+            {SETTINGS_KEYS.has(menu) && <SystemSettingsView view={menu as SystemSettingsKey} />}
           </div>
         </Content>
       </div>

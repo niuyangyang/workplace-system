@@ -7,7 +7,7 @@
 
 /* ——— 顶部 banner：深蓝渐变 ——— */
 .oc-banner {
-  background: linear-gradient(135deg, #0f2456 0%, #1e3a8a 48%, #2b4acb 100%);
+  background: linear-gradient(135deg, #0f2456 0%, #1f4bc1 48%, #4a6fe0 100%);
 }
 .oc-banner-inner {
   max-width: 1280px;
@@ -113,7 +113,7 @@
   font-weight: 600;
 }
 .oc-item-action.is-open {
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 .oc-item-action.is-closed {
   color: #94a3b8;

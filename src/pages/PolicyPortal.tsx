@@ -1,9 +1,10 @@
-import { withBase } from '../base'
-import { useMemo, useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useMemo, useRef, useState, useEffect } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Input, Card, Tag, Button, Typography, Empty, Divider, Pagination, Select } from 'antd'
+import type { Dayjs } from 'dayjs'
 import Navbar from '../components/Navbar'
 import PortalNav from '../components/PortalNav'
+import AppFooter from '../components/Footer'
 import {
   SearchOutlined,
   AppstoreOutlined,
@@ -11,7 +12,9 @@ import {
   BankOutlined,
   CalendarOutlined,
   ArrowLeftOutlined,
+  ArrowRightOutlined,
   SwapOutlined,
+  CloseOutlined,
 } from '@ant-design/icons'
 import {
   CATEGORIES,
@@ -27,7 +30,7 @@ import './policyPortal.css'
 
 const { Title, Text, Paragraph } = Typography
 
-type PortalPolicy = Policy & {
+export type PortalPolicy = Policy & {
   publishDate: string
   effectiveDate: string
   summary: string
@@ -57,6 +60,91 @@ const YEARS = Array.from(new Set(PORTAL_POLICIES.map((p) => p.publishDate.slice(
   (a, b) => Number(b) - Number(a),
 )
 
+/* ===================== 检索：分词 / 高亮 ===================== */
+export const tokenize = (s: string) =>
+  s
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+
+const escapeReg = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** 把文本中命中检索词的片段包成 <mark>（多个词按长词优先匹配） */
+export function Highlight({ text, terms }: { text: string; terms: string[] }) {
+  if (!terms.length) return <>{text}</>
+  const sorted = terms.slice().sort((a, b) => b.length - a.length)
+  const re = new RegExp(`(${sorted.map(escapeReg).join('|')})`, 'gi')
+  const parts = text.split(re)
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <mark className="pp-hl" key={i}>
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
+/* ===================== 高级检索条件（供 /app/policy/advanced 使用） ===================== */
+export type AdvRange = [Dayjs | null, Dayjs | null] | null
+export type AdvSort = 'default' | 'newest' | 'effective'
+export type AdvLogic = 'and' | 'or'
+/** 可参与「并且 / 或者」组合的检索条件字段 */
+export type AdvCondKey = 'name' | 'docNo' | 'summary' | 'category' | 'owner' | 'pub' | 'eff'
+export type AdvLogics = Record<AdvCondKey, AdvLogic>
+
+export interface AdvState {
+  name: string
+  docNo: string
+  summary: string
+  category: string[]
+  owner: string[]
+  pub: AdvRange
+  eff: AdvRange
+  sort: AdvSort
+  /** 每个条件字段各自的关系：与前面已填条件之间是「并且」还是「或者」 */
+  logics: AdvLogics
+}
+
+export const EMPTY_ADV: AdvState = {
+  name: '',
+  docNo: '',
+  summary: '',
+  category: [],
+  owner: [],
+  pub: null,
+  eff: null,
+  sort: 'default',
+  logics: {
+    name: 'and',
+    docNo: 'and',
+    summary: 'and',
+    category: 'and',
+    owner: 'and',
+    pub: 'and',
+    eff: 'and',
+  },
+}
+
+export const LOGIC_OPTIONS: { value: AdvLogic; label: string }[] = [
+  { value: 'and', label: '并且' },
+  { value: 'or', label: '或者' },
+]
+
+export const SORT_OPTIONS: { value: AdvSort; label: string }[] = [
+  { value: 'default', label: '综合排序' },
+  { value: 'newest', label: '最新发布' },
+  { value: 'effective', label: '最新生效' },
+]
+
+export const dstr = (d: Dayjs | null) => (d ? d.format('YYYY-MM-DD') : '')
+
 export default function PolicyPortal() {
   const [keyword, setKeyword] = useState('')
   const [sel, setSel] = useState<Record<string, Set<string>>>({
@@ -67,6 +155,7 @@ export default function PolicyPortal() {
   })
   const [page, setPage] = useState(1)
   const PAGE_SIZE = 10
+  const mainRef = useRef<HTMLElement>(null)
 
   // 筛选 / 关键词变化时回到第一页
   useEffect(() => {
@@ -82,38 +171,74 @@ export default function PolicyPortal() {
     })
   }
 
-  const reset = () =>
+  const reset = () => {
+    setKeyword('')
     setSel({ category: new Set(), owner: new Set(), status: new Set(), year: new Set() })
+  }
 
   const activeCount =
     sel.category.size + sel.owner.size + sel.status.size + sel.year.size + (keyword.trim() ? 1 : 0)
 
+  /** 列表高亮词：顶部关键词 */
+  const hlTerms = useMemo(() => tokenize(keyword), [keyword])
+
   const filtered = useMemo(() => {
-    const kw = keyword.trim().toLowerCase()
-    return PORTAL_POLICIES.filter((p) => {
-      if (kw) {
-        const hay = `${p.name}${p.docNo}${p.summary}${p.owner}${p.category}`.toLowerCase()
-        if (!hay.includes(kw)) return false
-      }
+    const kw = tokenize(keyword)
+    const list = PORTAL_POLICIES.filter((p) => {
+      const hay = `${p.name}${p.docNo}${p.summary}${p.owner}${p.category}`.toLowerCase()
+      if (kw.length && !kw.every((t) => hay.includes(t))) return false
       if (sel.category.size && !sel.category.has(p.category)) return false
       if (sel.owner.size && !sel.owner.has(p.owner)) return false
       if (sel.status.size && !sel.status.has(p.status)) return false
       if (sel.year.size && !sel.year.has(p.publishDate.slice(0, 4))) return false
       return true
     })
+    if (!kw.length) return list
+
+    // 综合排序：有关键词时按命中相关度降序
+    const score = (p: PortalPolicy) => {
+      let s = 0
+      const name = p.name.toLowerCase()
+      const docNo = p.docNo.toLowerCase()
+      const meta = `${p.owner}${p.category}`.toLowerCase()
+      const sum = p.summary.toLowerCase()
+      kw.forEach((t) => {
+        if (name.includes(t)) s += 3
+        if (docNo.includes(t)) s += 2
+        if (meta.includes(t)) s += 1.5
+        if (sum.includes(t)) s += 1
+      })
+      return s
+    }
+    return list.slice().sort((a, b) => score(b) - score(a))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [keyword, sel])
+
+  /** 当前生效的条件 chips（可逐个移除） */
+  const chips: { key: string; label: string; onRemove: () => void }[] = []
+  if (keyword.trim()) {
+    chips.push({ key: 'kw', label: `关键词：${keyword.trim()}`, onRemove: () => setKeyword('') })
+  }
+  sel.category.forEach((v) =>
+    chips.push({ key: `cat-${v}`, label: `分类：${v}`, onRemove: () => toggle('category', v) }),
+  )
+  sel.owner.forEach((v) =>
+    chips.push({ key: `own-${v}`, label: `部门：${v}`, onRemove: () => toggle('owner', v) }),
+  )
+  sel.year.forEach((v) =>
+    chips.push({ key: `year-${v}`, label: `年份：${v}`, onRemove: () => toggle('year', v) }),
+  )
 
   return (
     <div className="pp-page">
       {/* 顶部导航：与首页保持一致（品牌 Logo + 系统名称 + 消息 + 用户），滚动吸顶 */}
-      <Navbar solid sticky nav={<PortalNav />} />
+      <Navbar solid blue sticky nav={<PortalNav />} />
 
-      {/* 顶部 banner：全局搜索 */}
+      {/* 顶部 banner：全局搜索 + 高级检索入口 */}
       <section className="pp-banner">
         <div className="pp-banner-inner">
           <h1 className="pp-banner-title">企业制度库</h1>
-          <p className="pp-banner-sub">检索全量制度文件，支持按名称、文号或关键词查找</p>
+          <p className="pp-banner-sub">检索全量制度文件，支持按名称、文号或关键词查找，多个词用空格分隔</p>
           <div className="pp-banner-search">
             <Input
               size="large"
@@ -123,6 +248,10 @@ export default function PolicyPortal() {
               placeholder="搜索制度名称、文号或关键词"
               prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
             />
+            <Link to="/app/policy/advanced" className="pp-adv-link" title="进入高级检索">
+              <span>高级检索</span>
+              <ArrowRightOutlined />
+            </Link>
           </div>
           <div className="pp-banner-hot">
             <span className="pp-banner-hot-label">热门检索：</span>
@@ -196,7 +325,7 @@ export default function PolicyPortal() {
           </div>
         </aside>
 
-        <main className="pp-main">
+        <main className="pp-main" ref={mainRef}>
           <div className="pp-main-head">
             <Title level={4} className="pp-main-title">
               制度列表
@@ -210,9 +339,33 @@ export default function PolicyPortal() {
               )}
             </Text>
           </div>
+          {/* 当前生效的检索 / 筛选条件（可逐个移除） */}
+          {chips.length > 0 && (
+            <div className="pp-active">
+              <span className="pp-active-label">当前条件</span>
+              {chips.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  className="pp-chip"
+                  onClick={c.onRemove}
+                  title="移除该条件"
+                >
+                  {c.label}
+                  <CloseOutlined />
+                </button>
+              ))}
+            </div>
+          )}
 
           {filtered.length === 0 ? (
-            <Empty description="没有符合条件的制度" className="pp-empty" />
+            <Empty description="没有符合条件的制度" className="pp-empty">
+              {activeCount > 0 && (
+                <Button type="primary" onClick={reset}>
+                  清空检索条件
+                </Button>
+              )}
+            </Empty>
           ) : (
             <>
               <div className="pp-list">
@@ -222,8 +375,6 @@ export default function PolicyPortal() {
                     <Link
                       key={p.id}
                       to={`/app/policy/detail/${p.id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="pp-item-link"
                     >
                     <Card
@@ -231,15 +382,23 @@ export default function PolicyPortal() {
                       hoverable
                     >
                       <div className="pp-item-top">
-                        <span className="pp-item-name">{p.name}</span>
+                        <span className="pp-item-name">
+                          <Highlight text={p.name} terms={hlTerms} />
+                        </span>
                       </div>
                       <div className="pp-item-meta">
-                        <span className="pp-item-docno">{p.docNo}</span>
-                        <Tag color={draftCategoryColor[p.category] ?? 'default'}>{p.category}</Tag>
-                        <span className="pp-item-owner">{p.owner}</span>
+                        <span className="pp-item-docno">
+                          <Highlight text={p.docNo} terms={hlTerms} />
+                        </span>
+                        <Tag color={draftCategoryColor[p.category] ?? 'default'}>
+                          <Highlight text={p.category} terms={hlTerms} />
+                        </Tag>
+                        <span className="pp-item-owner">
+                          <Highlight text={p.owner} terms={hlTerms} />
+                        </span>
                       </div>
                       <Paragraph className="pp-item-summary" ellipsis={{ rows: 2 }}>
-                        {p.summary}
+                        <Highlight text={p.summary} terms={hlTerms} />
                       </Paragraph>
                       <div className="pp-item-foot">
                         <Text type="secondary" className="pp-item-date">
@@ -265,33 +424,39 @@ export default function PolicyPortal() {
           )}
         </main>
       </div>
+      <AppFooter />
     </div>
   )
 }
 
-// 独立详情页：从列表点开新标签页时渲染（无返回、无基础信息条）
+// 独立详情页：从列表点开（当前标签页内跳转）
 export function PolicyPortalDetail() {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
   const p = PORTAL_POLICIES.find((x) => x.id === id)
   if (!p) {
     return (
       <div className="pp-page">
-        <Navbar solid sticky nav={<PortalNav />} />
+        <Navbar solid blue sticky nav={<PortalNav />} />
         <Empty description="未找到该制度" style={{ marginTop: 120 }} />
+        <AppFooter />
       </div>
     )
   }
   return (
     <div className="pp-page">
-      <Navbar solid sticky nav={<PortalNav />} />
+      <Navbar solid blue sticky nav={<PortalNav />} />
       <PolicyDetail
         layout="doc"
         versions={buildPolicyVersions(p)}
-        onBack={() => {}}
-        onCompareClick={() =>
-          window.open(withBase(`/app/policy/diff/${p.id}`), '_blank', 'noopener,noreferrer')
+        onBack={() => navigate('/app/policy')}
+        onCompareClick={(oldVer, newVer) =>
+          navigate(
+            `/app/policy/diff/${p.id}?a=${encodeURIComponent(oldVer)}&b=${encodeURIComponent(newVer)}`,
+          )
         }
       />
+      <AppFooter />
     </div>
   )
 }
@@ -301,9 +466,15 @@ export function PolicyDiff() {
   const { id } = useParams<{ id: string }>()
   const p = PORTAL_POLICIES.find((x) => x.id === id)
   const versions = useMemo(() => (p ? buildPolicyVersions(p) : []), [p])
-  // 左侧为基准版本（最早版本），固定不可修改；右侧为对比版本，可切换
-  const oldVer = versions[0]?.version ?? ''
-  const [newVer, setNewVer] = useState(versions[versions.length - 1]?.version ?? '')
+  // 支持从详情页弹窗带参进入（a=旧版本，b=新版本）；无参时默认最早版本 vs 最新版本
+  const [searchParams] = useSearchParams()
+  const paramA = searchParams.get('a')
+  const paramB = searchParams.get('b')
+  const validA = paramA && versions.some((x) => x.version === paramA) ? paramA : ''
+  const validB = paramB && versions.some((x) => x.version === paramB) ? paramB : ''
+  // 左侧为基准版本（较早版本），固定不可修改；右侧为对比版本，可切换
+  const oldVer = validA || versions[0]?.version || ''
+  const [newVer, setNewVer] = useState(validB || versions[versions.length - 1]?.version || '')
 
   const versionOptions = versions.map((x) => ({
     value: x.version,
@@ -360,20 +531,21 @@ export function PolicyDiff() {
   if (!p) {
     return (
       <div className="pp-page">
-        <Navbar solid sticky nav={<PortalNav />} />
+        <Navbar solid blue sticky nav={<PortalNav />} />
         <Empty description="未找到该制度" style={{ marginTop: 120 }} />
+        <AppFooter />
       </div>
     )
   }
 
   return (
     <div className="pp-page">
-      <Navbar solid sticky nav={<PortalNav />} />
+      <Navbar solid blue sticky nav={<PortalNav />} />
       <div className="pd-diff-head">
         <div className="pd-diff-titlerow">
           <span className="pd-diff-name">{p.name}</span>
           <Tag color={policyStatusColor[p.status]}>{p.status}</Tag>
-          <Link to={`/app/policy/detail/${p.id}`} target="_blank" rel="noopener noreferrer" className="pd-diff-back">
+          <Link to={`/app/policy/detail/${p.id}`} className="pd-diff-back">
             <ArrowLeftOutlined /> 返回详情
           </Link>
         </div>
@@ -415,6 +587,7 @@ export function PolicyDiff() {
           rightTitle={`${nv?.version}（${nv?.publishDate}）`}
         />
       </div>
+      <AppFooter />
     </div>
   )
 }

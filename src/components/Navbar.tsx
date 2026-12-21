@@ -8,17 +8,17 @@ import './navbar.css'
 const { Header } = Layout
 const { Text } = Typography
 
-export default function Navbar({ solid = false, breadcrumb, title = '职场综合应用系统', siderRight = 220, collapsed = false, nav, sticky = false, userName = '张明', userExtra }: { solid?: boolean; breadcrumb?: React.ReactNode; title?: string; siderRight?: number; collapsed?: boolean; nav?: React.ReactNode; sticky?: boolean; userName?: string; userExtra?: React.ReactNode }) {
+export default function Navbar({ solid = false, blue = false, breadcrumb, title = '职场综合应用系统', siderRight = 220, collapsed = false, nav, sticky = false, userName = '张明', userExtra }: { solid?: boolean; blue?: boolean; breadcrumb?: React.ReactNode; title?: string; siderRight?: number; collapsed?: boolean; nav?: React.ReactNode; sticky?: boolean; userName?: string; userExtra?: React.ReactNode }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <Header className={`site-header${solid ? ' site-header--solid' : ''}${sticky ? ' site-header--sticky' : ''}`}>
+    <Header className={`site-header${solid ? ' site-header--solid' : ''}${blue ? ' site-header--blue' : ''}${sticky ? ' site-header--sticky' : ''}`}>
       <div className="header-inner">
         <div className="header-left">
-          <Link to="/" className="brand">
+          <Link to="/home" className="brand">
           <span className="brand-logo" aria-hidden>
             <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
-              <rect x="2" y="2" width="28" height="28" rx="8" fill="#3b5bff" />
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="#1f4bc1" />
               <rect x="8" y="8" width="7" height="7" rx="2" fill="#fff" />
               <rect x="17" y="8" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />
               <rect x="8" y="17" width="7" height="7" rx="2" fill="#fff" opacity="0.7" />

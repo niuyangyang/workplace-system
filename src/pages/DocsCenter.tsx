@@ -198,7 +198,7 @@ function DocTable({ rows }: { rows: DocItem[] }) {
       key: 'name',
       render: (name: string) => (
         <Space>
-          <FileTextOutlined style={{ color: '#3b5bff' }} />
+          <FileTextOutlined style={{ color: '#1f4bc1' }} />
           <span style={{ fontWeight: 500 }}>{name}</span>
         </Space>
       ),
@@ -339,7 +339,7 @@ function KbDetail({
       width: 280,
       render: (name: string, r) => (
         <Space>
-          <FileTextOutlined style={{ color: '#3b5bff' }} />
+          <FileTextOutlined style={{ color: '#1f4bc1' }} />
           <span style={{ fontWeight: 500 }}>{name}</span>
           {r.type === '表格' && <TableOutlined style={{ color: '#14b8a6' }} />}
           {r.type === '幻灯片' && <PlayCircleOutlined style={{ color: '#fa8c16' }} />}
@@ -2269,7 +2269,7 @@ export default function DocsCenter() {
             {searchResults.length > 0 ? (
               searchResults.map((r) => (
                 <div key={r.key} className="gs-item" onClick={r.onOpen}>
-                  <span className="gs-item-icon" style={{ color: '#3b5bff' }}>
+                  <span className="gs-item-icon" style={{ color: '#1f4bc1' }}>
                     <FileTextOutlined />
                   </span>
                   <span className="gs-item-label">{r.title}</span>

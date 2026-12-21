@@ -38,7 +38,7 @@
 .scaf-rate-fill {
   height: 100%;
   border-radius: 6px;
-  background: linear-gradient(90deg, #3b5bff, #6f8bff);
+  background: linear-gradient(90deg, #1f4bc1, #5b7fe0);
   transition: width 0.4s ease;
 }
 
@@ -47,7 +47,7 @@
   text-align: right;
   font-size: 13px;
   font-weight: 600;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 /* 系统配置表单 */
@@ -128,7 +128,7 @@
 
 /* 姓名主显示：可点击链接 */
 .org-name-link {
-  color: #3b5bff;
+  color: #1f4bc1;
   font-weight: 500;
   cursor: pointer;
   padding: 0;
@@ -162,8 +162,8 @@
 }
 
 .scaf-header-btn:hover {
-  border-color: #3b5bff;
-  color: #3b5bff;
+  border-color: #1f4bc1;
+  color: #1f4bc1;
   background: #f5f8ff;
 }
 
@@ -318,7 +318,7 @@
 }
 
 .scaf-welcome-avatar {
-  background: linear-gradient(135deg, #3b5bff, #6f8bff);
+  background: linear-gradient(135deg, #1f4bc1, #5b7fe0);
   flex-shrink: 0;
 }
 
@@ -350,7 +350,7 @@
 
 .scaf-welcome-cloud {
   font-size: 28px;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .scaf-welcome-temp {

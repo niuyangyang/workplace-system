@@ -93,8 +93,8 @@ const TITLE_POOL = [
 ]
 
 const AVATAR_GRADS = [
-  'linear-gradient(135deg,#3b5bff,#6f8bff)',
-  'linear-gradient(135deg,#0FB5A0,#34d3c2)',
+  'linear-gradient(135deg,#1f4bc1,#5b7fe0)',
+  'linear-gradient(135deg,#0fb5a0,#34d3c2)',
   'linear-gradient(135deg,#6366f1,#8b8cf8)',
   'linear-gradient(135deg,#0ea5e9,#38bdf8)',
   'linear-gradient(135deg,#7c5cff,#a78bfa)',

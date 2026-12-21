@@ -22,7 +22,7 @@ export default function AppPlaceholder() {
             subTitle="抱歉，访问的应用入口不存在或已被移除。"
             extra={
               <Button type="primary" size="large">
-                <Link to="/">
+                <Link to="/home">
                   <HomeOutlined /> 返回首页
                 </Link>
               </Button>
@@ -52,7 +52,7 @@ export default function AppPlaceholder() {
             <>
               <div className="ph-tip">该模块正在建设中，这里是占位页面。</div>
               <Button type="primary" size="large">
-                <Link to="/">
+                <Link to="/home">
                   <HomeOutlined /> 返回首页
                 </Link>
               </Button>

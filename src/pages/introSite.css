@@ -1,5 +1,5 @@
 .intro {
-  --brand: #3b5bff;
+  --brand: #1f4bc1;
   --ink: #1f2430;
   --sub: #5b647a;
   --line: #e6e9f2;
@@ -144,7 +144,7 @@
 }
 .arch-center {
   border-color: var(--brand);
-  box-shadow: 0 6px 20px rgba(59, 91, 255, 0.08);
+  box-shadow: 0 6px 20px rgba(31, 75, 193, 0.08);
 }
 .arch-tag {
   display: inline-block;

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { App as AntdApp, Card, Tag, Empty, Tabs } from 'antd'
+import { Card, Tag, Empty, Tabs } from 'antd'
 import {
   ClockCircleOutlined,
   SyncOutlined,
@@ -10,6 +10,7 @@ import {
 } from '@ant-design/icons'
 import Navbar from '../components/Navbar'
 import PortalNav from '../components/PortalNav'
+import AppFooter from '../components/Footer'
 import {
   seedOpinions,
   opinionStatus,
@@ -33,19 +34,10 @@ const STATUS_ICON: Record<OpinionStatus, ReactNode> = {
 // 制度前台 · 意见收集：banner + 按 未开始 / 进行中 / 已结束 分组的征集列表（状态由起止时间推导）
 export default function OpinionCollect() {
   const navigate = useNavigate()
-  const { message } = AntdApp.useApp()
   const [active, setActive] = useState<OpinionStatus>('进行中')
 
-  // 未开始 / 已结束给出提示；进行中进入提交意见页
+  // 点击任意征集进入意见详情页（未开始 / 已结束在详情页展示对应状态提示）
   const handleClick = (o: OpinionItem & { status: OpinionStatus }) => {
-    if (o.status === '未开始') {
-      message.info(`《${o.policyName}》意见征集尚未开始，敬请期待`)
-      return
-    }
-    if (o.status === '已结束') {
-      message.info(`《${o.policyName}》意见征集已结束，感谢您的参与`)
-      return
-    }
     navigate(`/app/policy/opinions/${o.id}`)
   }
 
@@ -110,10 +102,10 @@ export default function OpinionCollect() {
             >
               <span>
                 {o.status === '进行中'
-                  ? '去提意见'
+                  ? '查看详情 · 添加批注'
                   : o.status === '未开始'
-                    ? '未开始，敬请期待'
-                    : '已结束，感谢参与'}
+                    ? '未开始，查看详情'
+                    : '已结束，查看详情'}
               </span>
               <RightOutlined />
             </div>
@@ -125,7 +117,7 @@ export default function OpinionCollect() {
 
   return (
     <div className="oc-page">
-      <Navbar solid sticky nav={<PortalNav />} />
+      <Navbar solid blue sticky nav={<PortalNav />} />
 
       {/* 顶部 banner */}
       <section className="oc-banner">
@@ -149,6 +141,7 @@ export default function OpinionCollect() {
           }))}
         />
       </main>
+      <AppFooter />
     </div>
   )
 }

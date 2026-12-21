@@ -116,7 +116,7 @@
 
 .ws-shot-icon {
   font-size: 40px;
-  color: #3b5bff;
+  color: #1f4bc1;
   opacity: 0.6;
 }
 
@@ -162,7 +162,7 @@
   color: #1f2733;
   margin: 24px 0 12px;
   padding-left: 10px;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
 }
 
 .ws-doc-h3 {
@@ -196,7 +196,7 @@
   margin: 12px 0;
   padding: 10px 14px;
   background: #f5f8ff;
-  border-left: 3px solid #3b5bff;
+  border-left: 3px solid #1f4bc1;
   border-radius: 0 8px 8px 0;
   color: #334155;
   font-size: 13.5px;
@@ -298,11 +298,11 @@
 
 .ws-doc-toc-link:hover {
   background: #f5f8ff;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .ws-doc-toc-link.active {
-  background: #3b5bff;
+  background: #1f4bc1;
   color: #fff;
 }
 
@@ -328,7 +328,7 @@
 }
 
 .ws-doc-toc-sublink:hover {
-  color: #3b5bff;
+  color: #1f4bc1;
   background: #f5f8ff;
 }
 
@@ -410,6 +410,40 @@
   align-self: flex-start;
 }
 
+
+/* Git 仓库脑图（中心 → 前端/后端 → 前台/后台） */
+.ws-repo-map {
+  margin: 12px 0 6px;
+  background: #fff;
+  border: 1px solid #eef1f6;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.ws-repo-map svg {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+}
+.ws-repo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e8edf5;
+}
+.ws-repo-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #1f4bc1;
+  text-decoration: none;
+  word-break: break-all;
+}
+.ws-repo-links a:hover { text-decoration: underline; }
+
 /* 分支知识图谱 */
 .ws-graph-wrap {
   margin: 14px 0 6px;
@@ -453,7 +487,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #3b5bff;
+  background: #1f4bc1;
 }
 
 /* 配置信息键值表（文档风格） */
@@ -498,3 +532,32 @@
     flex: 0 0 auto;
   }
 }
+
+/* PRD 核心流程图（角色泳道 + 条件判断） */
+.ws-flowchart { margin: 14px 0 18px; }
+.ws-flow-item { border: 1px solid #e9edf5; border-radius: 10px; padding: 14px 16px 10px; background: #fff; margin-bottom: 14px; }
+.ws-flow-title { font-size: 13px; font-weight: 600; color: #1f2733; margin-bottom: 8px; }
+.ws-flow-svg { display: block; width: 100%; height: auto; }
+@media (max-width: 768px) {
+  .ws-flow-item { overflow-x: auto; }
+  .ws-flow-svg { min-width: 760px; }
+}
+
+/* 权限矩阵（合并单元格角色表） */
+.ws-matrix-wrap { overflow-x: auto; }
+.ws-matrix { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 780px; background: #fff; }
+.ws-matrix th, .ws-matrix td { border: 1px solid #e4e9f2; padding: 9px 10px; text-align: left; vertical-align: middle; color: #334155; }
+.ws-matrix thead th { background: #f4f7fc; font-weight: 600; color: #1f2733; text-align: center; white-space: nowrap; }
+.ws-matrix tbody tr:hover td { background: #fafbfe; }
+.ws-matrix-module { background: #f8fafc !important; font-weight: 600; color: #1f2733 !important; text-align: center !important; }
+.ws-matrix-menu { font-weight: 500; color: #1f2733 !important; }
+.ws-matrix-check { text-align: center !important; }
+.ws-check-yes { color: #16a34a; font-size: 14px; }
+.ws-check-no { color: #cbd5e1; }
+.ws-matrix-data { min-width: 1080px; }
+.ws-matrix-object { font-size: 12.5px; color: #334155; white-space: nowrap; }
+.ws-matrix-desc { font-size: 11.5px; line-height: 1.6; color: #334155; }
+.ws-matrix-none { text-align: left !important; color: #cbd5e1; }
+
+.ws-repo-links span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #1f4bc1; }
+.ws-repo-mask-note { color: #94a3b8 !important; font-size: 11px !important; }

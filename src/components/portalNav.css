@@ -25,11 +25,11 @@
 }
 
 .portal-nav-item:hover {
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .portal-nav-item.active {
-  color: #3b5bff;
+  color: #1f4bc1;
   font-weight: 600;
 }
 
@@ -41,7 +41,21 @@
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: #3b5bff;
+  background: #1f4bc1;
+}
+
+/* 蓝色导航栏上的文字与激活下划线改为白色系 */
+.site-header--blue .portal-nav-item {
+  color: rgba(255, 255, 255, 0.82);
+}
+.site-header--blue .portal-nav-item:hover {
+  color: #fff;
+}
+.site-header--blue .portal-nav-item.active {
+  color: #fff;
+}
+.site-header--blue .portal-nav-item.active::after {
+  background: #fff;
 }
 
 /* 窄屏：品牌名隐藏，导航贴近 logo 之后，避免与品牌重叠 */

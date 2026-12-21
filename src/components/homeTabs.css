@@ -1,0 +1,496 @@
+/* ===================== 首页 tab 面板（待办 / 通知 / 应用中心） ===================== */
+.ht-wrap {
+  position: relative;
+  z-index: 6;
+  max-width: 1388px;
+  margin: -34px auto 0;
+  padding: 0 24px 56px;
+}
+
+/* ---- tab 条：白底等宽 5 列，骑缝浮在 banner 下沿 ---- */
+.ht-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 55, 0.1);
+}
+.ht-tab {
+  position: relative;
+  height: 62px;
+  border: 0;
+  border-right: 1px solid #eef1f6;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #3c4658;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.ht-tab:last-child {
+  border-right: 0;
+}
+.ht-tab-ico {
+  display: inline-flex;
+  font-size: 16px;
+}
+.ht-tab:hover:not(.on) {
+  background: #f5f8fd;
+  color: #1f4bc1;
+}
+.ht-tab.on {
+  background: #1f4bc1;
+  color: #fff;
+  font-weight: 600;
+}
+.ht-badge {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: #e5484d;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ht-tab.on .ht-badge {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---- 面板主体 ---- */
+.ht-body {
+  margin-top: 16px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(15, 23, 55, 0.05);
+  padding: 20px 24px 24px;
+  min-height: 372px;
+}
+.ht-body-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: #8a94a6;
+}
+.ht-hint {
+  font-size: 12.5px;
+  color: #8a94a6;
+}
+.ht-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f4bc1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ht-more:hover {
+  text-decoration: underline;
+}
+.ht-more .anticon {
+  font-size: 11px;
+}
+
+/* ---- 待办 / 通知 列表 ---- */
+.ht-list {
+  display: flex;
+  flex-direction: column;
+}
+/* 待办表格：表头 + 四列（事项 / 类型 / 来源·时间 / 操作） */
+.ht-table-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px 250px 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8a94a6;
+  background: #f8fafd;
+  border-radius: 5px;
+  margin-bottom: 2px;
+}
+.ht-th-op {
+  text-align: center;
+}
+.ht-col-type {
+  justify-self: start;
+}
+.ht-col-meta {
+  font-size: 12.5px;
+}
+.ht-col-op {
+  display: flex;
+  justify-content: center;
+}
+.ht-handle-btn {
+  border: 1px solid #c9d6f0;
+  background: #fff;
+  color: #1f4bc1;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 4px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.ht-handle-btn:hover {
+  background: #1f4bc1;
+  border-color: #1f4bc1;
+  color: #fff;
+}
+
+.ht-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 6px;
+  border-bottom: 1px solid #f0f2f7;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.ht-row:last-child {
+  border-bottom: 0;
+}
+.ht-row:hover {
+  background: #f8fafd;
+}
+.ht-row:hover .ht-row-title {
+  color: #1f4bc1;
+}
+.ht-row-static {
+  cursor: default;
+}
+.ht-row-static:hover {
+  background: transparent;
+}
+.ht-row-static:hover .ht-row-title {
+  color: #1f2430;
+}
+/* 待办行：整行不可点击，仅「办理」按钮交互（放在 .ht-row 之后以覆盖其 display/cursor） */
+.ht-row-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px 250px 64px;
+  cursor: default;
+}
+.ht-row-col:hover {
+  background: transparent;
+}
+.ht-row-col:hover .ht-row-title {
+  color: #1f2430;
+}
+.ht-row-result {
+  font-weight: 500;
+}
+.ht-row-tag {
+  flex: none;
+  margin: 0 !important;
+}
+.ht-row-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: #1f2430;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.12s ease;
+}
+.ht-row-meta {
+  flex: none;
+  font-size: 12.5px;
+  color: #8a94a6;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ht-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1f4bc1;
+}
+
+/* ---- 分页器 ---- */
+.ht-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed #eef1f6;
+  flex-wrap: wrap;
+}
+.ht-pg-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #e2e6f0;
+  border-radius: 6px;
+  background: #fff;
+  color: #4a5568;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.14s ease;
+}
+.ht-pg-btn:hover:not(:disabled):not(.on) {
+  border-color: #1f4bc1;
+  color: #1f4bc1;
+}
+.ht-pg-btn.on {
+  background: #1f4bc1;
+  border-color: #1f4bc1;
+  color: #fff;
+  font-weight: 600;
+}
+.ht-pg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.ht-pg-info {
+  margin-left: 8px;
+  font-size: 12.5px;
+  color: #8a94a6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 应用中心：图标墙（8 列，hover 底部蓝线） ---- */
+.ht-wall {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 0 2px;
+}
+.ht-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 6px 18px;
+  background: #fff;
+  border: 1px solid #e8ebf1;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.ht-app::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: #1f4bc1;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease;
+}
+.ht-app:hover {
+  border-color: #c9d6f0;
+  box-shadow: 0 8px 20px rgba(31, 75, 193, 0.1);
+}
+.ht-app:hover::after {
+  transform: scaleX(1);
+}
+.ht-app:hover .ht-app-name {
+  color: #1f4bc1;
+}
+.ht-app-ico {
+  display: flex;
+  font-size: 30px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+.ht-app-ico svg {
+  width: 30px;
+  height: 30px;
+}
+.ht-app:hover .ht-app-ico {
+  transform: translateY(-2px);
+}
+.ht-app-name {
+  font-size: 13px;
+  color: #333e52;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: color 0.16s ease;
+}
+
+/* ---- 规划中应用：分隔标题 + 待上线卡片 ---- */
+.ht-app-section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+.ht-app-section-line {
+  flex: 1;
+  height: 1px;
+  background: #eef1f6;
+}
+.ht-app-section-line:first-child {
+  flex: 0 0 28px;
+}
+.ht-app-section-line:last-child {
+  flex: 1;
+}
+.ht-wall-soon .ht-app-soon {
+  background: #fafbfd;
+  border-style: dashed;
+  border-color: #dde3ed;
+}
+.ht-app-soon::after {
+  display: none;
+}
+.ht-app-soon .ht-app-ico {
+  color: #aab4c4 !important;
+  opacity: 0.75;
+}
+.ht-app-soon .ht-app-name {
+  color: #96a1b3;
+}
+.ht-app-soon:hover {
+  border-color: #b9c4d6;
+  box-shadow: none;
+  transform: none;
+}
+.ht-app-soon:hover .ht-app-name {
+  color: #7b8699;
+}
+.ht-app-soon:hover .ht-app-ico {
+  transform: none;
+}
+.ht-app-soon-tag {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  font-size: 10px;
+  line-height: 15px;
+  color: #8a94a6;
+  background: #eef1f6;
+  border-radius: 3px;
+  padding: 0 5px;
+  font-weight: 500;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 1200px) {
+  .ht-wall {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ht-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ht-row-meta {
+    display: none;
+  }
+  .ht-table-head,
+  .ht-row-col {
+    grid-template-columns: minmax(0, 1fr) 82px 64px;
+  }
+  .ht-th-meta,
+  .ht-col-meta {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .ht-wrap {
+    margin-top: -28px;
+    padding: 0 16px 44px;
+  }
+  .ht-tab {
+    height: 54px;
+    font-size: 13.5px;
+    gap: 5px;
+    letter-spacing: 0;
+  }
+  .ht-tab-ico {
+    font-size: 14px;
+  }
+  .ht-pager {
+    justify-content: center;
+  }
+  .ht-pg-info {
+    flex-basis: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+  .ht-body {
+    padding: 16px 14px 18px;
+    min-height: 0;
+  }
+  .ht-hint {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .ht-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ht-app {
+    padding: 16px 4px 14px;
+    gap: 8px;
+  }
+  .ht-app-ico,
+  .ht-app-ico svg {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+  }
+  .ht-app-name {
+    font-size: 12px;
+  }
+  .ht-tab {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding: 0 2px;
+    gap: 3px;
+  }
+  .ht-tab-ico {
+    display: none;
+  }
+  .ht-badge {
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    font-size: 10px;
+    padding: 0 4px;
+  }
+}

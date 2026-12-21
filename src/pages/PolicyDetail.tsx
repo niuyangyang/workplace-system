@@ -23,10 +23,12 @@ import {
   HistoryOutlined,
   SwapOutlined,
   RightOutlined,
+  CheckCircleFilled,
 } from '@ant-design/icons'
 import type { Policy } from './SystemMgmt'
 import ReactDiffViewer, { DiffMethod } from 'react-diff-viewer-continued'
 import { DocNode, buildAttendanceTree, buildParsedTree } from './DraftWizard'
+import './systemMgmt.css'
 
 export interface PolicyAttachment {
   id: string
@@ -324,13 +326,13 @@ const attachIcon = (type: PolicyAttachment['type']) => {
     case 'pdf':
       return <FilePdfOutlined {...common} style={{ ...common.style, color: '#e11d48' }} />
     case 'word':
-      return <FileWordOutlined {...common} style={{ ...common.style, color: '#2563eb' }} />
+      return <FileWordOutlined {...common} style={{ ...common.style, color: '#1f4bc1' }} />
     case 'excel':
       return <FileExcelOutlined {...common} style={{ ...common.style, color: '#16a34a' }} />
     case 'image':
       return <FileImageOutlined {...common} style={{ ...common.style, color: '#9333ea' }} />
     case 'pptx':
-      return <FilePptOutlined {...common} style={{ ...common.style, color: '#ea580c' }} />
+      return <FilePptOutlined {...common} style={{ ...common.style, color: '#1f4bc1' }} />
     case 'zip':
       return <FileZipOutlined {...common} style={{ ...common.style, color: '#0891b2' }} />
   }
@@ -342,7 +344,8 @@ interface Props {
   showBack?: boolean
   showMeta?: boolean
   layout?: 'classic' | 'doc'
-  onCompareClick?: () => void
+  /** 前台详情：在弹窗中选定对比版本并确认后，跳转到版本比对页（参数为按时间排序的旧、新版本号） */
+  onCompareClick?: (oldVersion: string, newVersion: string) => void
 }
 
 export default function PolicyDetail({
@@ -370,6 +373,10 @@ export default function PolicyDetail({
   // 文档式布局（前台详情）使用的两个对比版本选择器
   const [compareA, setCompareA] = useState<string>(versions[0]?.version ?? '')
   const [compareB, setCompareB] = useState<string>(latestVersion)
+
+  // 前台详情：「版本比对」弹窗——选择其他版本后确认再进入版本比对页
+  const [pickOpen, setPickOpen] = useState(false)
+  const [pickTarget, setPickTarget] = useState('')
 
   // 左侧「目录」默认展开，可手动折叠
   const [tocOpen, setTocOpen] = useState(true)
@@ -562,6 +569,101 @@ export default function PolicyDetail({
     )
   }
 
+  // ——— 前台详情：「版本比对」选择其他版本弹窗 ———
+  const renderPickModal = () => {
+    const cur = versions.find((x) => x.version === activeVersion) ?? versions[versions.length - 1]
+    const others = versions.filter((x) => x.version !== activeVersion)
+    const confirmPick = () => {
+      if (!pickTarget || !onCompareClick) return
+      const idxCur = versions.findIndex((x) => x.version === activeVersion)
+      const idxPick = versions.findIndex((x) => x.version === pickTarget)
+      const oldV = idxCur <= idxPick ? versions[idxCur] : versions[idxPick]
+      const newV = idxCur <= idxPick ? versions[idxPick] : versions[idxCur]
+      setPickOpen(false)
+      onCompareClick(oldV.version, newV.version)
+    }
+    return (
+      <Modal
+        title="版本比对"
+        open={pickOpen}
+        onCancel={() => setPickOpen(false)}
+        width={820}
+        footer={[
+          <Button key="cancel" onClick={() => setPickOpen(false)}>
+            取消
+          </Button>,
+          <Button key="ok" type="primary" disabled={!pickTarget} onClick={confirmPick}>
+            确认
+          </Button>,
+        ]}
+      >
+        <div className="pd-pick">
+          <div className="pd-pick-panels">
+            {/* 当前版本面板（只读） */}
+            <div className="pd-pick-col">
+              <div className="pd-pick-col-title">当前版本</div>
+              <div className="pd-pick-card is-current">
+                <div className="pd-pick-name">{cur.name}</div>
+                <div className="pd-pick-meta">
+                  <span className="pd-pick-tag">文号</span>
+                  <span>{cur.docNo}</span>
+                </div>
+                <div className="pd-pick-meta">
+                  <span className="pd-pick-tag">版本</span>
+                  <span>{cur.version}</span>
+                </div>
+                <div className="pd-pick-meta">
+                  <span className="pd-pick-tag">发布</span>
+                  <span>{cur.publishDate}</span>
+                </div>
+                <span className="pd-pick-badge">当前</span>
+              </div>
+            </div>
+
+            {/* 对比版本面板（点选其他版本） */}
+            <div className="pd-pick-col">
+              <div className="pd-pick-col-title">选择对比版本</div>
+              {others.length === 0 ? (
+                <div className="pd-pick-empty">暂无其他版本可供对比</div>
+              ) : (
+                <div className="pd-pick-list">
+                  {others.map((x) => {
+                    const on = pickTarget === x.version
+                    return (
+                      <button
+                        key={x.version}
+                        type="button"
+                        className={`pd-pick-card pd-pick-opt${on ? ' on' : ''}`}
+                        onClick={() => setPickTarget(x.version)}
+                        aria-pressed={on}
+                      >
+                        <div className="pd-pick-name">{x.name}</div>
+                        <div className="pd-pick-meta">
+                          <span className="pd-pick-tag">文号</span>
+                          <span>{x.docNo}</span>
+                        </div>
+                        <div className="pd-pick-meta">
+                          <span className="pd-pick-tag">版本</span>
+                          <span>
+                            {x.version} · {x.publishDate}
+                          </span>
+                        </div>
+                        <span className="pd-pick-radio">{on && <CheckCircleFilled />}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+          <p className="pd-pick-tip">
+            选择其他版本后点击「确认」，将进入版本比对页面查看两个版本的差异。
+          </p>
+        </div>
+      </Modal>
+    )
+  }
+
   // ——— 文档式布局（前台详情） ———
   if (layout === 'doc') {
     return (
@@ -620,7 +722,16 @@ export default function PolicyDetail({
                 block
                 icon={<SwapOutlined />}
                 className="pd-versions-cmp"
-                onClick={() => (onCompareClick ? onCompareClick() : setCompareOpen(true))}
+                onClick={() => {
+                  if (onCompareClick) {
+                    // 前台详情：先弹窗选择其他版本，确认后再进入版本比对页
+                    const others = versions.filter((x) => x.version !== activeVersion)
+                    setPickTarget(others[others.length - 1]?.version ?? '')
+                    setPickOpen(true)
+                  } else {
+                    setCompareOpen(true)
+                  }
+                }}
               >
                 版本比对
               </Button>
@@ -679,6 +790,7 @@ export default function PolicyDetail({
         </div>
 
         {renderCompareModal()}
+        {onCompareClick && renderPickModal()}
       </div>
     )
   }

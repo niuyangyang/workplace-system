@@ -7,7 +7,7 @@ mermaid.initialize({
   theme: 'base',
   themeVariables: {
     primaryColor: '#eef2ff',
-    primaryBorderColor: '#3b5bff',
+    primaryBorderColor: '#1f4bc1',
     primaryTextColor: '#1f2937',
     secondaryColor: '#f5f7ff',
     tertiaryColor: '#fafbff',

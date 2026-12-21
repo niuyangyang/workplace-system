@@ -74,15 +74,15 @@
 }
 
 .docs-action-card:hover {
-  border-color: #3b5bff;
-  box-shadow: 0 8px 22px rgba(59, 91, 255, 0.14);
+  border-color: #1f4bc1;
+  box-shadow: 0 8px 22px rgba(31, 75, 193, 0.14);
   transform: translateY(-1px);
 }
 
 .docs-action-icon {
   flex: 0 0 auto;
   font-size: 20px;
-  color: #3b5bff;
+  color: #1f4bc1;
   background: #eef1ff;
   width: 38px;
   height: 38px;
@@ -152,7 +152,7 @@
 .kb-card-meta {
   margin-top: 10px;
   font-size: 13px;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 /* 知识库详情头部 */
@@ -177,7 +177,7 @@
 }
 
 .kb-back:hover {
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .kb-new-btn {
@@ -185,7 +185,7 @@
   align-items: center;
   gap: 6px;
   border: none;
-  background: #3b5bff;
+  background: #1f4bc1;
   color: #fff;
   font-size: 14px;
   font-weight: 500;
@@ -196,7 +196,7 @@
 }
 
 .kb-new-btn:hover {
-  background: #2c47e0;
+  background: #1a40a8;
 }
 
 .kb-detail-desc {
@@ -244,9 +244,9 @@
 }
 
 .docs-search-trigger:hover {
-  border-color: #3b5bff;
+  border-color: #1f4bc1;
   background: #fff;
-  box-shadow: 0 2px 10px rgba(59, 91, 255, 0.1);
+  box-shadow: 0 2px 10px rgba(31, 75, 193, 0.1);
 }
 
 .docs-search-trigger-icon {
@@ -311,7 +311,7 @@
 }
 
 .gs-section-head a {
-  color: #3b5bff;
+  color: #1f4bc1;
   cursor: pointer;
   font-size: 12px;
 }
@@ -338,7 +338,7 @@
 
 .gs-history-tag:hover {
   background: #e6ebff;
-  color: #3b5bff;
+  color: #1f4bc1;
 }
 
 .gs-history-del {
@@ -457,7 +457,7 @@
 }
 
 .kb-tree-ico {
-  color: #3b5bff;
+  color: #1f4bc1;
   font-size: 14px;
 }
 
@@ -482,8 +482,8 @@
 .kb-tree-node:hover .kb-tree-add,
 .kb-tree-add:hover {
   opacity: 1;
-  color: #3b5bff;
-  background: rgba(59, 91, 255, 0.08);
+  color: #1f4bc1;
+  background: rgba(31, 75, 193, 0.08);
 }
 
 .kb-tree-add .anticon {
@@ -676,7 +676,7 @@
 
 .sheet-cell:focus {
   background: #eef3ff;
-  box-shadow: inset 0 0 0 2px #3b5bff;
+  box-shadow: inset 0 0 0 2px #1f4bc1;
 }
 
 /* ——— AI 写作 ——— */
@@ -726,8 +726,8 @@
   background: #f7f9fc;
 }
 .ai-conv-item.active {
-  background: rgba(59, 91, 255, 0.08);
-  border-color: rgba(59, 91, 255, 0.25);
+  background: rgba(31, 75, 193, 0.08);
+  border-color: rgba(31, 75, 193, 0.25);
 }
 .ai-conv-item-title {
   font-weight: 600;
@@ -838,8 +838,8 @@
   background: #f7f9fc;
 }
 .ai-outline-item.active {
-  background: rgba(59, 91, 255, 0.08);
-  border-color: rgba(59, 91, 255, 0.25);
+  background: rgba(31, 75, 193, 0.08);
+  border-color: rgba(31, 75, 193, 0.25);
 }
 .ai-outline-idx {
   flex: 0 0 auto;
@@ -855,7 +855,7 @@
   justify-content: center;
 }
 .ai-outline-item.active .ai-outline-idx {
-  background: #3b5bff;
+  background: #1f4bc1;
   color: #fff;
 }
 .ai-outline-name {
@@ -929,8 +929,8 @@
   scroll-margin-top: 8px;
 }
 .ai-doc-sec.active {
-  border-color: rgba(59, 91, 255, 0.35);
-  background: rgba(59, 91, 255, 0.04);
+  border-color: rgba(31, 75, 193, 0.35);
+  background: rgba(31, 75, 193, 0.04);
 }
 .ai-doc-sec-head {
   display: flex;
@@ -971,7 +971,7 @@
 }
 .ai-doc-sec-title:focus {
   box-shadow: none;
-  border-bottom-color: #3b5bff;
+  border-bottom-color: #1f4bc1;
 }
 .ai-doc-sec-content {
   border: none;
@@ -1025,7 +1025,7 @@
   border-radius: 8px;
 }
 .ai-chat-row.user .ai-chat-bubble {
-  background: #3b5bff;
+  background: #1f4bc1;
   color: #fff;
   border-bottom-right-radius: 2px;
 }
@@ -1098,20 +1098,20 @@
   height: 50px;
   border-radius: 50%;
   border: none;
-  background: #3b5bff;
+  background: #1f4bc1;
   color: #fff;
   font-size: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(59, 91, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(31, 75, 193, 0.4);
   z-index: 60;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .ai-fab:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 12px 26px rgba(59, 91, 255, 0.5);
+  box-shadow: 0 12px 26px rgba(31, 75, 193, 0.5);
 }
 
 /* 始终悬浮在视口右下角的聊天面板（记录 + 输入框） */
@@ -1178,5 +1178,5 @@
 }
 .ai-chat-input:focus {
   box-shadow: none;
-  border-color: #3b5bff;
+  border-color: #1f4bc1;
 }
