@@ -384,6 +384,14 @@ export default function Splash() {
 
   const activeScenario = SCENARIOS.find((s) => s.key === scenario) ?? SCENARIOS[0]
 
+  const onGlassMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    e.currentTarget.style.setProperty('--mx', `${x.toFixed(1)}%`)
+    e.currentTarget.style.setProperty('--my', `${y.toFixed(1)}%`)
+  }
+
   return (
     <div className={`splash${leaving ? ' is-leaving' : ''}`}>
       <div className="kd-topline" ref={barRef} aria-hidden="true" />
@@ -391,14 +399,14 @@ export default function Splash() {
       {/* ============ Hero：撑满首屏，左文案 + 抽象渐变背景 ============ */}
       <section className="kd-hero">
         <div className="kd-hero-bg">
-          <img src={withBase('/hero/header.webp')} alt="" />
+          <img src={withBase('/hero/header-campus.jpg')} alt="" />
         </div>
         <div className="kd-hero-inner">
           <div className="kd-hero-left">
-            <div className="kd-hero-badge"><span>产品经理作品集 · 2026</span></div>
+            <div className="kd-hero-badge kd-glass" onMouseMove={onGlassMove}><span>产品经理作品集 · 2026</span></div>
             <div className="kd-hero-title">发现管理新价值，<br />奔向<span>高效办公</span>新世界</div>
             <div className="kd-hero-subtitle">一个入口，连接工作的全部</div>
-            <div className="kd-hero-tags">
+            <div className="kd-hero-tags kd-glass" onMouseMove={onGlassMove}>
               {HERO_TAGS.map((t) => (
                 <span className="kd-hero-tag" key={t.text}>
                   <span className="kd-tag-ico">{t.icon}</span>{t.text}
@@ -407,24 +415,40 @@ export default function Splash() {
             </div>
             <div className="kd-hero-actions">
               <button type="button" className="kd-btn-gradient" onClick={enter}>免费体验 <ArrowRightOutlined /></button>
-              <a href="#core" className="kd-hero-link">了解产品 <ArrowRightOutlined /></a>
+              <a href="#core" className="kd-hero-link kd-glass" onMouseMove={onGlassMove}>了解产品 <ArrowRightOutlined /></a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ============ 核心能力图谱：中心系统 + 环绕应用助手 ============ */}
+      {/* ============ 核心能力图谱：中心系统 + 环绕应用助手（液态玻璃视觉） ============ */}
       <section id="core" className="kd-core">
+        <div className="kd-core-ambient" aria-hidden="true">
+          <span className="kd-orb kd-orb-1" />
+          <span className="kd-orb kd-orb-2" />
+          <span className="kd-orb kd-orb-3" />
+          <span className="kd-orb kd-orb-4" />
+        </div>
         <h2 className="kd-core-heading sp-reveal">应用系统</h2>
         <div className="kd-graph sp-reveal">
           <div className="kd-graph-rings" aria-hidden="true"><i /><i /></div>
-          <button type="button" className="kd-graph-center" onClick={enter}>
+          <button
+            type="button"
+            className="kd-graph-center kd-glass"
+            onClick={enter}
+            onMouseMove={onGlassMove}
+          >
             <span className="kd-graph-logo">职</span>
             <span className="kd-graph-brand">职场综合应用系统</span>
             <span className="kd-graph-sub">统一办公智能入口</span>
           </button>
           {CORE_SATELLITES.map((s, i) => (
-            <div key={s.name} className={`kd-sat ${s.pos} tone-${s.tone} sp-reveal`} style={{ ['--i' as string]: i }}>
+            <div
+              key={s.name}
+              className={`kd-sat kd-glass ${s.pos} tone-${s.tone} sp-reveal`}
+              style={{ ['--i' as string]: i }}
+              onMouseMove={onGlassMove}
+            >
               <span className="kd-sat-ico">{s.icon}</span>
               <span className="kd-sat-body">
                 <b>{s.name}</b>
@@ -435,7 +459,12 @@ export default function Splash() {
         </div>
         <div className="kd-core-cards">
           {CORE_CARDS.map((c, i) => (
-            <article key={c.title} className="kd-core-card sp-reveal" style={{ ['--i' as string]: i }}>
+            <article
+              key={c.title}
+              className="kd-core-card kd-glass sp-reveal"
+              style={{ ['--i' as string]: i }}
+              onMouseMove={onGlassMove}
+            >
               <div className="kd-core-card-head">
                 <b>{c.title}</b>
                 <span className="kd-core-card-ico">{c.icon}</span>
@@ -446,8 +475,13 @@ export default function Splash() {
         </div>
       </section>
 
-      {/* ============ 将应用融入业务各环节（对齐金蝶 AI 融入业务模块） ============ */}
+      {/* ============ 将应用融入业务各环节（液态玻璃视觉） ============ */}
       <section id="awards" className="kd-integration">
+        <div className="kd-core-ambient" aria-hidden="true">
+          <span className="kd-orb kd-orb-int-1" />
+          <span className="kd-orb kd-orb-int-2" />
+          <span className="kd-orb kd-orb-int-3" />
+        </div>
         <div className="kd-sec-head sp-reveal">
           <h2>将AI融入业务各环节</h2>
           <p>从制度到数据，每个业务环节都有对应的智能应用。</p>
@@ -455,7 +489,7 @@ export default function Splash() {
         <div className="kd-int-grid">
           <div className="kd-int-row kd-int-row-top">
             {INTEGRATIONS.slice(0, 3).map((it, i) => (
-            <article key={it.title} className="kd-int-card sp-reveal" style={{ ['--i' as string]: i }}>
+            <article key={it.title} className="kd-int-card kd-glass sp-reveal" style={{ ['--i' as string]: i }} onMouseMove={onGlassMove}>
               <div className="kd-int-main">
                 <div className="kd-int-head">
                   <b>{it.title}</b>
@@ -470,7 +504,7 @@ export default function Splash() {
           </div>
           <div className="kd-int-row kd-int-row-bottom">
             {INTEGRATIONS.slice(3).map((it, i) => (
-            <article key={it.title} className="kd-int-card sp-reveal" style={{ ['--i' as string]: i }}>
+            <article key={it.title} className="kd-int-card kd-glass sp-reveal" style={{ ['--i' as string]: i }} onMouseMove={onGlassMove}>
               <div className="kd-int-main">
                 <div className="kd-int-head">
                   <b>{it.title}</b>
@@ -486,8 +520,12 @@ export default function Splash() {
         </div>
       </section>
 
-      {/* ============ 业务场景 ============ */}
+      {/* ============ 业务场景（液态玻璃视觉） ============ */}
       <section id="scenarios" className="kd-scenarios">
+        <div className="kd-core-ambient" aria-hidden="true">
+          <span className="kd-orb kd-orb-sc-1" />
+          <span className="kd-orb kd-orb-sc-2" />
+        </div>
         <div className="kd-sec-head sp-reveal">
           <h2 className="kd-sc-title">将能力融入业务各环节</h2>
         </div>
@@ -496,15 +534,16 @@ export default function Splash() {
             <button
               key={s.key}
               type="button"
-              className={`kd-sc-tab${scenario === s.key ? ' on' : ''}`}
+              className={`kd-sc-tab kd-glass${scenario === s.key ? ' on' : ''}`}
               onClick={() => setScenario(s.key)}
+              onMouseMove={onGlassMove}
             >
               <span className="kd-sc-tab-label">{s.label}</span>
               <span className="kd-sc-tab-name">{s.tab}</span>
             </button>
           ))}
         </div>
-        <div className="kd-scenario-active sp-reveal">
+        <div className="kd-scenario-active kd-glass sp-reveal" onMouseMove={onGlassMove}>
           <div className="kd-sc-left">
             <div className="kd-sc-chips">{activeScenario.chips.map((c) => <span key={c}>{c}</span>)}</div>
             <h3>{activeScenario.title}</h3>
@@ -521,15 +560,19 @@ export default function Splash() {
         </div>
       </section>
 
-      {/* ============ 用户评价 ============ */}
+      {/* ============ 用户评价（液态玻璃视觉） ============ */}
       <section id="reviews" className="kd-reviews">
+        <div className="kd-core-ambient" aria-hidden="true">
+          <span className="kd-orb kd-orb-rev-1" />
+          <span className="kd-orb kd-orb-rev-2" />
+        </div>
         <div className="kd-sec-head sp-reveal">
           <h2>来自使用者的真实反馈</h2>
           <p>以下反馈为原型演示内容，用于呈现产品价值。</p>
         </div>
         <div className="kd-review-grid">
           {REVIEWS.map((r, i) => (
-            <article key={r.who} className="kd-review sp-reveal" style={{ ['--i' as string]: i }}>
+            <article key={r.who} className="kd-review kd-glass sp-reveal" style={{ ['--i' as string]: i }} onMouseMove={onGlassMove}>
               <div className="kd-review-rating"><span>★★★★★</span><b>5.0</b></div>
               <blockquote>“{r.text}”</blockquote>
               <div className="kd-review-user"><b>{r.who}</b><span>{r.role}</span></div>
@@ -538,21 +581,29 @@ export default function Splash() {
         </div>
       </section>
 
-      {/* ============ 交付物 + 底部 CTA ============ */}
+      {/* ============ 交付物 + 底部 CTA（液态玻璃视觉） ============ */}
       <section className="kd-deliver">
-        <div className="kd-deliver-head">
-          <b>随产品一起交付的文档</b>
-          <button type="button" onClick={() => goApp('worksummary')}>在「工作总结」里查看 <ArrowRightOutlined /></button>
+        <div className="kd-deliver-panel kd-glass sp-reveal" onMouseMove={onGlassMove}>
+          <div className="kd-deliver-head">
+            <b>随产品一起交付的文档</b>
+            <button type="button" onClick={() => goApp('worksummary')}>在「工作总结」里查看 <ArrowRightOutlined /></button>
+          </div>
+          <div className="kd-deliver-chips">{DELIVERABLES.map((d) => <span key={d}>{d}</span>)}</div>
         </div>
-        <div className="kd-deliver-chips">{DELIVERABLES.map((d) => <span key={d}>{d}</span>)}</div>
       </section>
 
       <section className="kd-cta">
-        <h2>体验够不够，亲自点一圈就知道</h2>
-        <p>从首页的待办、通知开始，也可以直接打开「工作总结」看完整的 PRD 与权限矩阵。</p>
-        <div className="kd-cta-actions">
-          <button type="button" className="kd-btn-gradient" onClick={enter}>进入系统 <ArrowRightOutlined /></button>
-          <button type="button" className="kd-cta-link" onClick={() => goApp('worksummary')}>直接看工作总结 <ArrowRightOutlined /></button>
+        <div className="kd-core-ambient" aria-hidden="true">
+          <span className="kd-orb kd-orb-cta-1" />
+          <span className="kd-orb kd-orb-cta-2" />
+        </div>
+        <div className="kd-cta-panel kd-glass sp-reveal" onMouseMove={onGlassMove}>
+          <h2>体验够不够，亲自点一圈就知道</h2>
+          <p>从首页的待办、通知开始，也可以直接打开「工作总结」看完整的 PRD 与权限矩阵。</p>
+          <div className="kd-cta-actions">
+            <button type="button" className="kd-btn-gradient" onClick={enter}>进入系统 <ArrowRightOutlined /></button>
+            <button type="button" className="kd-cta-link kd-glass" onClick={() => goApp('worksummary')} onMouseMove={onGlassMove}>直接看工作总结 <ArrowRightOutlined /></button>
+          </div>
         </div>
       </section>
 
