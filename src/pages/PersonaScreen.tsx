@@ -1,6 +1,8 @@
-import type { CSSProperties } from 'react'
+import { Suspense, lazy, useState, type CSSProperties } from 'react'
 import './mapScreenGlass.css'
 import './personaScreen.css'
+
+const PersonaHologram3D = lazy(() => import('../components/PersonaHologram3D'))
 
 const TODAY_TEXT = '2026-09-19'
 
@@ -77,113 +79,6 @@ const TIMELINE = [
   { date: '2024-12', title: '轮岗至数据科技部', desc: '内部转岗' },
 ]
 
-const CYAN = '#2f76f6'
-/* 左右镜像变换（以画布中线 x=220 为轴） */
-const MIRROR = 'translate(440,0) scale(-1,1)'
-
-/* ============ 几何工具：把「中心线采样 + 半宽」变成有机曲线轮廓 ============ */
-type Sample = readonly [number, number, number] // x, y, 半宽
-
-/** Catmull-Rom 闭曲线 → 三次贝塞尔（平滑穿过所有点） */
-function closedSpline(pts: readonly (readonly [number, number])[]): string {
-  const n = pts.length
-  const f = (v: number) => v.toFixed(1)
-  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[(i - 1 + n) % n]
-    const p1 = pts[i]
-    const p2 = pts[(i + 1) % n]
-    const p3 = pts[(i + 2) % n]
-    const c1x = p1[0] + (p2[0] - p0[0]) / 6
-    const c1y = p1[1] + (p2[1] - p0[1]) / 6
-    const c2x = p2[0] - (p3[0] - p1[0]) / 6
-    const c2y = p2[1] - (p3[1] - p1[1]) / 6
-    d += ` C${f(c1x)} ${f(c1y)} ${f(c2x)} ${f(c2y)} ${f(p2[0])} ${f(p2[1])}`
-  }
-  return d + ' Z'
-}
-
-/** 肢体：沿中心线两侧按半宽偏移，再平滑收口（肌肉起伏 = 半宽序列） */
-function limbPath(pts: readonly Sample[]): string {
-  const n = pts.length
-  const out: [number, number][] = []
-  const inn: [number, number][] = []
-  for (let i = 0; i < n; i++) {
-    const p = pts[i]
-    const a = pts[Math.max(0, i - 1)]
-    const b = pts[Math.min(n - 1, i + 1)]
-    let tx = b[0] - a[0]
-    let ty = b[1] - a[1]
-    const L = Math.hypot(tx, ty) || 1
-    tx /= L
-    ty /= L
-    const nx = ty
-    const ny = -tx
-    out.push([p[0] + nx * p[2], p[1] + ny * p[2]])
-    inn.push([p[0] - nx * p[2], p[1] - ny * p[2]])
-  }
-  return closedSpline([...out, ...inn.reverse()])
-}
-
-/* ============ 真实人体解剖（7.5 头身：头高 79，总高 557） ============ */
-
-/** 头颅 + 下颌（含颧骨、下巴收口） */
-const HEAD = 'M220 25 C239 25 250 39 250 57 C250 68 247 77 242 85 C238 93 232 99 226 102 C222 104 218 104 214 102 C208 99 202 93 198 85 C193 77 190 68 190 57 C190 39 201 25 220 25 Z'
-/** 颈（斜方肌起于颈根，上宽下窄由躯干覆盖衔接） */
-const NECK = 'M200 80 C199 98 197 110 194 122 L246 122 C243 110 241 98 240 80 Z'
-/** 躯干：肩峰 → 腋下 → 腰 → 髋外扩 → 腹股沟（男性比例，腰不过度内收） */
-const TORSO = 'M238 110 C246 124 258 136 280 148 C273 174 268 196 268 216 C270 234 258 244 256 256 C256 274 268 282 268 300 C268 314 256 322 242 328 C234 336 206 336 198 328 C184 322 172 314 172 300 C172 282 184 274 184 256 C182 244 170 234 172 216 C172 196 167 174 160 148 C182 136 194 124 202 110 Z'
-/** 右臂：三角肌 → 肱二头 → 肘 → 前臂 → 腕 → 掌 → 指 */
-const ARM_R: readonly Sample[] = [
-  [274, 158, 21],
-  [288, 186, 20],
-  [306, 220, 16],
-  [322, 254, 13.5],
-  [338, 292, 15.5],
-  [352, 322, 12],
-  [362, 344, 8.5],
-  [366, 358, 11.5],
-  [370, 374, 9.5],
-]
-/** 右腿：臀 → 大腿 → 膝 → 小腿肚 → 踝 */
-const LEG_R: readonly Sample[] = [
-  [244, 302, 29],
-  [256, 336, 26],
-  [268, 378, 22.5],
-  [278, 424, 18],
-  [284, 452, 16],
-  [290, 486, 19],
-  [297, 526, 12],
-  [302, 560, 9.5],
-]
-/** 右脚（微外八，正面视角） */
-const FOOT = 'M292 550 C285 562 287 576 298 580 C313 584 334 581 340 571 C344 564 338 555 328 552 C317 549 299 546 292 550 Z'
-/** 拇指（让手读作「手」而非香肠） */
-const THUMB = 'M347 350 C343 344 345 337 351 338 C357 339 360 346 358 353 C356 359 350 356 347 350 Z'
-
-/** 右侧肢体路径集合（左侧用镜像复用） */
-const LIMBS = [limbPath(ARM_R), limbPath(LEG_R), FOOT, THUMB]
-/** 关节光点（肩 / 肘 / 腕 / 膝 / 踝） */
-const NODES: readonly (readonly [number, number])[] = [
-  [276, 160], [324, 256], [360, 342], [277, 452], [300, 556],
-]
-/** 侧向面部细节（眉 / 眼），镜像复用 */
-const FACE_SIDE = ['M202 55 C206 52 213 52 216 55', 'M203 61 C207 58.5 213 58.5 217 61']
-/** 中线面部细节（鼻 / 唇） */
-const FACE_CENTER = [
-  'M220 56 C219.6 64 219 70 218.6 75',
-  'M214.5 78 C216.5 80.5 219.5 80.5 220 78',
-  'M211 86 C215 84.5 225 84.5 229 86',
-  'M211 86 C215 90 225 90 229 86',
-]
-/** 解剖缝线（锁骨 / 胸骨 / 髋前上棘），强化人体识别 */
-const SEAMS = [
-  'M206 130 C214 126 226 126 234 130',
-  'M194 134 C204 128 236 128 246 134',
-  'M220 140 L220 214',
-  'M220 322 C212 312 206 306 204 298',
-]
-
 /* ============ 指标展示小组件 ============ */
 /* 逐位翻牌用的 0~9 滚轮 */
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -254,237 +149,101 @@ function Radar({ items }: { items: { name: string; value: number }[] }) {
   )
 }
 
-/* 全息网格拓扑「真实人体建模」：
-   - 解剖轮廓（头颅/斜方肌/腰臀/四肢肌肉起伏）用样条生成，读作真人
-   - 体表铺菱形发光网格，头部用更细网格并透出五官
-   - 双描边自发光线框、地面透视光轨、脚下光斑、两侧 HUD */
-function PersonaFigure() {
-  const ORBIT = Array.from({ length: 6 }, (_, i) => {
-    const a = (i * 60 * Math.PI) / 180
-    return [220 + 186 * Math.cos(a), 316 + 186 * Math.sin(a)] as [number, number]
-  })
-  const HUD_L = [16, 26, 10, 22, 28, 12, 24, 18, 26, 10, 20, 24, 14, 22]
-  const HUD_R = [22, 12, 26, 16, 22, 10, 28, 14, 20, 24, 12, 18, 24, 10]
-  const RAYS = Array.from({ length: 13 }, (_, i) => 220 + (i - 6) * 108)
+const HOLO_SPEEDS = [
+  { label: '0.5x', rad: 0.28 },
+  { label: '1x', rad: 0.58 },
+  { label: '2x', rad: 1.15 },
+] as const
+
+/* 真正 3D 人体全息投影舞台（Three.js + 自定义 GLSL Fresnel 全息着色器）：
+   - 真实高模 3D 人体模型，360° 匀速自转且支持鼠标左右拖拽观察任意侧面/背面轮廓
+   - 同步提供暂停/继续与 0.5x / 1x / 2x 三档转速控制 */
+function PersonaHologram() {
+  const [speedIdx, setSpeedIdx] = useState(1)
+  const [paused, setPaused] = useState(false)
 
   return (
-    <svg className="ps-svg" viewBox="0 0 440 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="人物全身全息网格建模">
-      <defs>
-        <linearGradient id="psBodyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(47,118,246,.30)" />
-          <stop offset="55%" stopColor="rgba(37,99,235,.24)" />
-          <stop offset="100%" stopColor="rgba(30,64,175,.18)" />
-        </linearGradient>
-        <radialGradient id="psHeadGrad" cx="46%" cy="34%" r="76%">
-          <stop offset="0%" stopColor="rgba(212,250,255,.70)" />
-          <stop offset="55%" stopColor="rgba(120,208,252,.32)" />
-          <stop offset="100%" stopColor="rgba(50,140,230,.10)" />
-        </radialGradient>
-        {/* 菱形网格拓扑：两方向斜线交叉 */}
-        <pattern id="psMeshA" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
-          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(47,118,246,.9)" strokeWidth="1.1" />
-        </pattern>
-        <pattern id="psMeshB" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-33)">
-          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(56,189,248,.82)" strokeWidth="1.1" />
-        </pattern>
-        {/* 头部细网格（更密，呈面部拓扑感） */}
-        <pattern id="psMeshFineA" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
-          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(47,118,246,.8)" strokeWidth="0.8" />
-        </pattern>
-        <pattern id="psMeshFineB" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-37)">
-          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(56,189,248,.7)" strokeWidth="0.8" />
-        </pattern>
-        {/* 横向全息细纹 */}
-        <pattern id="psScanTex" width="4" height="4" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(47,118,246,.45)" strokeWidth="0.8" />
-        </pattern>
-        <linearGradient id="psBeam" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(130,235,255,0)" />
-          <stop offset="50%" stopColor="rgba(190,248,255,.95)" />
-          <stop offset="100%" stopColor="rgba(130,235,255,0)" />
-        </linearGradient>
-        <linearGradient id="psCone" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(90,210,255,.18)" />
-          <stop offset="100%" stopColor="rgba(90,210,255,0)" />
-        </linearGradient>
-        <radialGradient id="psHaze" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(70,175,255,.30)" />
-          <stop offset="60%" stopColor="rgba(50,130,240,.12)" />
-          <stop offset="100%" stopColor="rgba(30,80,180,0)" />
-        </radialGradient>
-        <radialGradient id="psGround" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(150,235,255,.42)" />
-          <stop offset="100%" stopColor="rgba(90,190,255,0)" />
-        </radialGradient>
-        <filter id="psGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="psGlowBig" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="6" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        {/* 人体轮廓集合（填充 / 描边 / 裁剪复用） */}
-        <g id="psBody">
-          <path d={HEAD} />
-          <path d={NECK} />
-          <path d={TORSO} />
-          {LIMBS.map((d, i) => (
-            <path key={'r' + i} d={d} />
-          ))}
-          {LIMBS.map((d, i) => (
-            <path key={'l' + i} d={d} transform={MIRROR} />
-          ))}
+    <div className="holo-stage">
+      {/* 背景：旋转同心校准环 + 四角取景框 */}
+      <svg className="holo-backdrop" viewBox="0 0 460 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="holoAura" cx="50%" cy="46%" r="50%">
+            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.22)" />
+            <stop offset="55%" stopColor="rgba(47, 118, 246, 0.08)" />
+            <stop offset="100%" stopColor="rgba(47, 118, 246, 0)" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="230" cy="306" rx="195" ry="260" fill="url(#holoAura)" />
+        <g className="ps-rings">
+          <circle className="ps-ring ps-ring-1" cx="230" cy="308" r="204" />
+          <circle className="ps-ring ps-ring-2" cx="230" cy="308" r="172" />
+          <circle className="ps-ring ps-ring-3" cx="230" cy="308" r="142" />
         </g>
-        <clipPath id="psClip">
-          <use href="#psBody" />
-        </clipPath>
-        <clipPath id="psHeadClip">
-          <path d={HEAD} />
-        </clipPath>
-        <clipPath id="psFloorClip">
-          <rect x="0" y="450" width="440" height="210" />
-        </clipPath>
-      </defs>
-
-      {/* 人物背后的中央辉光 */}
-      <ellipse className="ps-haze" cx="220" cy="300" rx="200" ry="272" fill="url(#psHaze)" />
-
-      {/* 地面透视光轨（消失点在腰部以下） */}
-      <g className="ps-floor" clipPath="url(#psFloorClip)">
-        {RAYS.map((x, i) => (
-          <line key={'r' + i} x1="220" y1="480" x2={x} y2="660" />
-        ))}
-        {[560, 590, 614, 638, 654].map((y, i) => (
-          <line key={'h' + i} x1="16" y1={y} x2="424" y2={y} className="ps-floor-h" opacity={0.62 - i * 0.1} />
-        ))}
-      </g>
-
-      {/* 包裹力场环 */}
-      <g className="ps-rings">
-        <circle className="ps-ring ps-ring-1" cx="220" cy="320" r="212" />
-        <circle className="ps-ring ps-ring-2" cx="220" cy="320" r="182" />
-        <circle className="ps-ring ps-ring-3" cx="220" cy="320" r="154" />
-      </g>
-
-      {/* 投影光锥 */}
-      <path className="ps-cone" d="M104 580 L336 580 L256 120 L184 120 Z" fill="url(#psCone)" />
-
-      {/* 脚下光斑 + 投影基座 */}
-      <ellipse className="ps-ground-glow" cx="220" cy="574" rx="132" ry="28" fill="url(#psGround)" />
-      <ellipse className="ps-base" cx="220" cy="582" rx="140" ry="20" />
-      <ellipse className="ps-base-ring" cx="220" cy="582" rx="102" ry="14" />
-      <line className="ps-base-line" x1="58" y1="582" x2="382" y2="582" />
-
-      {/* 人体本体：深色底 → 菱形网格拓扑 */}
-      <use href="#psBody" fill="url(#psBodyGrad)" />
-      <use href="#psBody" fill="url(#psMeshA)" />
-      <use href="#psBody" fill="url(#psMeshB)" />
-
-      {/* 头部：亮面 + 细网格 + 五官 */}
-      <g clipPath="url(#psHeadClip)">
-        <use href="#psBody" fill="url(#psHeadGrad)" />
-        <use href="#psBody" fill="url(#psMeshFineA)" />
-        <use href="#psBody" fill="url(#psMeshFineB)" />
-        <g className="ps-face">
-          {FACE_CENTER.map((d, i) => (
-            <path key={'fc' + i} d={d} />
-          ))}
-          <g>
-            {FACE_SIDE.map((d, i) => (
-              <path key={'fs' + i} d={d} />
-            ))}
-            <ellipse cx="209" cy="61" rx="3" ry="3" className="ps-face-iris" />
-            <circle cx="209" cy="61" r="1.3" className="ps-face-pupil" />
-            <ellipse cx="250" cy="64" rx="4.5" ry="8.5" className="ps-face-ear" />
-          </g>
-          <g transform={MIRROR}>
-            {FACE_SIDE.map((d, i) => (
-              <path key={'ms' + i} d={d} />
-            ))}
-            <ellipse cx="209" cy="61" rx="3" ry="3" className="ps-face-iris" />
-            <circle cx="209" cy="61" r="1.3" className="ps-face-pupil" />
-            <ellipse cx="250" cy="64" rx="4.5" ry="8.5" className="ps-face-ear" />
-          </g>
+        <g className="ps-hud-frame">
+          <path d="M22 46 L22 24 L44 24" fill="none" />
+          <path d="M438 46 L438 24 L416 24" fill="none" />
+          <path d="M22 612 L22 634 L44 634" fill="none" />
+          <path d="M438 612 L438 634 L416 634" fill="none" />
         </g>
-      </g>
+      </svg>
 
-      <use href="#psBody" fill="url(#psScanTex)" opacity=".3" />
+      {/* 3D WebGL 立体全息人物画布 */}
+      <Suspense fallback={<div className="holo-3d-loading">3D 全息引擎启动中…</div>}>
+        <PersonaHologram3D speed={HOLO_SPEEDS[speedIdx].rad} paused={paused} />
+      </Suspense>
 
-      {/* 轮廓双描边：宽辉光晕 → 亮线 */}
-      <use href="#psBody" fill="none" stroke="rgba(47,118,246,.28)" strokeWidth="5" filter="url(#psGlowBig)" />
-      <use href="#psBody" fill="none" stroke={CYAN} strokeWidth="1.8" className="ps-body-stroke" filter="url(#psGlow)" />
+      {/* 悬浮全息体征/能力锚点标签 */}
+      <div className="holo-pin holo-pin-tl">
+        <span className="holo-pin-dot" />
+        <span className="holo-pin-line" />
+        <span className="holo-pin-card">
+          <em>逻辑建模</em>
+          <b>92</b>
+        </span>
+      </div>
+      <div className="holo-pin holo-pin-tr">
+        <span className="holo-pin-card">
+          <em>职级认证</em>
+          <b>P7 资深</b>
+        </span>
+        <span className="holo-pin-line" />
+        <span className="holo-pin-dot" />
+      </div>
+      <div className="holo-pin holo-pin-br">
+        <span className="holo-pin-card">
+          <em>岗位匹配</em>
+          <b>92.4%</b>
+        </span>
+        <span className="holo-pin-line" />
+        <span className="holo-pin-dot" />
+      </div>
 
-      {/* 解剖缝线（锁骨 / 胸骨 / 髋前上棘） */}
-      <g className="ps-detail" clipPath="url(#psClip)">
-        {SEAMS.map((d, i) => (
-          <path key={'s' + i} d={d} />
+      {/* 底部微型转速控制胶囊 */}
+      <div className="holo-controls" role="group" aria-label="全息旋转控制">
+        <button
+          type="button"
+          className="holo-ctrl-btn"
+          onClick={() => setPaused((v) => !v)}
+          title={paused ? '继续旋转' : '暂停旋转'}
+        >
+          {paused ? '▶ 旋转' : '❚❚ 暂停'}
+        </button>
+        <span className="holo-ctrl-sep" />
+        {HOLO_SPEEDS.map((s, idx) => (
+          <button
+            key={s.label}
+            type="button"
+            className={`holo-ctrl-btn${speedIdx === idx ? ' on' : ''}`}
+            onClick={() => {
+              setSpeedIdx(idx)
+              if (paused) setPaused(false)
+            }}
+          >
+            {s.label}
+          </button>
         ))}
-      </g>
-
-      {/* 关节光点（网格节点感，不做机械环） */}
-      <g className="ps-joints">
-        {NODES.map(([x, y], i) => (
-          <circle key={'n' + i} className="ps-joint-glow" cx={x} cy={y} r="2.8" />
-        ))}
-        {NODES.map(([x, y], i) => (
-          <circle key={'m' + i} className="ps-joint-glow" cx={x} cy={y} r="2.8" transform={MIRROR} />
-        ))}
-      </g>
-
-      {/* 自上而下扫描光束 */}
-      <rect className="ps-scan" x="52" y="16" width="336" height="5" fill="url(#psBeam)" clipPath="url(#psClip)" />
-
-      {/* ===== HUD：左右表盘 + 数据条 + 边框刻线 ===== */}
-      <g transform="translate(52,80)">
-        <circle r="17" className="ps-hud-dial-ring" />
-        <circle r="10" className="ps-hud-dial-core" />
-        <line x1="-17" y1="0" x2="17" y2="0" className="ps-hud-dial-cross" />
-        <line x1="0" y1="-17" x2="0" y2="17" className="ps-hud-dial-cross" />
-        <circle r="17" className="ps-hud-dial-tick" />
-      </g>
-      <g>
-        {HUD_L.map((w, i) => (
-          <rect key={'l' + i} className="ps-hud-line" x="32" y={120 + i * 11} width={w} height="2.4" rx="1.2" opacity={0.75 - (i % 4) * 0.13} />
-        ))}
-        <line x1="20" y1="108" x2="20" y2="292" className="ps-hud-frame" strokeDasharray="3 7" />
-      </g>
-      <g transform="translate(388,80)">
-        <circle r="17" className="ps-hud-dial-ring" />
-        <circle r="10" className="ps-hud-dial-core" />
-        <line x1="-17" y1="0" x2="17" y2="0" className="ps-hud-dial-cross" />
-        <line x1="0" y1="-17" x2="0" y2="17" className="ps-hud-dial-cross" />
-        <circle r="17" className="ps-hud-dial-tick" />
-      </g>
-      <g>
-        {HUD_R.map((w, i) => (
-          <rect key={'r' + i} className="ps-hud-line" x="378" y={120 + i * 11} width={w} height="2.4" rx="1.2" opacity={0.75 - (i % 4) * 0.13} />
-        ))}
-        <line x1="420" y1="108" x2="420" y2="292" className="ps-hud-frame" strokeDasharray="3 7" />
-      </g>
-      <g className="ps-hud-frame">
-        <path d="M16 42 L16 20 L38 20" fill="none" />
-        <path d="M424 42 L424 20 L402 20" fill="none" />
-        <path d="M16 616 L16 638 L38 638" fill="none" />
-        <path d="M424 616 L424 638 L402 638" fill="none" />
-      </g>
-
-      {/* 环绕数据节点 */}
-      <g className="ps-orbit">
-        {ORBIT.map(([x, y], i) => (
-          <g key={'o' + i}>
-            <line x1="220" y1="316" x2={x} y2={y} className="ps-orbit-link" />
-            <circle cx={x} cy={y} r="4" className="ps-orbit-dot" />
-          </g>
-        ))}
-      </g>
-    </svg>
+      </div>
+    </div>
   )
 }
 
@@ -498,11 +257,9 @@ export default function PersonaScreen() {
       </div>
       <div className="ms-halo" />
 
-      {/* 中央：真实人体全息网格建模（2D，非 3D） */}
+      {/* 中央：逼真真人全息投影舞台 */}
       <div className="ps-figure">
-        <div className="ps-stage">
-          <PersonaFigure />
-        </div>
+        <PersonaHologram />
       </div>
       <div className="ms-vignette" />
 
