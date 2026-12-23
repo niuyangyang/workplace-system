@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { App as AntdApp, Card, Empty, Modal, Input, Button, Radio, Upload, Image } from 'antd'
+import { App as AntdApp, Card, Empty, Modal, Input, Button, Upload, Image, Popover, Tag } from 'antd'
 import type { UploadFile } from 'antd/es/upload/interface'
 import {
   ArrowLeftOutlined,
@@ -9,9 +9,13 @@ import {
   LeftOutlined,
   UploadOutlined,
   DeleteOutlined,
+  EditOutlined,
+  PlusOutlined,
+  InfoCircleOutlined,
   PaperClipOutlined,
   CustomerServiceOutlined,
   VideoCameraOutlined,
+  UnorderedListOutlined,
 } from '@ant-design/icons'
 import { withBase } from '../base'
 import Navbar from '../components/Navbar'
@@ -21,6 +25,7 @@ import { PORTAL_POLICIES } from './PolicyPortal'
 import { buildPolicyVersions } from './PolicyDetail'
 import { seedOpinions, opinionStatus, addOpinionFeedback } from '../data/systemSeed'
 import type { DocNode } from './DraftWizard'
+import './policyPortal.css'
 import './opinionSubmit.css'
 
 interface Sec {
@@ -39,7 +44,9 @@ const flattenSec = (nodes: DocNode[], depth = 0, acc: Sec[] = []): Sec[] => {
 
 /** 反馈类型：赞成 / 修改 / 删除 */
 type FeedbackType = '赞成' | '修改' | '删除'
+type FilterType = '全部' | FeedbackType
 const FB_TYPES: FeedbackType[] = ['赞成', '修改', '删除']
+const FILTER_TYPES: FilterType[] = ['全部', '赞成', '修改', '删除']
 const FB_CLASS: Record<FeedbackType, string> = {
   赞成: 'approve',
   修改: 'modify',
@@ -51,11 +58,10 @@ interface FbFile {
   uid: string
   name: string
   kind: 'image' | 'audio' | 'video' | 'file'
-  /** 本地对象 URL 或示例资源地址 */
   url?: string
 }
 
-/** 批注（针对正文中选中文字提交的反馈） */
+/** 批注（支持划词批注与整篇通用建议） */
 interface Annotation {
   id: string
   secId: string
@@ -82,13 +88,24 @@ interface SelInfo {
   y: number
 }
 
+/** 右侧内联批注编辑态 */
+interface DraftTarget {
+  mode: 'selection' | 'general' | 'edit'
+  editId?: string
+  secId: string
+  secTitle: string
+  start: number
+  end: number
+  quote: string
+}
+
 const pad = (n: number) => String(n).padStart(2, '0')
 const fmtNow = () => {
   const d = new Date()
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
 }
 
-/** 上传文件 → 反馈附件（按 MIME 区分图片 / 音频 / 视频 / 普通文件） */
+/** 上传文件 → 反馈附件 */
 const toFbFile = (f: UploadFile): FbFile => {
   const mime = f.type || ''
   const kind: FbFile['kind'] = mime.startsWith('image/')
@@ -102,7 +119,23 @@ const toFbFile = (f: UploadFile): FbFile => {
   return { uid: f.uid, name: f.name, kind, url }
 }
 
-/** 为演示预置 2 条批注（取正文中一段文字作为选中内容） */
+const toUploadFiles = (files: FbFile[]): UploadFile[] =>
+  files.map((f) => ({
+    uid: f.uid,
+    name: f.name,
+    status: 'done',
+    url: f.url,
+    type:
+      f.kind === 'image'
+        ? 'image/png'
+        : f.kind === 'audio'
+          ? 'audio/mpeg'
+          : f.kind === 'video'
+            ? 'video/mp4'
+            : 'application/octet-stream',
+  }))
+
+/** 为演示预置 2 条批注 */
 const buildSeedAnnotations = (sections: Sec[]): Annotation[] => {
   const picks = sections.filter((s) => s.content && s.content.length > 40).slice(1, 3)
   const seeds: Pick<
@@ -113,9 +146,9 @@ const buildSeedAnnotations = (sections: Sec[]): Annotation[] => {
       type: '修改',
       text: '建议进一步明确此处表述，补充具体执行口径。',
       files: [],
-      contactName: '李静',
-      contactWay: '021-8888-1234',
-      author: '李静',
+      contactName: '张明',
+      contactWay: '138-0000-1234',
+      author: '张明',
     },
     {
       type: '赞成',
@@ -125,9 +158,9 @@ const buildSeedAnnotations = (sections: Sec[]): Annotation[] => {
         { uid: 'seed-file-1', name: '执行口径说明.pdf', kind: 'file' },
         { uid: 'seed-audio-1', name: '条款朗读.mp3', kind: 'audio' },
       ],
-      contactName: '王磊',
-      contactWay: 'wangl@xinghui-tech.com',
-      author: '王磊',
+      contactName: '张明',
+      contactWay: '138-0000-1234',
+      author: '张明',
     },
   ]
   return picks.map((s, i) => {
@@ -152,7 +185,7 @@ const buildSeedAnnotations = (sections: Sec[]): Annotation[] => {
   })
 }
 
-// 制度前台 · 意见详情：banner 介绍 + 左目录/反馈列表 + 右公文正文，鼠标选中内容可反馈（赞成 / 修改 / 删除）
+// 制度前台 · 意见征集详情（方案 A：紧凑顶栏 + 左智能目录 + 中公文正文 + 右内联批注与我的反馈）
 export default function OpinionSubmit() {
   const { id } = useParams<{ id: string }>()
   const { message } = AntdApp.useApp()
@@ -172,33 +205,83 @@ export default function OpinionSubmit() {
   const [annotations, setAnnotations] = useState<Annotation[]>([])
   const [selInfo, setSelInfo] = useState<SelInfo | null>(null)
   const [activeAnn, setActiveAnn] = useState<string | null>(null)
-  /** 右侧「我的反馈」面板是否收起 */
+  const [activeSec, setActiveSec] = useState<string>('')
+  const [filterType, setFilterType] = useState<FilterType>('全部')
   const [fbCollapsed, setFbCollapsed] = useState(false)
   const docRef = useRef<HTMLElement>(null)
 
-  // 反馈弹窗状态
-  const [fbTarget, setFbTarget] = useState<SelInfo | null>(null)
+  // 右侧内联批注草稿状态
+  const [draft, setDraft] = useState<DraftTarget | null>(null)
   const [fbType, setFbType] = useState<FeedbackType>('修改')
   const [fbText, setFbText] = useState('')
   const [fbFiles, setFbFiles] = useState<UploadFile[]>([])
   const [contactName, setContactName] = useState('张明')
   const [contactWay, setContactWay] = useState('138-0000-1234')
+  const [showContactEdit, setShowContactEdit] = useState(false)
 
   // 进入页面 / 切换征集时初始化演示批注
   useEffect(() => {
     setAnnotations(buildSeedAnnotations(sections))
     setSelInfo(null)
     setActiveAnn(null)
+    setDraft(null)
+    setFilterType('全部')
+    setActiveSec(sections[0]?.id ?? '')
   }, [sections])
 
-  // 滚动时收起浮动的反馈菜单
+  // 滚动时收起浮动的划词菜单 + 同步左侧目录高亮
   useEffect(() => {
-    const onScroll = () => setSelInfo(null)
-    window.addEventListener('scroll', onScroll, true)
-    return () => window.removeEventListener('scroll', onScroll, true)
-  }, [])
+    const onScroll = () => {
+      setSelInfo(null)
+      if (!sections.length) return
+      let current = sections[0].id
+      for (const s of sections) {
+        const el = document.getElementById('sec-' + s.id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= 165) {
+          current = s.id
+        } else {
+          break
+        }
+      }
+      setActiveSec(current)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [sections])
+
+  // 各章节批注计数（用于左侧目录角标）
+  const secCountMap = useMemo(() => {
+    const map: Record<string, number> = {}
+    annotations.forEach((a) => {
+      if (a.secId) map[a.secId] = (map[a.secId] || 0) + 1
+    })
+    return map
+  }, [annotations])
+
+  // 筛选后的反馈列表
+  const filteredAnnotations = useMemo(
+    () => (filterType === '全部' ? annotations : annotations.filter((a) => a.type === filterType)),
+    [annotations, filterType],
+  )
+
+  // 各类型统计
+  const typeCounts = useMemo(() => {
+    const counts: Record<FilterType, number> = {
+      全部: annotations.length,
+      赞成: 0,
+      修改: 0,
+      删除: 0,
+    }
+    annotations.forEach((a) => {
+      counts[a.type] += 1
+    })
+    return counts
+  }, [annotations])
 
   const scrollTo = (sid: string) => {
+    if (!sid) return
+    setActiveSec(sid)
     document.getElementById('sec-' + sid)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -212,7 +295,7 @@ export default function OpinionSubmit() {
     return { start, end: start + len }
   }
 
-  /** 鼠标在正文中选中文字后，浮出「赞成 / 修改 / 删除」菜单 */
+  /** 鼠标在正文中选中文字后，浮出「赞成 / 修改 / 删除」胶囊工具条 */
   const handleMouseUp = () => {
     window.setTimeout(() => {
       const sel = window.getSelection()
@@ -249,75 +332,147 @@ export default function OpinionSubmit() {
       const rects = range.getClientRects()
       const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect()
       let x = rect.left + rect.width / 2
-      x = Math.max(110, Math.min(x, window.innerWidth - 110))
+      x = Math.max(130, Math.min(x, window.innerWidth - 130))
       let y = rect.bottom + 10
-      if (y > window.innerHeight - 56) y = rect.top - 46
+      if (y > window.innerHeight - 60) y = rect.top - 48
       setSelInfo({ secId, start, end, quote, x, y })
     }, 0)
   }
 
+  /** 打开批注弹窗（划词新建） */
   const openFeedbackModal = (type: FeedbackType) => {
     if (!selInfo) return
-    setFbTarget(selInfo)
+    const secTitle = sections.find((s) => s.id === selInfo.secId)?.title ?? ''
+    setDraft({
+      mode: 'selection',
+      secId: selInfo.secId,
+      secTitle,
+      start: selInfo.start,
+      end: selInfo.end,
+      quote: selInfo.quote,
+    })
     setFbType(type)
     setFbText('')
     setFbFiles([])
-    setContactName('张明')
-    setContactWay('138-0000-1234')
+    setShowContactEdit(false)
     setSelInfo(null)
   }
 
-  const closeFeedbackModal = () => {
-    setFbTarget(null)
+  /** 打开批注弹窗（整篇通用建议） */
+  const openGeneralModal = () => {
+    setDraft({
+      mode: 'general',
+      secId: '',
+      secTitle: '整篇通用建议',
+      start: -1,
+      end: -1,
+      quote: '',
+    })
+    setFbType('修改')
+    setFbText('')
+    setFbFiles([])
+    setShowContactEdit(false)
+  }
+
+  /** 打开批注弹窗（二次编辑已有反馈） */
+  const openEditModal = (a: Annotation) => {
+    setActiveAnn(a.id)
+    setDraft({
+      mode: 'edit',
+      editId: a.id,
+      secId: a.secId,
+      secTitle: a.secTitle || '整篇通用建议',
+      start: a.start,
+      end: a.end,
+      quote: a.quote,
+    })
+    setFbType(a.type)
+    setFbText(a.text)
+    setFbFiles(toUploadFiles(a.files))
+    setContactName(a.contactName || '张明')
+    setContactWay(a.contactWay || '138-0000-1234')
+    setShowContactEdit(false)
+  }
+
+  const cancelDraft = () => {
+    setDraft(null)
+    setFbText('')
+    setFbFiles([])
+    setShowContactEdit(false)
     window.getSelection()?.removeAllRanges()
   }
 
   const submitFeedback = () => {
-    if (!collect || !fbTarget) return
-    if (fbType !== '赞成' && !fbText.trim()) {
-      message.warning(`请填写「${fbType}」的反馈内容`)
+    if (!collect || !draft) return
+    if ((draft.mode === 'general' || fbType !== '赞成') && !fbText.trim()) {
+      message.warning(
+        draft.mode === 'general' ? '请填写您的整篇建议内容' : `请填写「${fbType}」的具体意见`,
+      )
       return
     }
     const now = fmtNow()
     const files = fbFiles.map(toFbFile)
     const fileNames = files.map((f) => f.name).join('、')
-    const item: Annotation = {
-      id: 'A' + Date.now(),
-      secId: fbTarget.secId,
-      secTitle: sections.find((s) => s.id === fbTarget.secId)?.title ?? '',
-      start: fbTarget.start,
-      end: fbTarget.end,
-      quote: fbTarget.quote,
-      type: fbType,
-      text: fbText.trim(),
-      files,
-      contactName: contactName.trim(),
-      contactWay: contactWay.trim(),
-      author: '张明',
-      time: now,
+
+    if (draft.mode === 'edit' && draft.editId) {
+      setAnnotations((prev) =>
+        prev.map((a) =>
+          a.id === draft.editId
+            ? {
+                ...a,
+                type: fbType,
+                text: fbText.trim(),
+                files,
+                contactName: contactName.trim() || '张明',
+                contactWay: contactWay.trim(),
+                time: now,
+              }
+            : a,
+        ),
+      )
+      setActiveAnn(draft.editId)
+      message.success('反馈修改已保存')
+    } else {
+      const item: Annotation = {
+        id: 'A' + Date.now(),
+        secId: draft.secId,
+        secTitle: draft.secTitle,
+        start: draft.start,
+        end: draft.end,
+        quote: draft.quote,
+        type: fbType,
+        text: fbText.trim(),
+        files,
+        contactName: contactName.trim() || '张明',
+        contactWay: contactWay.trim(),
+        author: contactName.trim() || '张明',
+        time: now,
+      }
+      setAnnotations((prev) => [item, ...prev])
+      addOpinionFeedback({
+        id: 'F' + Date.now(),
+        collectId: collect.id,
+        sectionTitle: item.secTitle,
+        submitter: item.author,
+        department: '研发中心',
+        submitTime: now,
+        content: `【${item.type}】${item.quote ? `「${item.quote}」` : ''}${item.text ? ' ' + item.text : ''}${
+          fileNames ? `（附件：${fileNames}）` : ''
+        }${item.contactName || item.contactWay ? ` 联系人：${item.contactName} ${item.contactWay}` : ''}`,
+      })
+      setFilterType('全部')
+      setActiveAnn(item.id)
+      message.success('反馈已提交，感谢您的参与')
     }
-    setAnnotations((prev) => [...prev, item])
-    // 同步进入后台意见列表
-    addOpinionFeedback({
-      id: 'F' + Date.now(),
-      collectId: collect.id,
-      sectionTitle: item.secTitle,
-      submitter: '张明',
-      department: '研发中心',
-      submitTime: now,
-      content: `【${item.type}】「${item.quote}」${item.text ? ' ' + item.text : ''}${
-        fileNames ? `（附件：${fileNames}）` : ''
-      }${item.contactName || item.contactWay ? ` 联系人：${item.contactName} ${item.contactWay}` : ''}`,
-    })
-    setActiveAnn(item.id)
-    message.success('反馈已提交，感谢您的参与')
-    setFbTarget(null)
+
+    setDraft(null)
     setFbText('')
     setFbFiles([])
+    setShowContactEdit(false)
     window.getSelection()?.removeAllRanges()
   }
 
-  /** 下载非图片附件（有真实地址直接下载；示例附件生成占位文件下载） */
+  /** 下载非图片附件 */
   const downloadFile = (f: FbFile) => {
     const a = document.createElement('a')
     if (f.url) {
@@ -333,17 +488,16 @@ export default function OpinionSubmit() {
     message.success(`开始下载「${f.name}」`)
   }
 
-  /** 附件图标：音频 / 视频 / 普通文件 */
   const fileIcon = (kind: FbFile['kind']) => {
     if (kind === 'audio') return <CustomerServiceOutlined />
     if (kind === 'video') return <VideoCameraOutlined />
     return <PaperClipOutlined />
   }
 
-  /** 删除某条反馈（同时移除正文高亮） */
   const removeAnnotation = (aid: string) => {
     setAnnotations((prev) => prev.filter((a) => a.id !== aid))
     setActiveAnn((cur) => (cur === aid ? null : cur))
+    if (draft?.editId === aid) setDraft(null)
     message.success('已删除该条反馈')
   }
 
@@ -368,10 +522,14 @@ export default function OpinionSubmit() {
           title={`${a.type} · ${a.author}：${a.text || '无补充内容'}`}
           onClick={(e) => {
             e.stopPropagation()
+            setFbCollapsed(false)
+            setFilterType('全部')
             setActiveAnn(a.id)
-            document
-              .getElementById('ann-item-' + a.id)
-              ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+            window.setTimeout(() => {
+              document
+                .getElementById('ann-item-' + a.id)
+                ?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+            }, 40)
           }}
         >
           {content.slice(a.start, a.end)}
@@ -385,9 +543,14 @@ export default function OpinionSubmit() {
 
   if (!collect) {
     return (
-      <div className="os-page">
+      <div className="os-page pp-glass os-glass">
+        <div className="home-ambient" aria-hidden="true">
+          <span className="home-orb home-orb-1" />
+          <span className="home-orb home-orb-2" />
+          <span className="home-orb home-orb-3" />
+        </div>
         <Navbar solid blue sticky nav={<PortalNav />} />
-        <Empty description="未找到该意见征集" style={{ marginTop: 120 }} />
+        <Empty description="未找到该意见征集" style={{ marginTop: 120, position: 'relative', zIndex: 2 }} />
         <AppFooter />
       </div>
     )
@@ -395,38 +558,80 @@ export default function OpinionSubmit() {
 
   const notOpen = status !== '进行中'
 
+  const infoPopoverContent = (
+    <div className="os-info-pop">
+      {collect.description && <p className="os-info-pop-desc">{collect.description}</p>}
+      <div className="os-info-pop-grid">
+        <div>
+          <label>关联制度</label>
+          <b>{collect.policyName}</b>
+        </div>
+        <div>
+          <label>制度版本</label>
+          <b>{collect.version}</b>
+        </div>
+        <div>
+          <label>发起部门</label>
+          <b>{collect.owner}</b>
+        </div>
+        <div>
+          <label>征集时间</label>
+          <b>
+            {collect.startTime} ~ {collect.endTime}
+          </b>
+        </div>
+      </div>
+    </div>
+  )
+
   return (
-    <div className="os-page">
+    <div className="os-page pp-glass os-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Navbar solid blue sticky nav={<PortalNav />} />
 
-      {/* 顶部 banner：征集标题 + 介绍 + 基本信息 */}
-      <section className="os-banner">
-        <div className="os-banner-inner">
-          <Link to="/app/policy/opinions" className="os-banner-back">
+      {/* 方案 A 紧凑玻璃信息顶栏：把首屏 85% 高度留给目录、正文阅读与批注 */}
+      <section className="os-topbar">
+        <div className="os-topbar-inner">
+          <Link to="/app/policy/opinions" className="os-back-pill">
             <ArrowLeftOutlined />
-            <span>返回意见征集</span>
+            <span>返回列表</span>
           </Link>
-          <h1 className="os-banner-title">{collect.title}</h1>
-          <p className="os-banner-desc">{collect.description}</p>
-          <div className="os-banner-meta">
-            <span className="os-banner-cell">
-              <label>关联制度</label>
-              <b>{collect.policyName}</b>
-            </span>
-            <span className="os-banner-cell">
-              <label>制度版本</label>
-              <b>{collect.version}</b>
-            </span>
-            <span className="os-banner-cell">
-              <label>发起部门</label>
-              <b>{collect.owner}</b>
-            </span>
-            <span className="os-banner-cell">
-              <label>征集时间</label>
-              <b>
-                {collect.startTime} ~ {collect.endTime}
-              </b>
-            </span>
+          <div className="os-topbar-main">
+            <h1 className="os-topbar-title">{collect.title}</h1>
+            <Tag
+              className="os-status-tag"
+              color={status === '进行中' ? 'blue' : status === '未开始' ? 'default' : 'green'}
+            >
+              {status}
+            </Tag>
+            <span className="os-topbar-deadline">截止 {collect.endTime.slice(0, 10)}</span>
+          </div>
+          <div className="os-topbar-right">
+            <Popover
+              content={infoPopoverContent}
+              title="征集详情与说明"
+              trigger="click"
+              placement="bottomRight"
+            >
+              <button type="button" className="os-top-btn">
+                <InfoCircleOutlined />
+                <span>征集说明</span>
+              </button>
+            </Popover>
+            {!notOpen && (
+              <button
+                type="button"
+                className="os-top-btn os-top-btn-primary"
+                onClick={() => setFbCollapsed((c) => !c)}
+              >
+                <MessageOutlined />
+                <span>我的反馈 ({annotations.length})</span>
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -441,39 +646,46 @@ export default function OpinionSubmit() {
         </main>
       ) : (
         <div className="os-layout">
-          {/* 左侧：目录（拉长占满视口高度，独立滚动） */}
+          {/* 左侧：智能联动目录（高亮当前章节 + 已批注章节角标） */}
           <aside className="os-side">
             <div className="os-toc">
               <div className="os-toc-title">
-                <RightOutlined className="os-toc-caret" />
-                <span>目录</span>
+                <UnorderedListOutlined />
+                <span>目录导航</span>
               </div>
               <ul>
-                {sections.map((s) => (
-                  <li
-                    key={s.id}
-                    className={`os-toc-item lv${s.depth}`}
-                    onClick={() => scrollTo(s.id)}
-                  >
-                    {s.title}
-                  </li>
-                ))}
+                {sections.map((s) => {
+                  const cnt = secCountMap[s.id] || 0
+                  return (
+                    <li
+                      key={s.id}
+                      className={`os-toc-item lv${s.depth}${activeSec === s.id ? ' is-active' : ''}`}
+                      onClick={() => scrollTo(s.id)}
+                      title={s.title}
+                    >
+                      <span className="os-toc-label">{s.title}</span>
+                      {cnt > 0 && <i className="os-toc-badge">{cnt}</i>}
+                    </li>
+                  )
+                })}
                 {!sections.length && <li className="os-toc-empty">暂无正文</li>}
               </ul>
             </div>
           </aside>
 
-          {/* 中间：公文版式正文 */}
+          {/* 中间：宽敞公文阅读区（划词直接浮出胶囊工具条） */}
           <main className="os-body" ref={docRef} onMouseUp={handleMouseUp}>
             <div className="os-tip">
               <MessageOutlined />
               <span>
-                用鼠标选中正文中的文字，松开后选择「赞成 / 修改 / 删除」，即可对选中内容提交反馈。
+                鼠标划选任意正文内容，松开后点击「赞成 / 修改 / 删除」即可弹窗填写并提交批注。
               </span>
             </div>
             <div className="os-doc">
               <h2 className="os-doc-title">{collect.policyName}</h2>
-              <div className="os-doc-meta">{collect.version} · 征求意见稿</div>
+              <div className="os-doc-meta">
+                {collect.version} · 征求意见稿 · {collect.owner}
+              </div>
               {sections.length ? (
                 sections.map((s) => (
                   <section key={s.id} id={'sec-' + s.id} className={`os-sec lv${s.depth}`}>
@@ -489,7 +701,7 @@ export default function OpinionSubmit() {
             </div>
           </main>
 
-          {/* 右侧：我的反馈（可收起/展开，支持删除） */}
+          {/* 右侧：我的反馈联动工作台（内联批注卡 + 分类筛选 + 原文引用 + 编辑/删除） */}
           <aside className={`os-fb-panel${fbCollapsed ? ' collapsed' : ''}`}>
             {fbCollapsed ? (
               <button
@@ -512,104 +724,146 @@ export default function OpinionSubmit() {
                   <button
                     type="button"
                     className="os-fb-toggle"
-                    title="收起我的反馈"
+                    title="收起面板以拓宽正文"
                     onClick={() => setFbCollapsed(true)}
                   >
                     收起
                     <RightOutlined />
                   </button>
                 </div>
-                {annotations.length === 0 ? (
-                  <div className="os-fb-empty">暂无反馈，选中正文文字即可提交</div>
+
+                {/* 反馈类型快捷筛选 */}
+                <div className="os-fb-filters">
+                  {FILTER_TYPES.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`os-filter-pill${filterType === t ? ' on' : ''}`}
+                      onClick={() => setFilterType(t)}
+                    >
+                      <span>{t}</span>
+                      {typeCounts[t] > 0 && <em>{typeCounts[t]}</em>}
+                    </button>
+                  ))}
+                </div>
+
+                {/* 反馈列表 */}
+                {filteredAnnotations.length === 0 ? (
+                  <div className="os-fb-empty">
+                    {annotations.length === 0
+                      ? '暂无反馈，划选正文文字即可添加批注'
+                      : `暂无「${filterType}」类型的反馈`}
+                  </div>
                 ) : (
                   <ul className="os-fb-list">
-                    {annotations.map((a) => (
+                    {filteredAnnotations.map((a) => (
                       <li
                         key={a.id}
                         id={'ann-item-' + a.id}
                         className={`os-fb-card${activeAnn === a.id ? ' on' : ''}`}
                         onClick={() => {
                           setActiveAnn(a.id)
-                          scrollTo(a.secId)
+                          if (a.secId) scrollTo(a.secId)
                         }}
                       >
                         <div className="os-fb-card-top">
-                          <span className="os-fb-type-label">反馈类型</span>
                           <span className={`os-annot-type t-${FB_CLASS[a.type]}`}>{a.type}</span>
-                          <button
-                            type="button"
-                            className="os-annot-del"
-                            title="删除该条反馈"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              removeAnnotation(a.id)
-                            }}
-                          >
-                            <DeleteOutlined />
-                          </button>
+                          <span className="os-fb-sec-tag" title={a.secTitle}>
+                            {a.secTitle || '整篇建议'}
+                          </span>
+                          <div className="os-fb-card-ops">
+                            <button
+                              type="button"
+                              className="os-annot-op"
+                              title="编辑该条反馈"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                openEditModal(a)
+                              }}
+                            >
+                              <EditOutlined />
+                            </button>
+                            <button
+                              type="button"
+                              className="os-annot-op is-del"
+                              title="删除该条反馈"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                removeAnnotation(a.id)
+                              }}
+                            >
+                              <DeleteOutlined />
+                            </button>
+                          </div>
                         </div>
-                        <div className="os-fb-field">
-                          <label>反馈内容</label>
-                          <div className="os-fb-text">{a.text || '—'}</div>
-                        </div>
-                        <div className="os-fb-field">
-                          <label>联系人</label>
-                          <div className="os-fb-val">{a.contactName || '—'}</div>
-                        </div>
-                        <div className="os-fb-field">
-                          <label>联系方式</label>
-                          <div className="os-fb-val">{a.contactWay || '—'}</div>
-                        </div>
+
+                        {a.quote && (
+                          <blockquote className={`os-fb-quote t-${FB_CLASS[a.type]}`}>
+                            “{a.quote}”
+                          </blockquote>
+                        )}
+
+                        <div className="os-fb-text">{a.text || '（无补充文字说明）'}</div>
+
                         {a.files.length > 0 && (
-                          <div className="os-fb-field">
-                            <label>附件</label>
-                            <div className="os-fb-attach">
-                              {a.files.map((f) =>
-                                f.kind === 'image' ? (
-                                  <span
-                                    key={f.uid}
-                                    className="os-fb-thumb"
-                                    onClick={(e) => e.stopPropagation()}
-                                    title={`点击预览 ${f.name}`}
-                                  >
-                                    <Image
-                                      src={f.url}
-                                      alt={f.name}
-                                      width={56}
-                                      height={56}
-                                      className="os-fb-thumb-img"
-                                    />
-                                  </span>
-                                ) : (
-                                  <button
-                                    key={f.uid}
-                                    type="button"
-                                    className="os-fb-attach-chip"
-                                    title={`点击下载 ${f.name}`}
-                                    onClick={(e) => {
-                                      e.stopPropagation()
-                                      downloadFile(f)
-                                    }}
-                                  >
-                                    {fileIcon(f.kind)}
-                                    <span>{f.name}</span>
-                                  </button>
-                                ),
-                              )}
-                            </div>
+                          <div className="os-fb-attach os-fb-attach-block">
+                            {a.files.map((f) =>
+                              f.kind === 'image' ? (
+                                <span
+                                  key={f.uid}
+                                  className="os-fb-thumb"
+                                  onClick={(e) => e.stopPropagation()}
+                                  title={`点击预览 ${f.name}`}
+                                >
+                                  <Image
+                                    src={f.url}
+                                    alt={f.name}
+                                    width={48}
+                                    height={48}
+                                    className="os-fb-thumb-img"
+                                  />
+                                </span>
+                              ) : (
+                                <button
+                                  key={f.uid}
+                                  type="button"
+                                  className="os-fb-attach-chip"
+                                  title={`点击下载 ${f.name}`}
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    downloadFile(f)
+                                  }}
+                                >
+                                  {fileIcon(f.kind)}
+                                  <span>{f.name}</span>
+                                </button>
+                              ),
+                            )}
                           </div>
                         )}
+
+                        <div className="os-fb-meta">
+                          <span>{a.contactName || a.author}</span>
+                          <span>·</span>
+                          <span>{a.time}</span>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 )}
+
+                {/* 底部整篇通用建议快捷入口 */}
+                <button type="button" className="os-add-general-btn" onClick={openGeneralModal}>
+                  <PlusOutlined />
+                  <span>补充整篇 / 通用建议</span>
+                </button>
               </>
             )}
           </aside>
         </div>
       )}
 
-      {/* 选中文字后浮出的反馈类型菜单 */}
+      {/* 选中文字后浮出的磨砂玻璃胶囊工具条 */}
       {selInfo && (
         <div
           className="os-fb-menu"
@@ -623,54 +877,80 @@ export default function OpinionSubmit() {
               className={`os-fb-opt t-${FB_CLASS[t]}`}
               onClick={() => openFeedbackModal(t)}
             >
-              {t}
+              {t === '赞成' ? '✓ 赞成' : t === '修改' ? '✎ 修改' : '✕ 删除'}
             </button>
           ))}
         </div>
       )}
 
-      {/* 反馈弹窗：反馈类型 / 反馈内容 / 附件（图片、音频、视频）/ 联系人 / 联系方式 */}
+      {/* 提交 / 编辑批注弹窗 */}
       <Modal
-        title="提交反馈"
-        open={!!fbTarget}
-        onCancel={closeFeedbackModal}
+        title={
+          draft?.mode === 'edit'
+            ? '编辑反馈'
+            : draft?.mode === 'general'
+              ? '补充整篇 / 通用建议'
+              : '提交批注反馈'
+        }
+        open={!!draft}
+        onCancel={cancelDraft}
         onOk={submitFeedback}
-        okText="提交"
+        okText={draft?.mode === 'edit' ? '保存修改' : '提交反馈'}
         cancelText="取消"
-        width={600}
+        width={580}
+        destroyOnHidden
       >
         <div className="os-fb-form">
+          {draft?.quote ? (
+            <div className={`os-modal-quote t-${FB_CLASS[fbType]}`}>
+              <span className="os-modal-quote-sec">引用条款：{draft.secTitle}</span>
+              <p>“{draft.quote}”</p>
+            </div>
+          ) : (
+            <div className="os-modal-general-bar">针对整份《{collect.policyName}》提交通用建议</div>
+          )}
+
           <div className="os-fb-row">
             <span className="os-fb-label">反馈类型</span>
             <div className="os-fb-ctrl">
-              <Radio.Group
-                optionType="button"
-                buttonStyle="solid"
-                value={fbType}
-                options={FB_TYPES.map((t) => ({ value: t, label: t }))}
-                onChange={(e) => setFbType(e.target.value as FeedbackType)}
-              />
+              <div className="os-modal-types">
+                {FB_TYPES.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className={`os-modal-type t-${FB_CLASS[t]}${fbType === t ? ' on' : ''}`}
+                    onClick={() => setFbType(t)}
+                  >
+                    {t === '赞成' ? '✓ 赞成' : t === '修改' ? '✎ 修改' : '✕ 删除'}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
+
           <div className="os-fb-row">
             <span className="os-fb-label">
-              反馈内容{fbType !== '赞成' && <i className="os-fb-req">*</i>}
+              反馈内容{(draft?.mode === 'general' || fbType !== '赞成') && <i className="os-fb-req">*</i>}
             </span>
             <div className="os-fb-ctrl">
               <Input.TextArea
+                autoFocus
                 rows={4}
                 value={fbText}
                 onChange={(e) => setFbText(e.target.value)}
                 placeholder={
-                  fbType === '赞成'
-                    ? '可补充您的赞成理由（选填）'
-                    : `请填写「${fbType}」的具体内容`
+                  draft?.mode === 'general'
+                    ? '请填写对本制度的整体修改或补充建议…'
+                    : fbType === '赞成'
+                      ? '可补充您的赞成理由（选填）'
+                      : `请填写「${fbType}」的具体内容或修改后的表述…`
                 }
                 maxLength={300}
                 showCount
               />
             </div>
           </div>
+
           <div className="os-fb-row">
             <span className="os-fb-label">上传附件</span>
             <div className="os-fb-ctrl">
@@ -691,29 +971,42 @@ export default function OpinionSubmit() {
                 <Button icon={<UploadOutlined />}>上传附件</Button>
               </Upload>
               <div className="os-fb-hint">
-                支持上传图片（JPG / PNG / GIF 等）、音频（MP3 / WAV 等）、视频（MP4 / MOV 等）以及
-                PDF、Word、Excel 等常见文档；单个文件不超过 50MB，最多上传 5 个文件，可多选。
+                支持图片、音频、视频及 PDF / Word / Excel 文档，单个不超过 50MB，最多 5 个。
               </div>
             </div>
           </div>
+
           <div className="os-fb-row">
-            <span className="os-fb-label">联系人</span>
+            <span className="os-fb-label">反馈人</span>
             <div className="os-fb-ctrl">
-              <Input
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
-                placeholder="请输入联系人姓名"
-              />
-            </div>
-          </div>
-          <div className="os-fb-row">
-            <span className="os-fb-label">联系方式</span>
-            <div className="os-fb-ctrl">
-              <Input
-                value={contactWay}
-                onChange={(e) => setContactWay(e.target.value)}
-                placeholder="请输入手机号或邮箱"
-              />
+              {!showContactEdit ? (
+                <div className="os-modal-contact-bar">
+                  <span>
+                    {contactName || '张明'}
+                    {contactWay ? ` · ${contactWay}` : ''}
+                  </span>
+                  <button
+                    type="button"
+                    className="os-link-btn"
+                    onClick={() => setShowContactEdit(true)}
+                  >
+                    修改联系方式
+                  </button>
+                </div>
+              ) : (
+                <div className="os-modal-contact-grid">
+                  <Input
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="联系人姓名"
+                  />
+                  <Input
+                    value={contactWay}
+                    onChange={(e) => setContactWay(e.target.value)}
+                    placeholder="手机号或邮箱"
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

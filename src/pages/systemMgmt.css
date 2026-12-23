@@ -1462,3 +1462,265 @@
   font-size: 12px;
   color: #94a3b8;
 }
+
+/* ==========================================================================
+   制度管理后台 · 液态玻璃统一视觉（.sys-glass，对齐首页 /home）
+   仅覆盖配色与材质，布局定位完全沿用上面的原始样式
+   ========================================================================== */
+.sys-glass {
+  --sg-ink: #03053b;
+  --sg-blue: #2f76f6;
+  --sg-body: #3d4b66;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+.sys-glass .home-ambient {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.sys-glass .home-orb {
+  position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.52;
+}
+.sys-glass .home-orb-1 {
+  width: 560px; height: 560px; left: -6%; top: 28%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42) 0%, rgba(147, 197, 253, 0.14) 56%, transparent 76%);
+}
+.sys-glass .home-orb-2 {
+  width: 600px; height: 560px; right: -6%; top: 40%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.32) 0%, rgba(186, 230, 253, 0.14) 56%, transparent 76%);
+}
+.sys-glass .home-orb-3 {
+  width: 540px; height: 420px; left: 34%; bottom: -10%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.46) 0%, rgba(219, 234, 254, 0.16) 56%, transparent 76%);
+}
+
+/* ---- 顶栏：玻璃条 + 深蓝字（去掉 solid 后需 relative 占位） ---- */
+.sys-glass .site-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(244, 249, 255, 0.34) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 4px 20px rgba(47, 118, 246, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.sys-glass .brand-logo { filter: drop-shadow(0 4px 10px rgba(47, 118, 246, 0.24)); }
+.sys-glass .brand-logo svg rect:first-child { fill: var(--sg-blue); }
+.sys-glass .brand-name { color: var(--sg-ink) !important; text-shadow: none; font-weight: 800 !important; }
+.sys-glass .header-breadcrumb,
+.sys-glass .header-breadcrumb .ant-breadcrumb-link,
+.sys-glass .header-breadcrumb .ant-breadcrumb-separator { color: #64748b !important; }
+.sys-glass .header-breadcrumb .ant-breadcrumb-link:last-child { color: var(--sg-blue) !important; font-weight: 700; }
+.sys-glass .sider-collapse-btn { color: #364561 !important; }
+.sys-glass .sider-collapse-btn:hover { color: var(--sg-blue) !important; background: rgba(255, 255, 255, 0.65) !important; }
+.sys-glass .notif-icon { color: #364561; text-shadow: none; }
+.sys-glass .user-name { color: var(--sg-ink) !important; text-shadow: none; }
+.sys-glass .user-avatar { border-color: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 12px rgba(47, 118, 246, 0.18); }
+.sys-glass .user-drawer {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(47, 118, 246, 0.15);
+}
+.sys-glass .user-drawer::before { background: rgba(255, 255, 255, 0.85); border-color: rgba(255, 255, 255, 0.9); }
+
+/* ---- 左侧菜单：通透玻璃 ---- */
+.sys-glass .sys-body { position: relative; z-index: 2; }
+.sys-glass .sys-sider {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(238, 246, 255, 0.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 4px 0 24px rgba(59, 130, 246, 0.06) !important;
+}
+.sys-glass .sys-sider .ant-menu-item,
+.sys-glass .sys-sider .ant-menu-submenu-title { color: #364561; font-weight: 600; }
+.sys-glass .sys-sider .ant-menu-item:hover,
+.sys-glass .sys-sider .ant-menu-submenu-title:hover { color: var(--sg-blue); }
+.sys-glass .sys-sider .ant-menu-submenu-selected > .ant-menu-submenu-title { color: var(--sg-blue); }
+.sys-glass .sys-sider .ant-menu-item-selected {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(47, 118, 246, 0.26), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
+}
+.sys-glass .sys-sider .ant-menu-item-selected .anticon { color: #fff !important; }
+.sys-glass .sys-sider .ant-menu-item-selected:hover { color: #fff !important; }
+
+/* ---- 内容区：透明背景 ---- */
+.sys-glass .sys-content { background: transparent !important; }
+.sys-glass .sys-page-title,
+.sys-glass .rf-page-title { color: var(--sg-ink) !important; font-weight: 800 !important; }
+.sys-glass .sys-name-link { color: var(--sg-blue); }
+
+/* ---- 通用液态玻璃卡材质（全部卡片面板） ---- */
+.sys-glass .ant-card,
+.sys-glass .sys-search-bar,
+.sys-glass .sys-draft-item,
+.sys-glass .rf-rail,
+.sys-glass .pd-info-panel,
+.sys-glass .pd-body-card,
+.sys-glass .pd-detail-aside,
+.sys-glass .pd-toc-rail,
+.sys-glass .pd-versions,
+.sys-glass .dw-card,
+.sys-glass .review-tree-pane,
+.sys-glass .review-transfer-pane {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+.sys-glass .ant-card-head { border-bottom-color: rgba(47, 118, 246, 0.12) !important; }
+.sys-glass .ant-card-head-title,
+.sys-glass .ant-statistic-title { color: #3d4b66; font-weight: 700; }
+.sys-glass .ant-statistic-content { color: var(--sg-ink); }
+.sys-glass .sys-draft-name,
+.sys-glass .rf-meta-value,
+.sys-glass .rf-theme-line { color: var(--sg-ink); }
+.sys-glass .sys-draft-icon,
+.sys-glass .rf-annot-quote { color: var(--sg-blue); }
+.sys-glass .sys-draft-time,
+.sys-glass .sys-draft-tip,
+.sys-glass .rf-meta-label { color: #64748b; }
+.sys-glass .sys-draft-item { border: 1px solid rgba(255, 255, 255, 0.9) !important; }
+
+/* ---- 表格：外层玻璃，内层透明，无双层白边 ---- */
+.sys-glass .ant-table-wrapper { position: relative; }
+.sys-glass .ant-table,
+.sys-glass .ant-table-content,
+.sys-glass .ant-table-body,
+.sys-glass .ant-table-tbody { background: transparent !important; }
+.sys-glass .ant-table-container {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(219, 238, 255, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sys-glass .ant-table-thead > tr > th {
+  background: rgba(219, 238, 255, 0.5) !important;
+  color: #1e3a8a !important;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(47, 118, 246, 0.18) !important;
+}
+.sys-glass .ant-table-thead > tr > th::before { display: none !important; }
+.sys-glass .ant-table-tbody > tr > td {
+  background: transparent !important;
+  border-color: rgba(47, 118, 246, 0.1) !important;
+  color: var(--sg-body) !important;
+}
+.sys-glass .ant-table-tbody > tr:nth-child(even) > td { background: rgba(255, 255, 255, 0.3) !important; }
+.sys-glass .ant-table-tbody > tr:hover > td { background: rgba(219, 238, 255, 0.5) !important; }
+
+/* ---- 按钮：玻璃胶囊 / 蓝渐变主按钮 ---- */
+.sys-glass .ant-btn {
+  border-radius: 10px !important;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(235, 245, 255, 0.38)) !important;
+  color: #364561 !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.sys-glass .ant-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--sg-blue) !important;
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.14), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+.sys-glass .ant-btn-primary {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.96), rgba(47, 118, 246, 0.98)) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(15, 55, 160, 0.25);
+  box-shadow: 0 8px 22px rgba(47, 118, 246, 0.28), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6) !important;
+}
+.sys-glass .ant-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6aa8ff, #2f76f6) !important;
+  color: #fff !important;
+}
+.sys-glass .ant-btn-link,
+.sys-glass .ant-btn-text {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.sys-glass .ant-btn-link { color: var(--sg-blue) !important; font-weight: 600; }
+.sys-glass .ant-btn-link:hover { color: #1f5bdd !important; background: rgba(255, 255, 255, 0.55) !important; }
+
+/* ---- 输入 / 选择 / 表单 ---- */
+.sys-glass .ant-input,
+.sys-glass .ant-input-affix-wrapper,
+.sys-glass .ant-select-selector,
+.sys-glass .ant-picker,
+.sys-glass .ant-input-number,
+.sys-glass .ant-input-textarea textarea {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(235, 245, 255, 0.4)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  color: var(--sg-ink) !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.06), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9);
+}
+.sys-glass .ant-input:focus,
+.sys-glass .ant-input-affix-wrapper-focused,
+.sys-glass .ant-select-focused .ant-select-selector {
+  border-color: rgba(47, 118, 246, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(47, 118, 246, 0.12), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9) !important;
+}
+.sys-glass .ant-input::placeholder { color: #94a3b8; }
+.sys-glass .ant-form-item-label > label { color: #3d4b66; font-weight: 600; }
+
+/* ---- 标签 / 分页 / 徽标 / 分割线 ---- */
+.sys-glass .ant-pagination-item-active { background: var(--sg-blue) !important; border-color: var(--sg-blue) !important; }
+.sys-glass .ant-pagination-item-active a { color: #fff !important; }
+.sys-glass .ant-divider { border-color: rgba(47, 118, 246, 0.14) !important; }
+.sys-glass .ant-descriptions-item-label { color: #64748b; background: rgba(219, 238, 255, 0.25) !important; }
+.sys-glass .ant-descriptions-item-content { color: var(--sg-ink); }
+
+/* ---- 评审 / 详情子视图浅色面板 ---- */
+.sys-glass .rf-rail-head,
+.sys-glass .rf-rail-body { background: transparent; }
+.sys-glass .rf-rail-card,
+.sys-glass .pd-attach-item,
+.sys-glass .pd-toc-item,
+.sys-glass .pd-version-badge {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+.sys-glass .rf-rail-card.active,
+.sys-glass .pd-toc-item:hover { background: rgba(219, 238, 255, 0.5) !important; }
+
+/* ---- 弹窗：液态玻璃（portal 到 body，须挂在 sys-glass 内无法覆盖，用 body 级 .sys-glass-modal） ---- */
+.sys-glass .ant-modal-content,
+.sys-glass-modal .ant-modal-container,
+.sys-glass-modal .ant-modal-content {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 244, 255, 0.8)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px !important;
+  box-shadow: 0 20px 60px rgba(47, 118, 246, 0.2), inset 0 1.5px 2px rgba(255, 255, 255, 0.98) !important;
+}
+.sys-glass-modal .ant-modal-header { background: transparent !important; border-bottom: 1px solid rgba(47, 118, 246, 0.12) !important; }
+.sys-glass-modal .ant-modal-title { color: var(--sg-ink) !important; font-weight: 800 !important; }
+.sys-glass-modal .ant-modal-footer { border-top: 1px solid rgba(47, 118, 246, 0.12) !important; }
+.sys-glass-modal .ant-btn-primary {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.96), rgba(47, 118, 246, 0.98)) !important;
+  color: #fff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-glass .home-orb { display: none; }
+}

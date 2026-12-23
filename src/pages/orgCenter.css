@@ -385,3 +385,146 @@
     flex: 0 0 auto;
   }
 }
+
+/* ==========================================================================
+   人员组织 · 液态玻璃换肤（.org-glass 专属作用域，不影响共用 org-layout 的其它页）
+   ========================================================================== */
+.org-glass {
+  --og-ink: #03053b;
+  --og-blue: #2f76f6;
+  --og-body: #3d4b66;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+.org-glass .home-ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.org-glass .home-orb { position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.52; }
+.org-glass .home-orb-1 { width: 560px; height: 560px; left: -6%; top: 28%; background: radial-gradient(circle, rgba(125,211,252,.42) 0%, rgba(147,197,253,.14) 56%, transparent 76%); }
+.org-glass .home-orb-2 { width: 600px; height: 560px; right: -6%; top: 40%; background: radial-gradient(circle, rgba(96,165,250,.32) 0%, rgba(186,230,253,.14) 56%, transparent 76%); }
+.org-glass .home-orb-3 { width: 540px; height: 420px; left: 34%; bottom: -10%; background: radial-gradient(circle, rgba(186,230,253,.46) 0%, rgba(219,234,254,.16) 56%, transparent 76%); }
+
+/* 顶栏玻璃条 */
+.org-glass .site-header {
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(244,249,255,.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.88) !important;
+  box-shadow: 0 4px 20px rgba(47,118,246,.06), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.org-glass .brand-logo svg rect:first-child { fill: var(--og-blue); }
+.org-glass .brand-name { color: var(--og-ink) !important; text-shadow: none; font-weight: 800 !important; }
+.org-glass .header-breadcrumb,
+.org-glass .header-breadcrumb .ant-breadcrumb-link,
+.org-glass .header-breadcrumb .ant-breadcrumb-separator { color: #64748b !important; }
+.org-glass .header-breadcrumb .ant-breadcrumb-link:last-child { color: var(--og-blue) !important; font-weight: 700; }
+.org-glass .sider-collapse-btn { color: #364561 !important; }
+.org-glass .scaf-header-bell { color: #364561; }
+.org-glass .scaf-user-name { color: var(--og-ink) !important; font-weight: 600; }
+.org-glass .scaf-user-trigger { background: transparent; border: none; box-shadow: none; }
+.org-glass .scaf-user-entry:hover .scaf-user-trigger { background: rgba(255,255,255,.55); border-radius: 10px; }
+.org-glass .scaf-user-menu { background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.92); border-radius: 14px; box-shadow: 0 16px 40px rgba(47,118,246,.15); }
+
+/* 侧栏玻璃 */
+.org-glass .org-body { position: relative; z-index: 2; }
+.org-glass .org-sider {
+  background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(238,246,255,.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-right: 1px solid rgba(255,255,255,.86) !important;
+  box-shadow: 4px 0 24px rgba(59,130,246,.06) !important;
+}
+.org-glass .org-sider .ant-menu,
+.org-glass .org-sider .ant-menu-sub { background: transparent !important; }
+.org-glass .org-sider .ant-menu-item,
+.org-glass .org-sider .ant-menu-submenu-title {
+  color: #364561;
+  font-weight: 600;
+  margin-inline: 10px !important;
+  width: calc(100% - 20px) !important;
+  border-radius: 10px !important;
+}
+.org-glass .org-sider .ant-menu-item:not(.ant-menu-item-selected):hover,
+.org-glass .org-sider .ant-menu-submenu-title:hover { color: var(--og-blue); background: rgba(255,255,255,.55) !important; }
+.org-glass .org-sider .ant-menu-submenu-selected > .ant-menu-submenu-title { color: var(--og-blue); }
+.org-glass .org-sider .ant-menu-item-selected,
+.org-glass .org-sider .ant-menu-item-selected:hover {
+  background: linear-gradient(135deg, rgba(91,157,255,.92), rgba(47,118,246,.96)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(47,118,246,.24), inset 0 1.5px 1.5px rgba(255,255,255,.6);
+}
+.org-glass .org-sider .ant-menu-item-selected .anticon { color: #fff !important; }
+
+/* 内容区透明 */
+.org-glass .org-content { background: transparent !important; }
+.org-glass .org-page-title { color: var(--og-ink) !important; font-weight: 800 !important; }
+
+/* 通用玻璃卡材质 */
+.org-glass .org-card,
+.org-glass .org-stat-card,
+.org-glass .org-search-bar,
+.org-glass .org-table-card,
+.org-glass .people-tree,
+.org-glass .ant-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,.26) 54%, rgba(219,238,255,.3) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 34px rgba(59,130,246,.08), 0 2px 8px rgba(15,35,95,.04), inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -3px 10px rgba(125,211,252,.14);
+}
+.org-glass .org-stat-icon { background: rgba(219,238,255,.5); }
+.org-glass .org-stat-value { color: var(--og-ink); }
+.org-glass .org-stat-label,
+.org-glass .org-stat-suffix,
+.org-glass .org-expand-icon { color: #64748b; }
+.org-glass .org-name-text { color: var(--og-ink); }
+.org-glass .org-expand-icon:hover,
+.org-glass .org-count,
+.org-glass .org-type-tag { color: var(--og-blue); }
+.org-glass .people-tree-title { color: var(--og-ink); }
+.org-glass .people-tree .ant-tree { background: transparent; }
+.org-glass .org-view-desc .ant-descriptions-item-label { background: rgba(219,238,255,.25) !important; color: #64748b; }
+
+/* 表格玻璃 */
+.org-glass .ant-table,
+.org-glass .ant-table-content,
+.org-glass .ant-table-body,
+.org-glass .ant-table-tbody { background: transparent !important; }
+.org-glass .ant-table-container { background: linear-gradient(145deg, rgba(255,255,255,.5), rgba(219,238,255,.22)); border: 1px solid rgba(255,255,255,.9) !important; border-radius: 16px; overflow: hidden; }
+.org-glass .ant-table-thead > tr > th { background: rgba(219,238,255,.5) !important; color: #1e3a8a !important; font-weight: 700; border-bottom: 1px solid rgba(47,118,246,.18) !important; }
+.org-glass .ant-table-thead > tr > th::before { display: none !important; }
+.org-glass .ant-table-tbody > tr > td { background: transparent !important; border-color: rgba(47,118,246,.1) !important; color: var(--og-body) !important; }
+.org-glass .ant-table-tbody > tr:nth-child(even) > td { background: rgba(255,255,255,.3) !important; }
+.org-glass .ant-table-tbody > tr:hover > td { background: rgba(219,238,255,.5) !important; }
+
+/* 按钮 / 输入 / 分页 */
+.org-glass .ant-btn { border-radius: 10px !important; font-weight: 600; border: 1px solid rgba(255,255,255,.9) !important; background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(235,245,255,.38)) !important; color: #364561 !important; box-shadow: 0 4px 14px rgba(59,130,246,.08), inset 0 1.5px 1.5px rgba(255,255,255,.95); }
+.org-glass .ant-btn:hover:not(:disabled) { background: rgba(255,255,255,.9) !important; color: var(--og-blue) !important; }
+.org-glass .ant-btn-primary { background: linear-gradient(135deg, rgba(91,157,255,.96), rgba(47,118,246,.98)) !important; border-color: rgba(255,255,255,.55) !important; color: #fff !important; box-shadow: 0 8px 22px rgba(47,118,246,.28), inset 0 1.5px 1.5px rgba(255,255,255,.6) !important; }
+.org-glass .ant-btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #6aa8ff, #2f76f6) !important; color: #fff !important; }
+.org-glass .ant-btn-link,
+.org-glass .ant-btn-text { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+.org-glass .ant-btn-link { color: var(--og-blue) !important; font-weight: 600; }
+.org-glass .org-search-bar .ant-form-item-row { flex-wrap: nowrap !important; }
+.org-glass .org-search-bar .ant-form-item-label > label { color: #364561; font-weight: 600; white-space: nowrap; }
+.org-glass .ant-input-affix-wrapper,
+.org-glass .ant-select-selector,
+.org-glass .ant-input:not(.ant-input-affix-wrapper > .ant-input) {
+  background: rgba(255,255,255,.84) !important;
+  border: 1px solid rgba(47,118,246,.2) !important;
+  border-radius: 10px !important;
+  color: var(--og-ink) !important;
+  box-shadow: inset 0 1px 2px rgba(47,118,246,.05) !important;
+}
+.org-glass .ant-input-affix-wrapper > input.ant-input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.org-glass .ant-select-selection-placeholder,
+.org-glass .ant-input::placeholder { color: #64748b !important; }
+.org-glass .ant-select-selection-item { color: var(--og-ink) !important; font-weight: 500; }
+.org-glass .ant-pagination-item-active { background: var(--og-blue) !important; border-color: var(--og-blue) !important; }
+.org-glass .ant-pagination-item-active a { color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { .org-glass .home-orb { display: none; } }

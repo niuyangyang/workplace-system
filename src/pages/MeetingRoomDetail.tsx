@@ -547,7 +547,12 @@ export default function MeetingRoomDetail() {
   )
 
   return (
-    <Layout className="site-layout">
+    <Layout className="site-layout meet-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Navbar solid title="会议室预订" />
 
       <Content className="site-content">

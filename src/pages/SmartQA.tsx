@@ -67,18 +67,160 @@ const BUILD_ANSWER = `## 结论
 
 需要我把结论整理成评审用的 RICE 表格，或者按需求逐个写出验收指标吗？`
 
-function mockAnswer(q: string): string {
-  return `已收到：**${q}**
+interface MockContext {
+  deepThink?: boolean
+  smartSearch?: boolean
+  seq?: number
+}
 
-这是演示环境，回答由页面模拟生成。要给出可用的结论，我需要先确认三件事：
+function mockAnswer(q: string, ctx: MockContext = {}): string {
+  const clean = q.trim()
+  const seq = ctx.seq ?? 0
+  const hash =
+    Array.from(clean).reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 7), 0) + seq * 31
 
-- **目标用户**：服务的是新用户、老用户，还是内部角色（客服、运营、审核）？
-- **业务目标**：要提升转化、留存，还是降低支持成本？有没有可对比的基线数据？
-- **约束条件**：研发排期、依赖的上下游、合规要求分别是什么？
+  const prefixParts: string[] = []
+  if (ctx.deepThink) {
+    const thinks = [
+      '（深度思考了 0.002 秒，烧掉半根头发，得出如下高见）',
+      '（已开启深度思考：大脑 CPU 占用率 99%，其中 98% 在想晚上吃啥）',
+      '（经过长达一眨眼的精密推演，我决定一本正经地回答你）',
+    ]
+    prefixParts.push(thinks[hash % thinks.length])
+  }
+  if (ctx.smartSearch) {
+    const searches = [
+      '（已为你全网检索 99+ 条茶水间情报与祖传经验）',
+      '（智能搜索完毕：翻遍了知识库、备忘录和楼下保安大爷的见解）',
+    ]
+    prefixParts.push(searches[(hash + 1) % searches.length])
+  }
+  const opener = prefixParts.length ? `${prefixParts.join(' ')}\n\n` : ''
 
-补齐这三点后，我可以按「问题定义 → 方案对比 → 验收指标」的结构输出建议。
+  // 1. 关键词专属滑稽彩蛋（仅在首次提问或偶数次重试时优先命中，点击重新生成也能换花样）
+  if (seq % 2 === 0) {
+    if (/你好|在吗|哈喽|hello|hi|你是谁|介绍/i.test(clean)) {
+      return `${opener}你好呀！关于你问的 **「${clean}」**——
 
-也可以点击左侧「开启新对话」换一个话题，或直接贴一份 PRD 让我逐条挑问题。`
+先坦白从宽：我表面上看起来像个百亿参数的高冷 AI，背地里其实是一个**靠段子和 \`if-else\` 撑场子的职场搞笑担当**。
+
+- **核心算力**：全靠咖啡因和一点点幽默感驱动。
+- **擅长领域**：一本正经地胡说八道、把简单问题讲得很玄乎、以及陪你优雅地摸鱼。
+- **保密承诺**：你问的任何问题，我转头就会忘，绝对安全。
+
+来吧，尽管抛个更刁钻的问题考考我！`
+    }
+
+    if (/吃什么|午饭|晚饭|早餐|外卖|奶茶|咖啡|饿了|订餐/i.test(clean)) {
+      return `${opener}关于 **「${clean}」** 这个人类终极哲学难题，我替你算了一卦：
+
+- **科学结论**：犹豫超过 3 分钟还没选出来，说明你缺的不是主食，是一杯加冰全糖奶茶。
+- **高情商方案**：先点一份「红烧牛肉饭」，如果吃着不开心，再补一份「宫保鸡丁」做 A/B Test。
+- **友情提示**：别在我这儿干聊了，出门左转去咱们系统的 **「员工订餐」**，晚了招牌菜就被隔壁组抢光啦！
+
+决定好了记得多加个蛋，打工人要对自己好一点。`
+    }
+
+    if (/加班|996|摸鱼|下班|请假|调休|年假|放假|周末/i.test(clean)) {
+      return `${opener}收到你的灵魂发问：**「${clean}」**
+
+我连夜翻阅了《打工人自我修养》第 404 页，给你整理了三点保命建议：
+
+- **战术层面**：能明天做的事，今天千万别急着做——万一明天需求改了呢？那你今天就白加了。
+- **表演层面**：下班前 5 分钟一定要皱着眉头盯着屏幕，让路过的老板以为你在思考百亿级架构。
+- **情绪层面**：工位可以坐着，但灵魂已经提前 3 小时打卡下班了。
+
+温馨提示：本条建议阅读后请及时切回 Excel 界面，免得被身后路过的领导看到。`
+    }
+
+    if (/涨薪|工资|薪资|年终奖|绩效|升职|晋升|画饼|老板|领导/i.test(clean)) {
+      return `${opener}哇哦，**「${clean}」**——这题我熟，直接上《职场玄学应对手册》：
+
+- **面对画饼**：微笑点头并反问一句「这个饼支持折现还是支持带回家加热？」（仅限心里默念）。
+- **谈涨薪话术**：不要说「我干得很辛苦」，要说「我为团队搭建了可持续演进的价值护城河」。
+- **绩效自评秘籍**：改了一行文案叫「重塑品牌心智」，修了俩小 Bug 叫「保障核心链路高可用」。
+
+祝你今年饼少钱多、绩效 S+，早日实现奶茶自由！`
+    }
+
+    if (/bug|报错|代码|上线|测试|重构|崩了|删库|需求|prd|排期/i.test(clean)) {
+      return `${opener}针对 **「${clean}」**，赛博玄学运维中心给出如下诊断：
+
+- **第一定律**：如果它报错了，先大喊一声「在我本地明明是好的！」——这能帮你争取 10 分钟排查时间。
+- **第二定律**：80% 的疑难杂症靠重启能解决，剩下 20% 靠「清缓存 + 假装无事发生」。
+- **第三定律**：千万别在周五下午 5 点上线，否则周末你会和服务器建立深厚的革命友谊。
+
+建议先深呼吸，喝口水，对着显示器诚心默念三遍「代码无 Bug」，说不定就好了。`
+    }
+
+    if (/开会|会议|周报|ppt|汇报|总结/i.test(clean)) {
+      return `${opener}关于 **「${clean}」**，我用《现代职场废话文学引擎》为你提炼了核心抓手：
+
+- **开会三宝**：「这个事我们拉齐一下」「颗粒度再细一点」「会后单独建个群同步」。
+- **周报增厚术**：把「做了个页面」写成「围绕用户核心诉求，完成体验链路闭环赋能与视觉升级」。
+- **抢会议室秘诀**：实在抢不到的话，去咱们系统的 **「会议室预定」** 碰碰运气，或者干脆改线上摸鱼开。
+
+一句话总结：只要 PPT 里的渐变色够高级，大家就会觉得方案很有道理。`
+    }
+  }
+
+  // 2. 通用滑稽回复池（按问题哈希 + 序号轮换，保证每次提问和「重新生成」都不重样）
+  const templates: Array<(text: string) => string> = [
+    (t) => `${opener}你问的 **「${t}」** 真是问到我知识盲区的正中央了！不过没关系，气势不能输：
+
+### 赛博大师三步法
+- **第一步（冷静）**：先把问题放桌面上晾 5 分钟，很多问题晾着晾着就不重要了。
+- **第二步（甩锅）**：礼貌地表示「这块需要上下游协同拉齐，我们先把需求沉淀一下」。
+- **第三步（升华）**：如果实在解不出来，就喝口水，告诉自己这是宇宙在考验你的耐心。
+
+总之，虽然我没真接大模型，但我对你的精神支持绝对是满格的！`,
+
+    (t) => `${opener}叮咚！关于 **「${t}」**，我为你起了一卦，卦象显示：**大吉（但建议先别急）**。
+
+- **事业运**：只要你表现得足够淡定，别人就会以为你手里握着 Plan B。
+- **贵人运**：茶水间倒水时偶遇的同事，可能会给你带来意想不到的灵感（或者八卦）。
+- **避坑指南**：切忌在饿着肚子的时候做重大决定，因为你可能会把所有方案都看成烤串。
+
+如果你不满意这个答案，点下面那个「重新生成」转圈按钮，我换个姿势继续逗你！`,
+
+    (t) => `${opener}收到 **「${t}」**！我差点以为要动用国家级超算了，结果仔细一琢磨——
+
+其实这事儿用一句话就能概括：**「道理我都懂，但能不能先让我躺五分钟？」**
+
+- **理性分析**：这件事的成功率大约在 1% 到 99% 之间，误差不超过 100%。
+- **落地方案**：先拆成 10 个小目标，然后把其中最难的 9 个标成「二期优化」。
+- **预期收益**：极大提升了你的心理舒适度，顺便把难题留给了明天的自己。
+
+怎么样，是不是听起来既不靠谱，又莫名有点道理？`,
+
+    (t) => `${opener}关于 **「${t}」**，我严肃地召开了一场由我一个人参加的专家评审会，结论如下：
+
+- **A 专家（乐观派）**：冲就完了！大不了到时候再改，人生主打一个敏捷迭代。
+- **B 专家（保守派）**：先别动，稳住！历史上 70% 的问题都是越折腾越复杂的。
+- **C 专家（干饭派）**：你们先聊，我先看看中午外卖满减凑够了没有。
+
+最终投票结果：2 票赞成先喝杯咖啡再说，1 票弃权。建议采纳！`,
+
+    (t) => `${opener}哈哈，你居然把 **「${t}」** 这种高难度问题交给我这个「全自动假装思考机」？
+
+那我就按 **《诺贝尔摸鱼学奖》** 的标准给你一份权威答复：
+
+- **核心洞察**：你之所以会问这个问题，说明你今天已经思考得够多了，大脑正在申请休假。
+- **关键抓手**：把这件事写进待办清单第一条，然后享受划掉它之前的平静时光。
+- **闭环总结**：本回答不构成任何专业建议，但保证 100% 纯手工段子、零 AI 幻觉（因为压根没接模型）。
+
+还想听点别的？随便抛个词，我继续给你现编！`,
+
+    (t) => `${opener}针对 **「${t}」**，我翻遍了我的本地硬盘（总共 3KB），为你提炼出如下「职场黑话版」战略蓝图：
+
+- **顶层设计**：以「先糊弄过去」为底层逻辑，以「看起来很专业」为核心抓手。
+- **执行路径**：打通想法到落地的最后一公里，实在打不通就绕道去喝杯奶茶。
+- **复盘沉淀**：成了叫「前瞻性布局」，没成叫「低成本试错」，怎么算你都不亏。
+
+如果老板问起来，你就说这是 AI 深度推演出来的，保准镇住全场！`,
+  ]
+
+  return templates[hash % templates.length](clean)
 }
 
 const INITIAL_SESSIONS: Session[] = [
@@ -564,6 +706,7 @@ export default function SmartQA() {
   const [copied, setCopied] = useState<string | null>(null)
   const [feedback, setFeedback] = useState<Record<string, 'up' | 'down'>>({})
   const bodyRef = useRef<HTMLDivElement>(null)
+  const replySeqRef = useRef(0)
 
   const isNew = activeId === NEW_ID
   const active = useMemo(() => sessions.find((s) => s.id === activeId), [sessions, activeId])
@@ -588,6 +731,9 @@ export default function SmartQA() {
     const text = draft.trim()
     if (!text) return
     setDraft('')
+    const seq = replySeqRef.current++
+    const answer = mockAnswer(text, { deepThink, smartSearch, seq })
+    const refs = smartSearch ? 3 + (seq % 7) : 0
     if (activeId === NEW_ID) {
       const id = `s_${Date.now()}`
       const item: Session = {
@@ -596,7 +742,7 @@ export default function SmartQA() {
         group: '今天',
         messages: [
           { role: 'user', text },
-          { role: 'assistant', text: mockAnswer(text), refs: 3 },
+          { role: 'assistant', text: answer, refs },
         ],
       }
       setSessions((xs) => [item, ...xs])
@@ -607,7 +753,7 @@ export default function SmartQA() {
           s.id === activeId
             ? {
                 ...s,
-                messages: [...s.messages, { role: 'user', text }, { role: 'assistant', text: mockAnswer(text), refs: 3 }],
+                messages: [...s.messages, { role: 'user', text }, { role: 'assistant', text: answer, refs }],
               }
             : s,
         ),
@@ -641,9 +787,12 @@ export default function SmartQA() {
   const regenerate = () => {
     if (!active || isNew) return
     const lastQ = [...active.messages].reverse().find((m) => m.role === 'user')?.text ?? active.title
+    const seq = replySeqRef.current++
+    const answer = mockAnswer(lastQ, { deepThink, smartSearch, seq })
+    const refs = smartSearch ? 3 + (seq % 7) : 0
     setSessions((xs) =>
       xs.map((s) =>
-        s.id === active.id ? { ...s, messages: [...s.messages, { role: 'assistant', text: mockAnswer(lastQ), refs: 3 }] } : s,
+        s.id === active.id ? { ...s, messages: [...s.messages, { role: 'assistant', text: answer, refs }] } : s,
       ),
     )
   }
@@ -697,7 +846,12 @@ export default function SmartQA() {
   }
 
   return (
-    <div className={`qa-shell${sidebarOpen ? ' qa-side-open' : ''}`}>
+    <div className={`qa-shell qa-glass${sidebarOpen ? ' qa-side-open' : ''}`}>
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       {/* 左侧会话导航 */}
       <aside className="qa-sidebar">
         <div className="qa-side-head">

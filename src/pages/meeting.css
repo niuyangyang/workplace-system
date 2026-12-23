@@ -812,3 +812,391 @@
   background: #c9d2d8 !important;
   border-color: #c9d2d8 !important;
 }
+
+/* ==========================================================================
+   会议室预订（列表 + 详情）· 液态玻璃换肤（.meet-glass，对齐首页）
+   原则：只在外层容器施加单层通透液态玻璃，杜绝玻璃套玻璃；保持主次按钮与文字清晰可读
+   ========================================================================== */
+.meet-glass {
+  --mg-ink: #03053b;
+  --mg-blue: #2f76f6;
+  --mg-sky: #5b9dff;
+  --mg-body: #3d4b66;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+.meet-glass .home-ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.meet-glass .home-orb { position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.48; }
+.meet-glass .home-orb-1 { width: 560px; height: 560px; left: -6%; top: 28%; background: radial-gradient(circle, rgba(125,211,252,.38) 0%, rgba(147,197,253,.12) 56%, transparent 76%); }
+.meet-glass .home-orb-2 { width: 600px; height: 560px; right: -6%; top: 40%; background: radial-gradient(circle, rgba(96,165,250,.28) 0%, rgba(186,230,253,.12) 56%, transparent 76%); }
+.meet-glass .home-orb-3 { width: 540px; height: 420px; left: 34%; bottom: -10%; background: radial-gradient(circle, rgba(186,230,253,.42) 0%, rgba(219,234,254,.14) 56%, transparent 76%); }
+
+/* 顶栏液态玻璃条 */
+.meet-glass .site-header {
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(244,249,255,.46)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 4px 20px rgba(47,118,246,.06), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+.meet-glass .brand-logo svg rect:first-child { fill: var(--mg-blue); }
+.meet-glass .brand-name { color: var(--mg-ink) !important; text-shadow: none; font-weight: 800 !important; }
+.meet-glass .notif-icon { color: #364561; text-shadow: none; }
+.meet-glass .user-name { color: var(--mg-ink) !important; text-shadow: none; }
+.meet-glass .user-avatar { border-color: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(47,118,246,.18); }
+.meet-glass .user-drawer { background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.92); border-radius: 14px; box-shadow: 0 16px 40px rgba(47,118,246,.15); }
+.meet-glass .user-drawer::before { background: rgba(255,255,255,.88); border-color: rgba(255,255,255,.92); }
+
+/* 内容区透明 */
+.meet-glass .site-content,
+.meet-glass .meeting-page {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+/* ---- 首屏 Banner 轮播：加深文字可读遮罩 + 玻璃切换箭头 ---- */
+.meet-glass .mh-shade {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 36, 0.44) 0%,
+    rgba(6, 16, 36, 0.48) 46%,
+    rgba(6, 16, 36, 0.78) 100%
+  );
+}
+.meet-glass .mh-center p {
+  max-width: 720px;
+}
+.meet-glass .mh-arrow {
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.meet-glass .mh-arrow:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* ---- 左侧筛选栏：单层清晰液态玻璃 + 胶囊自动多列换行 ---- */
+.meet-glass .meeting-side {
+  flex: 0 0 256px;
+  padding: 18px 16px 14px;
+  background: linear-gradient(145deg, rgba(255,255,255,.64) 0%, rgba(255,255,255,.32) 55%, rgba(219,238,255,.34) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(59,130,246,.08), inset 0 1.5px 2px rgba(255,255,255,.95);
+}
+.meet-glass .meeting-filters {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+  margin: 0;
+}
+.meet-glass .meeting-filters .filter-row {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(47, 118, 246, 0.09);
+}
+.meet-glass .meeting-filters .filter-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.meet-glass .meeting-filters .filter-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0;
+}
+.meet-glass .meeting-filters .filter-label {
+  flex: 0 0 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mg-ink);
+  text-align: left;
+  margin-bottom: 2px;
+}
+.meet-glass .filter-pill {
+  padding: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3d4b66;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(47, 118, 246, 0.14);
+  border-radius: 999px;
+}
+.meet-glass .filter-pill:hover {
+  border-color: rgba(47, 118, 246, 0.45);
+  color: var(--mg-blue);
+  background: rgba(255, 255, 255, 0.92);
+}
+.meet-glass .filter-pill.is-active {
+  background: linear-gradient(135deg, var(--mg-sky), var(--mg-blue));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.28);
+}
+
+/* 搜索框（不套外框，直接干净玻璃输入） */
+.meet-glass .meeting-search.ant-input-affix-wrapper {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid rgba(47, 118, 246, 0.18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(47, 118, 246, 0.06) !important;
+  padding: 6px 11px !important;
+}
+.meet-glass .meeting-search.ant-input-affix-wrapper:focus-within {
+  border-color: var(--mg-blue) !important;
+  box-shadow: 0 0 0 3px rgba(47, 118, 246, 0.12) !important;
+}
+.meet-glass .meeting-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--mg-ink) !important;
+}
+
+/* ---- 顶部统计行 + 视图切换器 ---- */
+.meet-glass .meeting-count {
+  margin: 0 0 12px;
+  color: #475569;
+  justify-content: space-between;
+}
+.meet-glass .meeting-count b {
+  color: var(--mg-ink);
+}
+.meet-glass .view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+}
+.meet-glass .view-switch .vs-btn {
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #5b647a;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.16s ease;
+}
+.meet-glass .view-switch .vs-btn:hover:not(.on) {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--mg-blue);
+}
+.meet-glass .view-switch .vs-btn.on {
+  background: linear-gradient(135deg, var(--mg-sky), var(--mg-blue));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.28);
+}
+
+/* ---- 推荐横条 ---- */
+.meet-glass .rec-strip {
+  background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(219,238,255,.38));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 14px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 20px rgba(59,130,246,.07), inset 0 1px 1px rgba(255,255,255,.95);
+}
+.meet-glass .rec-go { color: var(--mg-blue); }
+
+/* ---- 会议室卡片（信息面板 / 紧凑行 / 画廊 统一单层液态玻璃） ---- */
+.meet-glass .mpanel,
+.meet-glass .mrow,
+.meet-glass .room-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.64) 0%, rgba(255,255,255,.32) 55%, rgba(219,238,255,.32) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(59,130,246,.08), inset 0 1.5px 2px rgba(255,255,255,.95);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.meet-glass .mpanel:hover,
+.meet-glass .mrow:hover,
+.meet-glass .room-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(47, 118, 246, 0.32);
+  background: linear-gradient(145deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.46) 55%, rgba(219,238,255,.44) 100%);
+  box-shadow: 0 16px 36px rgba(47,118,246,.14), inset 0 2px 2px rgba(255,255,255,1);
+}
+.meet-glass .room-body {
+  background: transparent;
+}
+.meet-glass .mpanel-titlerow h3,
+.meet-glass .mrow-title { color: var(--mg-ink); font-weight: 700; }
+.meet-glass .room-cover .room-name { color: #fff; }
+.meet-glass .room-cover .room-loc { color: rgba(255, 255, 255, 0.88); }
+.meet-glass .mpanel-meta,
+.meet-glass .mrow-meta { color: #556480; }
+
+/* 今日可用时段区：轻量浅蓝槽位，不再套重边框 */
+.meet-glass .mpanel-free {
+  background: rgba(235, 244, 255, 0.55);
+  border: 1px solid rgba(47, 118, 246, 0.12);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+.meet-glass .free-chip {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(47, 118, 246, 0.2);
+  color: var(--mg-blue);
+  font-weight: 600;
+}
+.meet-glass .room-devices .ant-tag {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(47, 118, 246, 0.16);
+  color: #3d4b66;
+  border-radius: 999px;
+}
+
+/* 预订主按钮：清晰亮蓝渐变，修复此前被通用 .ant-btn 覆盖发灰的问题 */
+.meet-glass .book-btn:not(:disabled),
+.meet-glass .bkp-submit:not(:disabled) {
+  background: linear-gradient(135deg, var(--mg-sky), var(--mg-blue)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 18px rgba(47, 118, 246, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+  padding: 5px 22px;
+}
+.meet-glass .book-btn:not(:disabled):hover,
+.meet-glass .bkp-submit:not(:disabled):hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(47, 118, 246, 0.34) !important;
+}
+.meet-glass .book-btn:disabled,
+.meet-glass .bkp-submit:disabled {
+  background: rgba(148, 163, 184, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: #64748b !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* ---- 会议室详情页（/app/meeting/:id）统一玻璃面板与清晰控件 ---- */
+.meet-glass .detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin: 0 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+  color: #364561;
+  font-weight: 600;
+}
+.meet-glass .detail-back:hover {
+  color: var(--mg-blue);
+  background: rgba(255, 255, 255, 0.95);
+}
+.meet-glass .detail-head {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255,255,255,.68), rgba(235,245,255,.36));
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: 0 10px 28px rgba(59,130,246,.08), inset 0 1.5px 2px rgba(255,255,255,.95);
+}
+.meet-glass .detail-title { color: var(--mg-ink); }
+.meet-glass .bk-main,
+.meet-glass .bk-panel,
+.meet-glass .rec-item {
+  background: linear-gradient(145deg, rgba(255,255,255,.68) 0%, rgba(255,255,255,.36) 56%, rgba(219,238,255,.34) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(59,130,246,.08), inset 0 1.5px 2px rgba(255,255,255,.95);
+}
+.meet-glass .wk-head { border-bottom-color: rgba(47, 118, 246, 0.16); }
+.meet-glass .wk-day { color: var(--mg-ink); font-weight: 700; }
+.meet-glass .wk-glabel { color: #556480; font-weight: 600; }
+.meet-glass .wk-col + .wk-col { border-left-color: rgba(47, 118, 246, 0.1); }
+.meet-glass .wk-cell { border-bottom-color: rgba(47, 118, 246, 0.08); }
+.meet-glass .wk-cell.is-free { background: rgba(255, 255, 255, 0.56); }
+.meet-glass .wk-cell.is-free:hover { background: rgba(219, 238, 255, 0.72); }
+.meet-glass .wk-ev {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.92), rgba(239, 246, 255, 0.95));
+  border: 1px solid rgba(47, 118, 246, 0.22);
+  border-left: 3px solid var(--mg-blue);
+  color: var(--mg-ink);
+  box-shadow: 0 2px 8px rgba(47, 118, 246, 0.08);
+}
+.meet-glass .wk-ev:hover {
+  background: linear-gradient(135deg, rgba(191, 219, 254, 0.96), rgba(219, 234, 254, 0.98));
+}
+
+/* 详情页右侧表单控件：统一柔和蓝灰描边，不再出现生硬黑框或发白消失 */
+.meet-glass .bk-panel .ant-input,
+.meet-glass .bk-panel .ant-select-selector,
+.meet-glass .bk-panel select {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border: 1px solid rgba(47, 118, 246, 0.2) !important;
+  border-radius: 10px !important;
+  color: var(--mg-ink) !important;
+  box-shadow: inset 0 1px 2px rgba(47, 118, 246, 0.05) !important;
+}
+.meet-glass .bk-panel .ant-input:focus,
+.meet-glass .bk-panel .ant-select-focused .ant-select-selector {
+  border-color: var(--mg-blue) !important;
+  box-shadow: 0 0 0 3px rgba(47, 118, 246, 0.12) !important;
+}
+.meet-glass .bkp-empty {
+  background: rgba(235, 244, 255, 0.65);
+  border: 1px dashed rgba(47, 118, 246, 0.22);
+  color: #475569;
+}
+.meet-glass .bkp-people {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(47, 118, 246, 0.14);
+  border-radius: 12px;
+}
+
+/* 底部页脚统一为通透液态玻璃页脚 */
+.meet-glass .site-footer {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(232,242,255,.66) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-top: 1px solid rgba(255,255,255,.9);
+  color: #556480;
+}
+.meet-glass .footer-brand { color: var(--mg-blue) !important; }
+.meet-glass .footer-title { color: var(--mg-ink) !important; }
+.meet-glass .footer-contact .ant-typography,
+.meet-glass .footer-contact .ant-space-item .ant-typography,
+.meet-glass .footer-follow .ant-typography,
+.meet-glass .footer-follow .ant-space-item .ant-typography,
+.meet-glass .site-footer .ant-typography a,
+.meet-glass .site-footer a.ant-typography { color: #556480 !important; }
+.meet-glass .footer-divider { border-color: rgba(47,118,246,.12) !important; }
+.meet-glass .footer-record { color: var(--mg-ink) !important; }
+.meet-glass .footer-copyright { color: #6b7a94 !important; }
+
+@media (prefers-reduced-motion: reduce) { .meet-glass .home-orb { display: none; } }

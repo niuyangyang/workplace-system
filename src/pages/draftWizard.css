@@ -316,3 +316,37 @@
 .dw-psec.lv1 .dw-psec-content {
   padding-left: 17px;
 }
+
+/* ==========================================================================
+   智能起草向导 · 液态玻璃换肤（.sys-glass 作用域）
+   ========================================================================== */
+.sys-glass .dw-topbar {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+}
+.sys-glass .dw-card,
+.sys-glass .dw-verify,
+.sys-glass .dw-content-pane,
+.sys-glass .dw-preview-head {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+.sys-glass .dw-dragger { background: rgba(219, 238, 255, 0.26); border-color: rgba(47, 118, 246, 0.25) !important; }
+.sys-glass .dw-file-card { background: rgba(255, 255, 255, 0.55); border-color: rgba(255, 255, 255, 0.9); }
+.sys-glass .dw-tree-node:hover { background: rgba(219, 238, 255, 0.42); }
+.sys-glass .dw-meta-item { background: rgba(219, 238, 255, 0.28); border-color: rgba(47, 118, 246, 0.14); }

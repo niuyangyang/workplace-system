@@ -17,6 +17,7 @@ import {
   type OpinionCollect as OpinionItem,
   type OpinionStatus,
 } from '../data/systemSeed'
+import './policyPortal.css'
 import './opinionCollect.css'
 
 const STATUSES: OpinionStatus[] = ['未开始', '进行中', '已结束']
@@ -116,7 +117,12 @@ export default function OpinionCollect() {
   }
 
   return (
-    <div className="oc-page">
+    <div className="oc-page pp-glass oc-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Navbar solid blue sticky nav={<PortalNav />} />
 
       {/* 顶部 banner */}

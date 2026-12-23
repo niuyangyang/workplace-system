@@ -1180,3 +1180,134 @@
   box-shadow: none;
   border-color: #1f4bc1;
 }
+
+/* ==========================================================================
+   企业文档中心 · 液态玻璃换肤（.docs-glass，对齐首页）
+   ========================================================================== */
+.docs-glass {
+  --dg-ink: #03053b;
+  --dg-blue: #2f76f6;
+  --dg-body: #3d4b66;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+.docs-glass .home-ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.docs-glass .home-orb { position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.52; }
+.docs-glass .home-orb-1 { width: 560px; height: 560px; left: -6%; top: 28%; background: radial-gradient(circle, rgba(125,211,252,.42) 0%, rgba(147,197,253,.14) 56%, transparent 76%); }
+.docs-glass .home-orb-2 { width: 600px; height: 560px; right: -6%; top: 40%; background: radial-gradient(circle, rgba(96,165,250,.32) 0%, rgba(186,230,253,.14) 56%, transparent 76%); }
+.docs-glass .home-orb-3 { width: 540px; height: 420px; left: 34%; bottom: -10%; background: radial-gradient(circle, rgba(186,230,253,.46) 0%, rgba(219,234,254,.16) 56%, transparent 76%); }
+
+/* 顶栏玻璃条 */
+.docs-glass .site-header {
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(244,249,255,.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255,255,255,.88) !important;
+  box-shadow: 0 4px 20px rgba(47,118,246,.06), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.docs-glass .brand-logo svg rect:first-child { fill: var(--dg-blue); }
+.docs-glass .brand-name { color: var(--dg-ink) !important; text-shadow: none; font-weight: 800 !important; }
+.docs-glass .notif-icon { color: #364561; text-shadow: none; }
+.docs-glass .user-name { color: var(--dg-ink) !important; text-shadow: none; }
+.docs-glass .user-avatar { border-color: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(47,118,246,.18); }
+.docs-glass .user-drawer { background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.92); border-radius: 14px; box-shadow: 0 16px 40px rgba(47,118,246,.15); }
+.docs-glass .user-drawer::before { background: rgba(255,255,255,.85); border-color: rgba(255,255,255,.9); }
+
+/* 左侧知识库菜单玻璃 */
+.docs-glass .docs-body { position: relative; z-index: 2; background: transparent !important; }
+.docs-glass .docs-sider {
+  background: linear-gradient(180deg, rgba(255,255,255,.52), rgba(238,246,255,.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-right: 1px solid rgba(255,255,255,.86) !important;
+}
+.docs-glass .docs-sider .ant-menu { background: transparent !important; padding: 6px 0; }
+.docs-glass .docs-sider .ant-menu-item,
+.docs-glass .docs-sider .ant-menu-submenu-title {
+  color: #364561;
+  font-weight: 600;
+  margin-inline: 10px !important;
+  width: calc(100% - 20px) !important;
+  border-radius: 10px !important;
+}
+.docs-glass .docs-sider .ant-menu-item-selected {
+  background: linear-gradient(135deg, rgba(91,157,255,.92), rgba(47,118,246,.96)) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(47,118,246,.24), inset 0 1.5px 1.5px rgba(255,255,255,.6);
+}
+.docs-glass .docs-sider .ant-menu-item-selected .anticon { color: #fff !important; }
+.docs-glass .docs-search-trigger {
+  background: rgba(255,255,255,.82) !important;
+  border: 1px solid rgba(47,118,246,.18) !important;
+  color: #475569 !important;
+  box-shadow: 0 4px 12px rgba(59,130,246,.07), inset 0 1px 1px rgba(255,255,255,.95);
+}
+.docs-glass .docs-search-trigger:hover {
+  border-color: rgba(47,118,246,.42) !important;
+  color: var(--dg-blue) !important;
+}
+
+/* 内容区透明 */
+.docs-glass .docs-content { background: transparent !important; }
+.docs-glass .docs-page-title { color: var(--dg-ink) !important; font-weight: 800 !important; }
+
+/* 通用玻璃卡材质 */
+.docs-glass .docs-action-card,
+.docs-glass .docs-list-card,
+.docs-glass .kb-card,
+.docs-glass .kb-doc-layout,
+.docs-glass .kb-doc-main,
+.docs-glass .ai-wrap,
+.docs-glass .ai-chat-panel,
+.docs-glass .ai-chat-input-row,
+.docs-glass .ai-main,
+.docs-glass .ai-outline,
+.docs-glass .ai-conv-list,
+.docs-glass .ai-blank,
+.docs-glass .ant-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,.26) 54%, rgba(219,238,255,.3) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 34px rgba(59,130,246,.08), 0 2px 8px rgba(15,35,95,.04), inset 0 1.5px 2px rgba(255,255,255,.95), inset 0 -3px 10px rgba(125,211,252,.14);
+}
+.docs-glass .docs-action-title,
+.docs-glass .kb-card-name,
+.docs-glass .ai-main-title,
+.docs-glass .ai-blank-title { color: var(--dg-ink); font-weight: 700; }
+.docs-glass .docs-action-desc,
+.docs-glass .kb-card-desc,
+.docs-glass .kb-card-meta { color: #64748b; }
+.docs-glass .docs-action-icon { background: rgba(219,238,255,.5); color: var(--dg-blue); }
+.docs-glass .ai-chat-bubble { background: rgba(255,255,255,.68) !important; border: 1px solid rgba(255,255,255,.92); border-radius: 14px; }
+.docs-glass .ai-chat-input,
+.docs-glass .ai-blank-input,
+.docs-glass .ai-main-prompt { background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(235,245,255,.4)) !important; border: 1px solid rgba(255,255,255,.9) !important; color: var(--dg-ink) !important; }
+.docs-glass .ai-fab { background: linear-gradient(135deg, #5b9dff, #2f76f6) !important; box-shadow: 0 8px 22px rgba(47,118,246,.3); }
+.docs-glass .ant-btn { border-radius: 10px !important; font-weight: 600; border: 1px solid rgba(255,255,255,.9) !important; background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(235,245,255,.38)) !important; color: #364561 !important; box-shadow: 0 4px 14px rgba(59,130,246,.08), inset 0 1.5px 1.5px rgba(255,255,255,.95); }
+.docs-glass .ant-btn-primary { background: linear-gradient(135deg, rgba(91,157,255,.96), rgba(47,118,246,.98)) !important; border-color: rgba(255,255,255,.55) !important; color: #fff !important; box-shadow: 0 8px 22px rgba(47,118,246,.28) !important; }
+.docs-glass .ant-btn-link,
+.docs-glass .ant-btn-text { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+.docs-glass .ant-btn-link { color: var(--dg-blue) !important; }
+.docs-glass .ant-input,
+.docs-glass .ant-select-selector { background: rgba(255,255,255,.84) !important; border: 1px solid rgba(47,118,246,.2) !important; border-radius: 10px !important; color: var(--dg-ink) !important; }
+.docs-glass .ant-input-affix-wrapper > input.ant-input { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { .docs-glass .home-orb { display: none; } }
+
+/* 表格与 Tab 玻璃补强 */
+.docs-glass .ant-table,
+.docs-glass .ant-table-content,
+.docs-glass .ant-table-body,
+.docs-glass .ant-table-tbody { background: transparent !important; }
+.docs-glass .ant-table-container { background: linear-gradient(145deg, rgba(255,255,255,.5), rgba(219,238,255,.22)); border: 1px solid rgba(255,255,255,.9); border-radius: 14px; overflow: hidden; }
+.docs-glass .ant-table-thead > tr > th { background: rgba(219,238,255,.5) !important; color: #1e3a8a !important; font-weight: 700; }
+.docs-glass .ant-table-thead > tr > th::before { display: none !important; }
+.docs-glass .ant-table-tbody > tr > td { background: transparent !important; border-color: rgba(47,118,246,.1) !important; }
+.docs-glass .ant-table-tbody > tr:nth-child(even) > td { background: rgba(255,255,255,.3) !important; }
+.docs-glass .ant-table-tbody > tr:hover > td { background: rgba(219,238,255,.5) !important; }
+.docs-glass .ant-tabs-nav::before { border-bottom-color: rgba(47,118,246,.14) !important; }
+.docs-glass .ant-tabs-tab-active .ant-tabs-tab-btn { color: #2f76f6 !important; font-weight: 700; }
+.docs-glass .ant-tabs-ink-bar { background: #2f76f6 !important; }

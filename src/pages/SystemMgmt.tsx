@@ -897,8 +897,13 @@ export default function SystemMgmt() {
   )
 
   return (
-    <Layout className="sys-layout">
-      <Navbar solid title="制度管理" breadcrumb={breadcrumb} siderRight={collapsed ? 80 : 260} collapsed={collapsed} />
+    <Layout className="sys-layout sys-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
+      <Navbar title="制度管理" breadcrumb={breadcrumb} siderRight={collapsed ? 80 : 260} collapsed={collapsed} />
       <div className="sys-body">
         <aside className={`sys-sider${collapsed ? ' collapsed' : ''}`}>
           <Menu
@@ -1085,6 +1090,7 @@ export default function SystemMgmt() {
                 {/* 新增公告弹窗 */}
                 <Modal
                   title="新增通知公告"
+                  wrapClassName="sys-glass-modal"
                   open={annModalOpen}
                   onCancel={() => setAnnModalOpen(false)}
                   onOk={submitAnn}
@@ -1149,6 +1155,7 @@ export default function SystemMgmt() {
                 {/* 查看公告弹窗 */}
                 <Modal
                   title={annView?.title}
+                  wrapClassName="sys-glass-modal"
                   open={!!annView}
                   onCancel={() => setAnnView(null)}
                   footer={<Button onClick={() => setAnnView(null)}>关闭</Button>}
@@ -1568,6 +1575,7 @@ export default function SystemMgmt() {
 
                 <Modal
                   title="新增意见征集"
+                  wrapClassName="sys-glass-modal"
                   open={opinionModalOpen}
                   onCancel={() => setOpinionModalOpen(false)}
                   onOk={submitOpinion}

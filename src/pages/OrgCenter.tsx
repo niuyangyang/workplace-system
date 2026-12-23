@@ -1226,7 +1226,12 @@ export default function OrgCenter() {
   )
 
   return (
-    <Layout className="org-layout">
+    <Layout className="org-layout org-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Navbar solid title="人员组织" breadcrumb={breadcrumb} siderRight={collapsed ? 80 : 220} collapsed={collapsed} />
       <div className="org-body">
         <aside className={`org-sider${collapsed ? ' collapsed' : ''}`}>

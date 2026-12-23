@@ -116,7 +116,12 @@ export default function MealOrdering() {
   const current = MEAL_CATEGORIES.find((c) => c.id === cat)
 
   return (
-    <div className="meal-stage">
+    <div className="meal-stage meal-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       {/* 手机形态容器（桌面居中展示；真机宽度自动铺满） */}
       <div className="meal-device">
         <div className="meal-statusbar" aria-hidden="true">

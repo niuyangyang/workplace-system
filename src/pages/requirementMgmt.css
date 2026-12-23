@@ -186,3 +186,54 @@
   .prd-doc-content { border: none; padding: 0; max-width: 100%; }
   .prd-flow { background: #f1f5f9; color: #0f1729; }
 }
+
+/* ==========================================================================
+   需求管理（PRD / 功能权限 / 数据权限）· 液态玻璃换肤（.sys-glass 作用域）
+   ========================================================================== */
+.sys-glass .prd-doc-toc,
+.sys-glass .prd-doc-content,
+.sys-glass .func-perm-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+.sys-glass .prd-toc-title { color: #03053b; border-bottom-color: rgba(47, 118, 246, 0.14); }
+.sys-glass .prd-toc-link { color: #3d4b66; }
+.sys-glass .prd-toc-link:hover { color: #2f76f6; background: rgba(255, 255, 255, 0.6); }
+.sys-glass .prd-toc-link.is-active {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 118, 246, 0.24);
+}
+.sys-glass .prd-toc-sub { border-left-color: rgba(47, 118, 246, 0.16); }
+.sys-glass .prd-doc-head { border-bottom-color: rgba(47, 118, 246, 0.14); }
+.sys-glass .prd-doc-meta,
+.sys-glass .prd-ul { color: #3d4b66; }
+.sys-glass .prd-doc-content h2,
+.sys-glass .prd-doc-content h3,
+.sys-glass .prd-doc-content h4 { color: #03053b; }
+.sys-glass .prd-table { background: transparent; }
+.sys-glass .prd-table th,
+.sys-glass .prd-table td { border-color: rgba(47, 118, 246, 0.14) !important; }
+.sys-glass .prd-table th { background: rgba(219, 238, 255, 0.5) !important; color: #1e3a8a !important; }
+.sys-glass .prd-table tr:nth-child(even) td { background: rgba(255, 255, 255, 0.3) !important; }
+.sys-glass .prd-story { background: rgba(219, 238, 255, 0.36); border-color: rgba(47, 118, 246, 0.18); }
+.sys-glass .prd-story b { color: #2f76f6; }
+.sys-glass .mmd-wrap { background: rgba(255, 255, 255, 0.55); border-color: rgba(255, 255, 255, 0.9); }
+.sys-glass .mmd-cap { background: rgba(219, 238, 255, 0.36); border-color: rgba(47, 118, 246, 0.16); }
+.sys-glass .func-perm-tip,
+.sys-glass .dp-tip { background: rgba(219, 238, 255, 0.36); border-color: rgba(47, 118, 246, 0.18); }
+.sys-glass .dp-obj,
+.sys-glass .dp-scope { background: rgba(219, 238, 255, 0.4); }

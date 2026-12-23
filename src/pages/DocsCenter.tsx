@@ -2133,7 +2133,12 @@ export default function DocsCenter() {
     : [menu]
 
   return (
-    <Layout className="docs-layout">
+    <Layout className="docs-layout docs-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Navbar solid title="企业文档中心" />
       <Layout className="docs-body">
         <Sider width={260} className="docs-sider" theme="light">
