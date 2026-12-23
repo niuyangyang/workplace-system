@@ -29,8 +29,739 @@
   background: transparent;
 }
 
+/* ==========================================================================
+   门户首页（/home）液态玻璃统一视觉（对齐欢迎页：智慧园区 + 通透天蓝液态玻璃）
+   仅作用于 .home-liquid，不影响待办/通知/子应用等其他复用页
+   ========================================================================== */
+.home-liquid {
+  --hl-ink: #03053b;
+  --hl-blue: #2f76f6;
+  --hl-sky: #5b9dff;
+  --hl-body: #3d4b66;
+  --hl-mute: #64748b;
+  position: relative;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* 轻盈天蓝环境光晕（无重蓝紫，与欢迎页 #core 一致） */
+.home-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.home-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.52;
+}
+.home-orb-1 {
+  width: 560px;
+  height: 560px;
+  left: -6%;
+  top: 28%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42) 0%, rgba(147, 197, 253, 0.14) 56%, transparent 76%);
+}
+.home-orb-2 {
+  width: 600px;
+  height: 560px;
+  right: -6%;
+  top: 40%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.32) 0%, rgba(186, 230, 253, 0.14) 56%, transparent 76%);
+}
+.home-orb-3 {
+  width: 540px;
+  height: 420px;
+  left: 34%;
+  bottom: -10%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.46) 0%, rgba(219, 234, 254, 0.16) 56%, transparent 76%);
+}
+
+/* ---- 首屏 Hero Banner：专属工作台晨光液态玻璃场景（精简高度适配分栏工作台） ---- */
+.home-liquid .hero {
+  height: 292px;
+  background: linear-gradient(122deg, #f3f8ff 0%, #e7f2ff 46%, #d9ecff 78%, #eaf4ff 100%);
+  overflow: hidden;
+  z-index: 2;
+}
+.home-liquid .hero::before {
+  display: none;
+}
+.home-liquid .hero::after {
+  background: linear-gradient(180deg, rgba(244, 248, 255, 0) 68%, #f4f8ff 100%);
+  pointer-events: none;
+}
+
+.home-hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hh-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+}
+.hh-glow-1 {
+  width: 520px;
+  height: 320px;
+  left: 6%;
+  top: -60px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.35) 58%, transparent 78%);
+}
+.hh-glow-2 {
+  width: 620px;
+  height: 400px;
+  right: 4%;
+  top: -40px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(47, 118, 246, 0.18) 54%, transparent 76%);
+}
+.hh-ray {
+  position: absolute;
+  top: -80px;
+  width: 240px;
+  height: 460px;
+  transform: rotate(24deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+  filter: blur(16px);
+}
+.hh-ray-1 { left: 26%; }
+.hh-ray-2 { right: 24%; width: 180px; opacity: 0.72; }
+
+/* 右侧液态玻璃悬浮工作台视觉组 */
+.hh-stage {
+  position: absolute;
+  right: max(36px, calc(50% - 684px));
+  top: 46px;
+  width: 480px;
+  height: 230px;
+  transform: scale(0.88);
+  transform-origin: top right;
+}
+.hh-arc {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.35), 0 0 32px rgba(47, 118, 246, 0.12);
+}
+.hh-arc-1 {
+  width: 310px;
+  height: 310px;
+  right: 36px;
+  top: -28px;
+  background: radial-gradient(circle, transparent 62%, rgba(255, 255, 255, 0.22) 86%, rgba(56, 189, 248, 0.18) 100%);
+}
+.hh-arc-2 {
+  width: 430px;
+  height: 430px;
+  right: -24px;
+  top: -88px;
+  border-color: rgba(96, 165, 250, 0.2);
+}
+.hh-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(147, 197, 253, 0.28));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.16), inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+}
+.hh-drop-1 { width: 22px; height: 22px; left: 54px; top: 34px; animation: hhFloat 7s ease-in-out infinite alternate; }
+.hh-drop-2 { width: 14px; height: 14px; right: 24px; bottom: 38px; animation: hhFloat 5.5s ease-in-out infinite alternate-reverse; }
+
+.hh-card {
+  position: absolute;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.2) 56%,
+    rgba(191, 219, 254, 0.26) 100%
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  backdrop-filter: blur(14px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 34px rgba(47, 118, 246, 0.14),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -3px 10px rgba(56, 189, 248, 0.16);
+}
+.hh-card-main {
+  right: 78px;
+  top: 38px;
+  width: 244px;
+  padding: 14px 16px;
+  animation: hhFloat 8s ease-in-out infinite alternate;
+}
+.hh-card-bar {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.hh-card-bar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(47, 118, 246, 0.26);
+}
+.hh-card-bar i:first-child { background: #2f76f6; }
+.hh-card-grid {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hh-ring-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.hh-ring-svg { width: 100%; height: 100%; display: block; }
+.hh-ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--hl-ink);
+}
+.hh-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 54px;
+}
+.hh-bars i {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8 0%, rgba(47, 118, 246, 0.52) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+.hh-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.hh-lines i {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(47, 118, 246, 0.16);
+}
+.hh-lines i:first-child { width: 72%; background: rgba(47, 118, 246, 0.26); }
+.hh-lines i:last-child { width: 48%; }
+
+.hh-card-top {
+  right: 12px;
+  top: 10px;
+  width: 158px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  animation: hhFloat 6.5s ease-in-out infinite alternate-reverse;
+}
+.hh-pill-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  flex: none;
+  background: linear-gradient(135deg, #38bdf8, #2f76f6);
+  box-shadow: 0 4px 10px rgba(47, 118, 246, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+.hh-top-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hh-top-lines i {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(47, 118, 246, 0.22);
+}
+.hh-top-lines i:last-child { width: 64%; background: rgba(47, 118, 246, 0.12); }
+
+.hh-card-float {
+  left: 26px;
+  bottom: 24px;
+  width: 150px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  animation: hhFloat 7.2s ease-in-out infinite alternate;
+}
+.hh-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.hh-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #2f76f6);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+}
+.hh-dots i:nth-child(2) { background: linear-gradient(135deg, #34d399, #059669); margin-left: -8px; }
+.hh-dots i:nth-child(3) { background: linear-gradient(135deg, #38bdf8, #0284c7); margin-left: -8px; }
+.hh-float-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hh-float-bars i {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(47, 118, 246, 0.2);
+}
+.hh-float-bars i:last-child { width: 68%; background: rgba(47, 118, 246, 0.12); }
+
+@keyframes hhFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-7px); }
+}
+
+@media (max-width: 980px) {
+  .hh-stage { opacity: 0.36; right: -40px; }
+}
 @media (max-width: 768px) {
-  .hero {
-    height: 255px;
+  .hh-stage { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-card, .hh-drop { animation: none; }
+}
+
+/* ---- 顶部导航：悬浮液态玻璃条 + 深蓝清晰字色 ---- */
+.home-liquid .site-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(244, 249, 255, 0.28) 100%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 4px 20px rgba(47, 118, 246, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.home-liquid .brand-logo {
+  filter: drop-shadow(0 4px 10px rgba(47, 118, 246, 0.24));
+}
+.home-liquid .brand-logo svg rect:first-child {
+  fill: var(--hl-blue);
+}
+.home-liquid .brand-name {
+  color: var(--hl-ink) !important;
+  text-shadow: none;
+  font-weight: 800;
+}
+.home-liquid .topnav-link {
+  color: #364561;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.home-liquid .topnav-link:hover {
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--hl-blue);
+}
+.home-liquid .topnav-link.active {
+  color: var(--hl-blue);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 10px rgba(47, 118, 246, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  font-weight: 700;
+}
+.home-liquid .notif-icon {
+  color: #364561;
+  text-shadow: none;
+  border-radius: 10px;
+}
+.home-liquid .notif-icon:hover {
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--hl-blue);
+}
+.home-liquid .user-name {
+  color: var(--hl-ink) !important;
+  text-shadow: none;
+}
+.home-liquid .user-wrap:hover .user-name {
+  color: var(--hl-blue) !important;
+  border-bottom-color: rgba(47, 118, 246, 0.45);
+}
+.home-liquid .user-avatar {
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.18);
+}
+.home-liquid .user-drawer {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(47, 118, 246, 0.15);
+}
+.home-liquid .user-drawer::before {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---- Banner 欢迎语：深蓝主标题 + 液态玻璃小徽章 + 关键数据胶囊 ---- */
+.home-liquid .banner-content {
+  max-width: 1440px;
+  padding: 58px 36px 20px;
+}
+.hh-sub-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hh-kpis {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hh-kpi {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(219, 238, 255, 0.34));
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 4px 14px rgba(47, 118, 246, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.hh-kpi:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.14);
+}
+.hh-kpi b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--hl-blue);
+  font-variant-numeric: tabular-nums;
+}
+.hh-kpi span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #364561;
+}
+.home-liquid .banner-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(219, 238, 255, 0.36));
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(47, 118, 246, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  color: var(--hl-blue) !important;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-shadow: none;
+}
+.home-liquid .banner-title {
+  color: var(--hl-ink) !important;
+  font-weight: 800 !important;
+  font-size: 36px !important;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+}
+.home-liquid .banner-sub {
+  color: var(--hl-body) !important;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+}
+
+/* ---- 主体内容区 ---- */
+.home-liquid .site-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* ---- 骑缝 Tab 条：液态玻璃悬浮 Dock ---- */
+.home-liquid .ht-wrap {
+  margin-top: -38px;
+}
+.home-liquid .ht-tabs {
+  gap: 8px;
+  padding: 7px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.2) 55%,
+    rgba(219, 238, 255, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.11),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 8px rgba(125, 211, 252, 0.14);
+}
+.home-liquid .ht-tab {
+  height: 54px;
+  border-right: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #364561;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.home-liquid .ht-tab:hover:not(.on) {
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--hl-blue);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+.home-liquid .ht-tab.on {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96));
+  color: #fff;
+  box-shadow:
+    0 8px 22px rgba(47, 118, 246, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 8px rgba(15, 55, 160, 0.2);
+}
+
+/* ---- 主面板容器：通透液态玻璃大卡 ---- */
+.home-liquid .ht-body {
+  margin-top: 18px;
+  padding: 24px 26px 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(219, 238, 255, 0.26) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 24px;
+  box-shadow:
+    0 14px 38px rgba(59, 130, 246, 0.09),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 2px 2px rgba(255, 255, 255, 0.94),
+    inset 0 -4px 12px rgba(125, 211, 252, 0.14);
+}
+
+/* ---- 新闻动态面板：液态玻璃子卡与控件 ---- */
+.home-liquid .np-lead {
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15, 35, 95, 0.14);
+}
+.home-liquid .np-focus-side,
+.home-liquid .np-card,
+.home-liquid .np-rank {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(240, 247, 255, 0.34));
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  backdrop-filter: blur(12px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+}
+.home-liquid .np-focus-side-head {
+  border-bottom-color: rgba(47, 118, 246, 0.12);
+}
+.home-liquid .np-focus-row {
+  border-bottom-color: rgba(47, 118, 246, 0.09);
+  border-radius: 8px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.home-liquid .np-focus-row:hover {
+  background: rgba(255, 255, 255, 0.62);
+}
+.home-liquid .np-toolbar {
+  border-top-color: rgba(47, 118, 246, 0.1);
+  border-bottom-color: rgba(47, 118, 246, 0.24);
+}
+.home-liquid .np-cat {
+  border-radius: 999px;
+}
+.home-liquid .np-cat.on {
+  background: linear-gradient(135deg, var(--hl-sky), var(--hl-blue));
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.24);
+}
+.home-liquid .np-search {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgba(47, 118, 246, 0.06);
+}
+.home-liquid .np-card:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(240, 247, 255, 0.5));
+  box-shadow: 0 12px 28px rgba(47, 118, 246, 0.13), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+
+/* ---- 应用中心图标墙：液态玻璃应用磁贴 ---- */
+.home-liquid .ht-wall {
+  gap: 14px;
+}
+.home-liquid .ht-app {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.24) 55%,
+    rgba(219, 238, 255, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(175%);
+  backdrop-filter: blur(12px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  box-shadow:
+    0 6px 18px rgba(59, 130, 246, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -2px 6px rgba(125, 211, 252, 0.14);
+}
+.home-liquid .ht-app::after {
+  background: linear-gradient(90deg, var(--hl-sky), var(--hl-blue));
+}
+.home-liquid .ht-app:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.42) 55%,
+    rgba(219, 238, 255, 0.44) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14px 30px rgba(47, 118, 246, 0.16),
+    inset 0 2px 2px rgba(255, 255, 255, 1);
+}
+.home-liquid .ht-app-name {
+  color: var(--hl-ink);
+  font-weight: 600;
+}
+.home-liquid .ht-wall-soon .ht-app-soon {
+  background: rgba(255, 255, 255, 0.28);
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.42);
+  box-shadow: none;
+}
+.home-liquid .ht-app-soon-tag {
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+}
+
+/* ---- 待办 / 已办列表与分页：液态玻璃表格行与胶囊按钮 ---- */
+.home-liquid .ht-table-head {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #556480;
+}
+.home-liquid .ht-row {
+  padding: 13px 12px;
+  border-bottom-color: rgba(47, 118, 246, 0.09);
+  border-radius: 10px;
+}
+.home-liquid .ht-row:hover {
+  background: rgba(255, 255, 255, 0.52);
+}
+.home-liquid .ht-row-col:hover {
+  background: rgba(255, 255, 255, 0.46);
+}
+.home-liquid .ht-handle-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(219, 238, 255, 0.42));
+  color: var(--hl-blue);
+  box-shadow: 0 3px 10px rgba(47, 118, 246, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.94);
+  padding: 4px 14px;
+}
+.home-liquid .ht-handle-btn:hover {
+  background: linear-gradient(135deg, var(--hl-sky), var(--hl-blue));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 118, 246, 0.28);
+}
+.home-liquid .ht-pager {
+  border-top-color: rgba(47, 118, 246, 0.12);
+}
+.home-liquid .ht-pg-btn {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.88);
+}
+.home-liquid .ht-pg-btn.on {
+  background: linear-gradient(135deg, var(--hl-sky), var(--hl-blue));
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.26);
+}
+
+/* ---- 底部页脚：轻盈通透液态玻璃页脚（与欢迎页 .kd-foot 统一） ---- */
+.home-liquid .site-footer {
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(232, 242, 255, 0.62) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-top: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #556480;
+}
+.home-liquid .footer-brand {
+  color: var(--hl-blue) !important;
+}
+.home-liquid .footer-title {
+  color: var(--hl-ink) !important;
+}
+.home-liquid .footer-contact .ant-typography,
+.home-liquid .footer-contact .ant-space-item .ant-typography,
+.home-liquid .footer-follow .ant-typography,
+.home-liquid .footer-follow .ant-space-item .ant-typography,
+.home-liquid .site-footer .ant-typography a,
+.home-liquid .site-footer a.ant-typography {
+  color: #556480 !important;
+}
+.home-liquid .site-footer .ant-typography a:hover,
+.home-liquid .site-footer a.ant-typography:hover {
+  color: var(--hl-blue) !important;
+}
+.home-liquid .footer-divider {
+  border-color: rgba(47, 118, 246, 0.12) !important;
+}
+.home-liquid .footer-record {
+  color: var(--hl-ink) !important;
+}
+.home-liquid .footer-copyright {
+  color: #6b7a94 !important;
+}
+
+@media (max-width: 768px) {
+  .hero,
+  .home-liquid .hero {
+    height: 265px;
+  }
+  .home-liquid .banner-title {
+    font-size: 26px !important;
+  }
+  .home-liquid .ht-tabs {
+    padding: 5px;
+    gap: 4px;
+    border-radius: 16px;
+  }
+  .home-liquid .ht-body {
+    border-radius: 18px;
   }
 }
