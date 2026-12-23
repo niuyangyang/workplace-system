@@ -52,7 +52,7 @@ const STAGES: Stage[] = [
     goal: '上线后用口径一致的指标判断改动是否有效。',
     actions: ['先定义指标口径，再看图表', '监控北极星指标与护栏指标', '回收线上问题并进入下一轮需求', '记录版本变更与复盘结论'],
     output: '指标体系 · 数据看板 · 复盘记录 · 版本日志',
-    evidence: [{ text: '数据大屏 → 员工结构可视化', app: '/app/bigscreen' }, { text: '通知公告 → 版本与变更记录', app: '/notices' }],
+    evidence: [{ text: '数据大屏 → 员工结构可视化', app: '/app/bigscreen-glass' }, { text: '通知公告 → 版本与变更记录', app: '/notices' }],
   },
 ]
 
@@ -88,7 +88,7 @@ export default function WorkflowPanel() {
         并指向本项目内可直接打开的对应交付物，方便对照查看。全部业务数据为演示数据。
       </div>
 
-      <div className="wf-stages">
+      <div className="wf-stages" id="wf-stages">
         {STAGES.map((s) => (
           <article className="wf-stage" key={s.no}>
             <div className="wf-stage-head">
@@ -126,7 +126,7 @@ export default function WorkflowPanel() {
         ))}
       </div>
 
-      <section className="wf-deliverables">
+      <section className="wf-deliverables" id="wf-deliverables">
         <div className="wf-sec-head">
           <span className="wf-sec-no">＋</span>
           <h2>交付物清单</h2>

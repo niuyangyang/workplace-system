@@ -1014,7 +1014,12 @@ export default function WorkSummary() {
   const crumbs = menuLabelMap[menu]
 
   return (
-    <Layout className="org-layout">
+    <Layout className="org-layout ws-liquid">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <Header className="site-header site-header--solid">
         <div className="header-inner">
           <div className="header-left">

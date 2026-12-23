@@ -11,7 +11,7 @@ import './appGrid.css'
 
 // 首页应用中心展示的应用及顺序（其余应用入口已隐藏，路由保留可直达）
 const HOME_APP_IDS = [
-  'bigscreen', // 数据大屏
+  'bigscreen-glass', // 数据大屏
   'persona', // 人物画像
   'policy', // 制度前台
   'system', // 制度管理（制度后台）

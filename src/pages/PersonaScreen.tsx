@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import './mapScreen.css'
+import './mapScreenGlass.css'
 import './personaScreen.css'
 
 const TODAY_TEXT = '2026-09-19'
@@ -60,11 +60,11 @@ const CHANNELS = [
 
 /* 关联网络：协作 Top5 */
 const COLLAB = [
-  { name: '王海涛', dept: '数据科技部', times: 42, color: '#4fd8ff' },
-  { name: '李思远', dept: '产品中心', times: 36, color: '#4f9dff' },
-  { name: '陈静', dept: '数据科技部', times: 31, color: '#35e0b0' },
-  { name: '赵敏', dept: '市场部', times: 24, color: '#ffd24a' },
-  { name: '孙浩', dept: '财务部', times: 19, color: '#ff9d6e' },
+  { name: '王海涛', dept: '数据科技部', times: 42, color: '#2f76f6' },
+  { name: '李思远', dept: '产品中心', times: 36, color: '#38bdf8' },
+  { name: '陈静', dept: '数据科技部', times: 31, color: '#10b981' },
+  { name: '赵敏', dept: '市场部', times: 24, color: '#f59e0b' },
+  { name: '孙浩', dept: '财务部', times: 19, color: '#fb7185' },
 ]
 
 /* 动态时间线（底部横向） */
@@ -77,7 +77,7 @@ const TIMELINE = [
   { date: '2024-12', title: '轮岗至数据科技部', desc: '内部转岗' },
 ]
 
-const CYAN = '#8ceaff'
+const CYAN = '#2f76f6'
 /* 左右镜像变换（以画布中线 x=220 为轴） */
 const MIRROR = 'translate(440,0) scale(-1,1)'
 
@@ -271,9 +271,9 @@ function PersonaFigure() {
     <svg className="ps-svg" viewBox="0 0 440 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="人物全身全息网格建模">
       <defs>
         <linearGradient id="psBodyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(22,74,150,.52)" />
-          <stop offset="55%" stopColor="rgba(14,54,120,.44)" />
-          <stop offset="100%" stopColor="rgba(8,36,84,.36)" />
+          <stop offset="0%" stopColor="rgba(47,118,246,.30)" />
+          <stop offset="55%" stopColor="rgba(37,99,235,.24)" />
+          <stop offset="100%" stopColor="rgba(30,64,175,.18)" />
         </linearGradient>
         <radialGradient id="psHeadGrad" cx="46%" cy="34%" r="76%">
           <stop offset="0%" stopColor="rgba(212,250,255,.70)" />
@@ -282,21 +282,21 @@ function PersonaFigure() {
         </radialGradient>
         {/* 菱形网格拓扑：两方向斜线交叉 */}
         <pattern id="psMeshA" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
-          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(122,224,255,.92)" strokeWidth="1.1" />
+          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(47,118,246,.9)" strokeWidth="1.1" />
         </pattern>
         <pattern id="psMeshB" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-33)">
-          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(104,212,255,.8)" strokeWidth="1.1" />
+          <line x1="0" y1="0" x2="0" y2="11" stroke="rgba(56,189,248,.82)" strokeWidth="1.1" />
         </pattern>
         {/* 头部细网格（更密，呈面部拓扑感） */}
         <pattern id="psMeshFineA" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(37)">
-          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(150,232,255,.85)" strokeWidth="0.8" />
+          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(47,118,246,.8)" strokeWidth="0.8" />
         </pattern>
         <pattern id="psMeshFineB" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-37)">
-          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(130,220,255,.7)" strokeWidth="0.8" />
+          <line x1="0" y1="0" x2="0" y2="6.5" stroke="rgba(56,189,248,.7)" strokeWidth="0.8" />
         </pattern>
         {/* 横向全息细纹 */}
         <pattern id="psScanTex" width="4" height="4" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(160,232,255,.4)" strokeWidth="0.8" />
+          <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(47,118,246,.45)" strokeWidth="0.8" />
         </pattern>
         <linearGradient id="psBeam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="rgba(130,235,255,0)" />
@@ -418,7 +418,7 @@ function PersonaFigure() {
       <use href="#psBody" fill="url(#psScanTex)" opacity=".3" />
 
       {/* 轮廓双描边：宽辉光晕 → 亮线 */}
-      <use href="#psBody" fill="none" stroke="rgba(110,220,255,.34)" strokeWidth="5" filter="url(#psGlowBig)" />
+      <use href="#psBody" fill="none" stroke="rgba(47,118,246,.28)" strokeWidth="5" filter="url(#psGlowBig)" />
       <use href="#psBody" fill="none" stroke={CYAN} strokeWidth="1.8" className="ps-body-stroke" filter="url(#psGlow)" />
 
       {/* 解剖缝线（锁骨 / 胸骨 / 髋前上棘） */}
@@ -490,7 +490,12 @@ function PersonaFigure() {
 
 export default function PersonaScreen() {
   return (
-    <div className="ms-screen">
+    <div className="ms-screen ms-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
       <div className="ms-halo" />
 
       {/* 中央：真实人体全息网格建模（2D，非 3D） */}

@@ -460,6 +460,7 @@ export default function PolicyDetail({
         </Button>,
       ]}
       width={920}
+      wrapClassName="pd-glass-modal"
     >
       {layout === 'doc' ? (
         <div className="pd-compare-pick">
@@ -588,6 +589,7 @@ export default function PolicyDetail({
         open={pickOpen}
         onCancel={() => setPickOpen(false)}
         width={820}
+        wrapClassName="pd-glass-modal"
         footer={[
           <Button key="cancel" onClick={() => setPickOpen(false)}>
             取消

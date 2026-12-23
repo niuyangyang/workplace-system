@@ -308,3 +308,120 @@
   .ps-ring-1, .ps-ring-2, .ps-ring-3, .ps-orbit { animation: none; }
   .ps-scan { animation: none; opacity: .8; }
 }
+
+/* ==========================================================================
+   人物画像 · 液态玻璃换肤（.ms-glass，配合 mapScreenGlass.css）
+   ========================================================================== */
+.ms-glass .ps-stage {
+  filter: none;
+}
+/* 中央人物舞台：浅蓝玻璃圆底，让蓝色线框在浅底上清晰 */
+.ms-glass .ps-figure::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 48%; transform: translate(-50%, -50%);
+  width: min(40vw, 520px); aspect-ratio: 1 / 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(219, 238, 255, 0.42) 52%, rgba(191, 219, 254, 0) 78%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.08), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+}
+.ms-glass .ps-ring { stroke: rgba(47, 118, 246, 0.26); }
+.ms-glass .ps-ring-2 { stroke: rgba(56, 189, 248, 0.24); }
+.ms-glass .ps-ring-3 { stroke: rgba(47, 118, 246, 0.22); }
+.ms-glass .ps-base { fill: rgba(219, 238, 255, 0.42); stroke: rgba(47, 118, 246, 0.45); }
+.ms-glass .ps-base-ring,
+.ms-glass .ps-base-line { stroke: rgba(47, 118, 246, 0.4); }
+.ms-glass .ps-floor line { stroke: rgba(47, 118, 246, 0.22); }
+.ms-glass .ps-floor .ps-floor-h { stroke: rgba(47, 118, 246, 0.3); }
+.ms-glass .ps-body-stroke { filter: drop-shadow(0 0 3px rgba(47, 118, 246, 0.3)); }
+.ms-glass .ps-detail line,
+.ms-glass .ps-detail path { stroke: rgba(47, 118, 246, 0.42); }
+.ms-glass .ps-joint-glow { fill: #2f76f6; filter: drop-shadow(0 0 4px rgba(47, 118, 246, 0.6)); }
+.ms-glass .ps-face line,
+.ms-glass .ps-face path { stroke: rgba(47, 118, 246, 0.55); }
+.ms-glass .ps-face-iris { stroke: rgba(47, 118, 246, 0.7); }
+.ms-glass .ps-face-ear { stroke: rgba(47, 118, 246, 0.45); }
+.ms-glass .ps-hud-dial-ring { stroke: rgba(47, 118, 246, 0.45); }
+.ms-glass .ps-hud-dial-core { fill: rgba(47, 118, 246, 0.14); stroke: rgba(47, 118, 246, 0.6); }
+.ms-glass .ps-hud-dial-cross { stroke: rgba(47, 118, 246, 0.35); }
+.ms-glass .ps-hud-dial-tick { fill: rgba(47, 118, 246, 0.55); }
+.ms-glass .ps-hud-line { fill: rgba(47, 118, 246, 0.55); }
+.ms-glass .ps-hud-frame { stroke: rgba(47, 118, 246, 0.35); }
+.ms-glass .ps-orbit-link { stroke: rgba(47, 118, 246, 0.24); }
+.ms-glass .ps-orbit-dot { fill: #2f76f6; }
+
+/* 左卡：基本信息 / 能力雷达 */
+.ms-glass .pp-avatar {
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+.ms-glass .pp-name { color: #03053b; }
+.ms-glass .pp-name em {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96));
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.ms-glass .pp-sub,
+.ms-glass .pp-kv .k,
+.ms-glass .pp-rows .k,
+.ms-glass .pp-sub-title,
+.ms-glass .pp-net .who em,
+.ms-glass .pp-timeline .desc { color: #64748b; }
+.ms-glass .pp-kv li { border-bottom-color: rgba(47, 118, 246, 0.1); }
+.ms-glass .pp-kv .v,
+.ms-glass .pp-rows .v,
+.ms-glass .pp-chans .val,
+.ms-glass .pp-net .val { color: #2f76f6; }
+.ms-glass .pp-tags span {
+  color: #2f76f6;
+  background: rgba(219, 238, 255, 0.5);
+  border-color: rgba(47, 118, 246, 0.22);
+}
+.ms-glass .pp-radar-ring,
+.ms-glass .pp-radar-axis { stroke: rgba(47, 118, 246, 0.22); }
+.ms-glass .pp-radar-area {
+  fill: rgba(47, 118, 246, 0.16);
+  stroke: #2f76f6;
+  filter: drop-shadow(0 0 6px rgba(47, 118, 246, 0.28));
+}
+.ms-glass .pp-radar-node { fill: #2f76f6; filter: none; }
+.ms-glass .pp-radar-label { fill: #3d4b66; }
+.ms-glass .pp-chans .nm,
+.ms-glass .pp-net .who b,
+.ms-glass .pp-timeline .title { color: #1e293b; }
+.ms-glass .pp-chans .bar,
+.ms-glass .pp-net .bar { background: rgba(47, 118, 246, 0.12); }
+.ms-glass .pp-chans .bar > span,
+.ms-glass .pp-net .bar > span { background: linear-gradient(90deg, #5b9dff, #2f76f6); }
+.ms-glass .pp-net .idx {
+  color: #2f76f6;
+  background: rgba(219, 238, 255, 0.5);
+  border-color: rgba(47, 118, 246, 0.18);
+}
+.ms-glass .pp-net li:nth-child(1) .idx,
+.ms-glass .pp-net li:nth-child(2) .idx,
+.ms-glass .pp-net li:nth-child(3) .idx { color: #fff; }
+.ms-glass .pp-net .ava {
+  color: #fff;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(47, 118, 246, 0.18);
+}
+/* 底部时间线 */
+.ms-glass .pp-timeline li::before,
+.ms-glass .pp-timeline li::after {
+  background: linear-gradient(90deg, rgba(47, 118, 246, 0.16), rgba(47, 118, 246, 0.4), rgba(47, 118, 246, 0.16));
+}
+.ms-glass .pp-timeline .date { color: #d97706; }
+.ms-glass .pp-timeline .node i {
+  background: #fff;
+  border-color: #2f76f6;
+  box-shadow: 0 0 8px rgba(47, 118, 246, 0.3);
+}
+.ms-glass .pp-timeline li.is-latest .node i {
+  background: #2f76f6;
+  border-color: #fff;
+  box-shadow: 0 0 10px rgba(47, 118, 246, 0.5);
+}
+.ms-glass .pp-timeline li.is-latest .title { color: #2f76f6; }

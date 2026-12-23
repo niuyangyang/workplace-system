@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import HomeNav from '../components/HomeNav'
 import Banner from '../components/Banner'
-import HomeWorkbench from '../components/HomeWorkbench'
+import HomeWorkbench, { HOME_APP_IDS } from '../components/HomeWorkbench'
 import AppFooter from '../components/Footer'
 import { todos } from '../data/portal'
 import { newsList } from '../data/news'
@@ -84,7 +84,7 @@ export default function Home() {
                   <b>{newsList.length}</b><span>企业资讯</span>
                 </button>
                 <a href="#app-grid" className="hh-kpi">
-                  <b>10</b><span>在线应用</span>
+                  <b>{HOME_APP_IDS.length}</b><span>在线应用</span>
                 </a>
               </div>
             </div>

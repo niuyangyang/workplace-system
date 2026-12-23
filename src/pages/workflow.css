@@ -1,18 +1,44 @@
-/* 工作流程页：沿用门户次级页骨架（hero + portal），内容区全白极简 */
-.wf-layout { background: #f4f5f7; }
+/* 工作流程页：对齐首页液态玻璃统一视觉（天蓝渐变 + 通透玻璃卡片） */
+.wf-layout { background: transparent; }
 
-.wf-portal { padding-bottom: 48px; }
+.wf-wrap {
+  position: relative;
+  z-index: 6;
+  max-width: 1440px;
+  margin: -34px auto 0;
+  padding: 0 36px 56px;
+}
+.wf-panel { display: flex; flex-direction: column; gap: 18px; }
+#wf-stages, #wf-deliverables { scroll-margin-top: 24px; }
+
+/* 通用液态玻璃卡片（与首页 .hw-card 一致） */
+.wf-timeline,
+.wf-intro,
+.wf-stage,
+.wf-table-wrap {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(255, 255, 255, 0.24) 54%,
+    rgba(219, 238, 255, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
 
 /* ---------- 流程时间轴 ---------- */
 .wf-timeline {
   display: flex;
   align-items: center;
   gap: 0;
-  background: #fff;
-  border: 1px solid #e9edf5;
-  border-radius: 10px;
-  padding: 22px 24px;
-  margin-bottom: 18px;
+  border-radius: 22px;
+  padding: 22px 26px;
 }
 .wf-tl-item {
   flex: 1 1 0;
@@ -22,51 +48,49 @@
   min-width: 0;
 }
 .wf-tl-dot {
-  flex: 0 0 32px;
-  height: 32px;
+  flex: 0 0 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #eef1ff;
-  color: #1f4bc1;
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  color: #fff;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.65);
 }
 .wf-tl-name {
-  font-size: 13px;
-  color: #1f2733;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #03053b;
   white-space: nowrap;
 }
 .wf-tl-line {
   flex: 1 1 auto;
-  height: 1px;
-  background: #dfe5f0;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(47, 118, 246, 0.28), rgba(47, 118, 246, 0.12));
   margin: 0 14px;
   min-width: 8px;
 }
 
 .wf-intro {
-  background: #f5f7ff;
-  border-radius: 8px;
-  padding: 16px 20px;
+  border-radius: 18px;
+  padding: 16px 22px;
   font-size: 13px;
   line-height: 1.85;
-  color: #5b647a;
-  margin-bottom: 20px;
+  color: #3d4b66;
 }
 
 /* ---------- 阶段卡 ---------- */
 .wf-stages {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 18px;
 }
 .wf-stage {
-  background: #fff;
-  border: 1px solid #e9edf5;
-  border-radius: 10px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 24px 26px;
 }
 .wf-stage-head {
   display: flex;
@@ -78,26 +102,28 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 34px;
-  height: 28px;
-  padding: 0 8px;
-  border-radius: 4px;
-  background: #eef1ff;
-  color: #1f4bc1;
-  font-size: 12.5px;
-  font-weight: 500;
+  min-width: 38px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(96, 165, 250, 0.26));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  color: #2f76f6;
+  font-size: 13px;
+  font-weight: 800;
 }
 .wf-stage-head h2 {
   margin: 0;
   font-size: 18px;
-  font-weight: 500;
-  color: #1f2733;
+  font-weight: 800;
+  color: #03053b;
 }
 .wf-goal {
   margin: 0 0 20px;
   font-size: 14px;
   line-height: 1.8;
-  color: #5b647a;
+  color: #3d4b66;
 }
 .wf-stage-body {
   display: grid;
@@ -107,23 +133,25 @@
 .wf-block h3 {
   margin: 0 0 10px;
   font-size: 13px;
-  font-weight: 500;
-  color: #1f2733;
+  font-weight: 800;
+  color: #03053b;
 }
 .wf-block ul { margin: 0; padding-left: 18px; }
 .wf-block li {
   font-size: 13px;
   line-height: 1.9;
-  color: #5b647a;
+  color: #3d4b66;
 }
 .wf-output {
   margin: 0;
-  background: #f7f9fc;
-  border-radius: 6px;
-  padding: 10px 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(235, 245, 255, 0.34));
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 12px;
+  padding: 10px 14px;
   font-size: 13px;
   line-height: 1.8;
-  color: #5b647a;
+  color: #3d4b66;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95);
 }
 .wf-evidence-title { margin-top: 18px !important; }
 .wf-link {
@@ -133,21 +161,28 @@
   gap: 10px;
   width: 100%;
   text-align: left;
-  background: #fff;
-  border: 1px solid #e9edf5;
-  border-radius: 6px;
-  padding: 10px 12px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.66), rgba(235, 245, 255, 0.3));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 10px 14px;
   margin-bottom: 8px;
   font-size: 12.5px;
   line-height: 1.5;
-  color: #1f4bc1;
+  color: #2f76f6;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
-.wf-link:hover { background: #f6f8ff; }
+.wf-link:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.12);
+}
 .wf-link span { flex: 0 0 auto; }
 
 /* ---------- 交付物清单 ---------- */
-.wf-deliverables { margin-top: 28px; }
+.wf-deliverables { margin-top: 10px; }
 .wf-sec-head {
   display: flex;
   align-items: center;
@@ -158,20 +193,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 32px;
-  height: 28px;
-  border-radius: 4px;
-  background: #eef1ff;
-  color: #1f4bc1;
-  font-size: 14px;
+  min-width: 34px;
+  height: 30px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(96, 165, 250, 0.26));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(47, 118, 246, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  color: #2f76f6;
+  font-size: 16px;
+  font-weight: 800;
 }
-.wf-sec-head h2 { margin: 0; font-size: 18px; font-weight: 500; color: #1f2733; }
+.wf-sec-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: #03053b; }
 
 .wf-table-wrap {
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #e5e9f2;
-  border-radius: 8px;
+  border-radius: 20px;
 }
 .wf-table {
   width: 100%;
@@ -181,23 +217,24 @@
 }
 .wf-table th {
   text-align: left;
-  background: #f7f9fc;
-  color: #5b647a;
-  font-weight: 500;
-  padding: 12px 14px;
+  background: rgba(235, 245, 255, 0.52);
+  color: #3d4b66;
+  font-weight: 700;
+  padding: 12px 16px;
   white-space: nowrap;
 }
 .wf-table td {
-  padding: 12px 14px;
-  border-top: 1px solid #eef1f6;
-  color: #4a5570;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(47, 118, 246, 0.09);
+  color: #3d4b66;
   line-height: 1.6;
   vertical-align: top;
 }
-.wf-table .wf-strong { color: #1f2733; font-weight: 500; white-space: nowrap; }
-.wf-table .wf-muted { color: #7b8499; }
+.wf-table .wf-strong { color: #03053b; font-weight: 700; white-space: nowrap; }
+.wf-table .wf-muted { color: #64748b; }
 
 @media (max-width: 768px) {
+  .wf-wrap { margin-top: -22px; padding: 0 16px 40px; }
   .wf-timeline { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; }
   .wf-tl-line { display: none; }
   .wf-stage { padding: 20px; }

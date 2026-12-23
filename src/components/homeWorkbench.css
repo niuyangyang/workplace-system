@@ -110,11 +110,17 @@
   font-size: 11px;
 }
 
-/* ---- 左上：常用应用（5列×2行 液态玻璃磁贴） ---- */
+/* ---- 左上：常用应用（5列 液态玻璃磁贴） ---- */
 .hw-app-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
+}
+/* 11 个常用应用的末行落单项横向铺满整行，避免孤零零一个小方块 */
+@media (min-width: 1281px) {
+  .hw-app-grid > .hw-app-tile:nth-child(11):last-child {
+    grid-column: 1 / -1;
+  }
 }
 .hw-app-tile {
   display: flex;

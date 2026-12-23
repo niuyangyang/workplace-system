@@ -337,8 +337,13 @@ export default function PolicyAdvanced() {
   )
 
   return (
-    <div className="pp-page">
-      <Navbar solid blue sticky nav={<PortalNav />} />
+    <div className="pp-page pp-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
+      <Navbar sticky nav={<PortalNav />} />
 
       <div className="pa-wrap">
         {/* 检索条件组合：一行一个条件 */}

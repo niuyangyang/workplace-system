@@ -26,6 +26,7 @@ import Workflow from './pages/Workflow'
    这几个库合计约 5MB，首屏不再加载，首页只需 antd + 门户代码。 */
 const DocsCenter = lazy(() => import('./pages/DocsCenter'))
 const MapScreen = lazy(() => import('./pages/MapScreen'))
+const MapScreenGlass = lazy(() => import('./pages/MapScreenGlass'))
 const BuildingScreen = lazy(() => import('./pages/BuildingScreen'))
 const OrgCenter = lazy(() => import('./pages/OrgCenter'))
 const SystemMgmt = lazy(() => import('./pages/SystemMgmt'))
@@ -100,6 +101,7 @@ export default function App() {
         <Route path="/app/policy/detail/:id" element={<PolicyPortalDetail />} />
         <Route path="/app/policy/diff/:id" element={<PolicyDiff />} />
         <Route path="/app/bigscreen" element={<MapScreen />} />
+        <Route path="/app/bigscreen-glass" element={<MapScreenGlass />} />
         <Route path="/app/persona" element={<PersonaScreen />} />
         <Route path="/app/building" element={<BuildingScreen />} />
         <Route path="/app/meeting" element={<MeetingRoom />} />

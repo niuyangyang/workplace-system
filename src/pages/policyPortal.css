@@ -787,3 +787,324 @@
     flex: 1;
   }
 }
+
+/* ==========================================================================
+   制度前台 · 液态玻璃统一视觉（.pp-glass，对齐首页 /home）
+   ========================================================================== */
+.pp-glass {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+.pp-glass .home-ambient {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.pp-glass .home-orb {
+  position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.52;
+}
+.pp-glass .home-orb-1 {
+  width: 560px; height: 560px; left: -6%; top: 28%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42) 0%, rgba(147, 197, 253, 0.14) 56%, transparent 76%);
+}
+.pp-glass .home-orb-2 {
+  width: 600px; height: 560px; right: -6%; top: 40%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.32) 0%, rgba(186, 230, 253, 0.14) 56%, transparent 76%);
+}
+.pp-glass .home-orb-3 {
+  width: 540px; height: 420px; left: 34%; bottom: -10%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.46) 0%, rgba(219, 234, 254, 0.16) 56%, transparent 76%);
+}
+
+/* ---- 顶栏：与 banner 同款天蓝渐变无缝衔接 + sticky 占位（避免详情页被盖） ---- */
+.pp-glass .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(243, 248, 255, 0.9) 0%, rgba(235, 244, 255, 0.72) 100%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+.pp-glass .brand-logo { filter: drop-shadow(0 4px 10px rgba(47, 118, 246, 0.24)); }
+.pp-glass .brand-logo svg rect:first-child { fill: #2f76f6; }
+.pp-glass .brand-name { color: #03053b !important; text-shadow: none; font-weight: 800 !important; }
+.pp-glass .portal-nav-item { color: #364561; }
+.pp-glass .portal-nav-item:hover { color: #2f76f6; }
+.pp-glass .portal-nav-item.active { color: #2f76f6; }
+.pp-glass .portal-nav-item.active::after { background: #2f76f6; }
+.pp-glass .notif-icon { color: #364561; text-shadow: none; }
+.pp-glass .user-name { color: #03053b !important; text-shadow: none; }
+.pp-glass .user-avatar { border-color: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 12px rgba(47, 118, 246, 0.18); }
+.pp-glass .user-drawer {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(47, 118, 246, 0.15);
+}
+.pp-glass .user-drawer::before { background: rgba(255, 255, 255, 0.85); border-color: rgba(255, 255, 255, 0.9); }
+
+/* ---- Banner：晨光天蓝渐变 + 深蓝标题 + 玻璃搜索（上移 64px 与导航无缝一体） ---- */
+.pp-glass .pp-banner {
+  position: relative;
+  margin-top: -64px;
+  background: linear-gradient(122deg, #f3f8ff 0%, #e7f2ff 46%, #d9ecff 78%, #eaf4ff 100%);
+  overflow: hidden;
+}
+.pp-glass .pp-banner::before {
+  content: ''; position: absolute; left: 6%; top: -60px; width: 520px; height: 320px;
+  border-radius: 50%; filter: blur(56px); pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.35) 58%, transparent 78%);
+}
+.pp-glass .pp-banner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(244, 248, 255, 0) 68%, #f4f8ff 100%);
+}
+.pp-glass .pp-banner-inner { position: relative; z-index: 2; }
+.pp-glass .pp-banner-title {
+  color: #03053b;
+  font-weight: 800;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+}
+.pp-glass .pp-banner-sub { color: #3d4b66; }
+/* 液态玻璃胶囊搜索框：仅外层 affix-wrapper 画玻璃框，内层 input 完全透明无框 */
+.pp-glass .pp-banner-search .ant-input-affix-wrapper {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(219, 238, 255, 0.26)) !important;
+  border: 1px solid rgba(47, 118, 246, 0.14) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 20px rgba(47, 118, 246, 0.09) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.pp-glass .pp-banner-search .ant-input-affix-wrapper:hover,
+.pp-glass .pp-banner-search .ant-input-affix-wrapper-focused,
+.pp-glass .pp-banner-search .ant-input-affix-wrapper:focus {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(219, 238, 255, 0.36)) !important;
+  border-color: rgba(47, 118, 246, 0.34) !important;
+  box-shadow: 0 8px 24px rgba(47, 118, 246, 0.14) !important;
+}
+/* 内层 input：透明、无边框、无阴影、无圆角边框，杜绝第二层框 */
+.pp-glass .pp-banner-search .ant-input-affix-wrapper .ant-input,
+.pp-glass .pp-banner-search .ant-input {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: #03053b !important;
+}
+.pp-glass .pp-banner-search .ant-input-affix-wrapper-lg { padding-left: 18px; height: 48px; border-radius: 999px !important; }
+.pp-glass .pp-banner-search .ant-input-prefix { color: #2f76f6 !important; margin-right: 8px !important; }
+.pp-glass .pp-banner-search .ant-input::placeholder { color: #94a3b8; }
+.pp-glass .pp-adv-link { color: #2f76f6; }
+.pp-glass .pp-adv-link:hover { color: #1f5bdd; }
+.pp-glass .pp-banner-hot-label { color: #64748b; }
+.pp-glass .pp-banner-hot-item {
+  color: #2f76f6;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(47, 118, 246, 0.06);
+}
+.pp-glass .pp-banner-hot-item:hover { background: rgba(255, 255, 255, 0.9); }
+
+/* ---- 通用玻璃卡材质 ---- */
+.pp-glass .pp-side,
+.pp-glass .pp-item,
+.pp-glass .pp-empty,
+.pp-glass .pp-adv-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+.pp-glass .pp-side-head,
+.pp-glass .pp-main-title { color: #03053b !important; }
+.pp-glass .pp-side-head .anticon { color: #2f76f6; }
+.pp-glass .pp-facet-title { color: #64748b; }
+.pp-glass .pp-facet-title .anticon { color: #94a3b8; }
+.pp-glass .pp-facet-item { color: #3d4b66; }
+.pp-glass .pp-facet-item:hover { background: rgba(255, 255, 255, 0.62); color: #2f76f6; }
+.pp-glass .pp-facet-item.on { background: rgba(47, 118, 246, 0.12); color: #2f76f6; }
+.pp-glass .pp-check { border-color: #cbd5e1; }
+.pp-glass .pp-facet-item.on .pp-check { background: #2f76f6; border-color: #2f76f6; }
+.pp-glass .pp-main-count { color: #64748b; }
+.pp-glass .pp-main-count b { color: #2f76f6; }
+.pp-glass .pp-item-name { color: #03053b; }
+.pp-glass .pp-item-docno,
+.pp-glass .pp-item-owner,
+.pp-glass .pp-item-date { color: #64748b; }
+.pp-glass .pp-item-summary { color: #3d4b66 !important; }
+.pp-glass .pp-item-foot { border-top-color: rgba(47, 118, 246, 0.12); }
+.pp-glass .pp-item-link:hover .pp-item {
+  border-color: rgba(47, 118, 246, 0.38) !important;
+  box-shadow: 0 16px 36px rgba(47, 118, 246, 0.14), inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+}
+.pp-glass .pp-active { background: rgba(47, 118, 246, 0.12); border-color: rgba(47, 118, 246, 0.26); }
+.pp-glass .pp-chip { background: rgba(255, 255, 255, 0.62); border-color: rgba(255, 255, 255, 0.9); }
+.pp-glass .pp-hl { background: rgba(251, 191, 36, 0.32); color: #03053b; }
+.pp-glass .pp-adv-tip { color: #64748b; }
+
+/* ---- 版本对比 / 详情 / 高级检索头部 ---- */
+.pp-glass .pd-diff-name { color: #03053b; }
+.pp-glass .pd-diff-back { color: #2f76f6; }
+.pp-glass .pd-diff-pick-label { color: #64748b; }
+.pp-glass .pd-diff-body .d2h-wrapper {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(59, 130, 246, 0.08);
+}
+.pp-glass .pa-guide { background: rgba(255, 255, 255, 0.62); border-color: rgba(255, 255, 255, 0.9); border-radius: 18px; }
+
+/* ---- 按钮 / 分页玻璃适配 ---- */
+.pp-glass .ant-btn-primary {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.96), rgba(47, 118, 246, 0.98)) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 22px rgba(47, 118, 246, 0.26), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6) !important;
+}
+.pp-glass .ant-btn:not(.ant-btn-primary):not(.ant-btn-link):not(.ant-btn-text) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(235, 245, 255, 0.38)) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  color: #364561 !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+}
+.pp-glass .ant-pagination-item-active { background: #2f76f6 !important; border-color: #2f76f6 !important; }
+.pp-glass .ant-pagination-item-active a { color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-glass .home-orb { display: none; }
+}
+
+/* ---- 高级检索独立页玻璃补强 ---- */
+.pp-glass .pa-cond,
+.pp-glass .pa-cond .ant-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+.pp-glass .pa-cond-head,
+.pp-glass .pa-cond-head .anticon,
+.pp-glass .pa-guide-title { color: #2f76f6; }
+.pp-glass .pa-cond-head em { color: #64748b; }
+.pp-glass .pa-guide { border-left-color: rgba(47, 118, 246, 0.16); }
+.pp-glass .pa-guide-list li::before { background: #2f76f6; }
+
+/* ==========================================================================
+   版本比对弹窗（portal 到 body，用全局 .pd-glass-modal 作用域）
+   ========================================================================== */
+.pd-glass-modal .ant-modal-container,
+.pd-glass-modal .ant-modal-content {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(244, 249, 255, 0.82) 54%,
+    rgba(219, 238, 255, 0.78) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 22px !important;
+  box-shadow:
+    0 20px 60px rgba(47, 118, 246, 0.2),
+    0 4px 16px rgba(15, 35, 95, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98) !important;
+  overflow: hidden;
+}
+.pd-glass-modal .ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(47, 118, 246, 0.12) !important;
+  padding: 20px 24px 16px !important;
+}
+.pd-glass-modal .ant-modal-title { color: #03053b !important; font-weight: 800 !important; }
+.pd-glass-modal .ant-modal-close { color: #64748b !important; }
+.pd-glass-modal .ant-modal-close:hover { color: #2f76f6 !important; background: rgba(255, 255, 255, 0.6) !important; }
+.pd-glass-modal .ant-modal-body { padding: 20px 24px !important; }
+.pd-glass-modal .ant-modal-footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(47, 118, 246, 0.12) !important;
+  padding: 14px 24px 18px !important;
+}
+.pd-glass-modal .ant-btn-primary {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.96), rgba(47, 118, 246, 0.98)) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.24), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6) !important;
+}
+.pd-glass-modal .ant-btn:not(.ant-btn-primary) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(235, 245, 255, 0.42)) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+  color: #364561 !important;
+}
+.pd-glass-modal .ant-select-selector,
+.pd-glass-modal .ant-input {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+.pd-glass-modal .pd-pick-card,
+.pd-glass-modal .pd-compare-col {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 14px !important;
+}
+.pd-glass-modal .pd-pick-col-title,
+.pd-glass-modal .pd-compare-col-title { color: #03053b !important; }
+.pd-glass-modal .pd-pick-card.is-current { background: rgba(219, 238, 255, 0.55) !important; border-color: rgba(47, 118, 246, 0.3) !important; }
+
+/* ==========================================================================
+   制度前台底部备案 / 页脚：液态玻璃（仅 .pp-glass 作用域，不影响其它页面）
+   ========================================================================== */
+.pp-glass .site-footer {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(235, 244, 255, 0.38) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  color: #3d4b66 !important;
+}
+.pp-glass .site-footer .footer-brand,
+.pp-glass .site-footer .footer-title { color: #03053b !important; }
+.pp-glass .site-footer .footer-contact .ant-typography,
+.pp-glass .site-footer .footer-contact .ant-space-item .ant-typography,
+.pp-glass .site-footer .footer-follow .ant-typography,
+.pp-glass .site-footer .footer-follow .ant-space-item .ant-typography { color: #3d4b66 !important; }
+.pp-glass .site-footer .ant-typography a,
+.pp-glass .site-footer a.ant-typography { color: #2f76f6 !important; }
+.pp-glass .site-footer .ant-typography a:hover,
+.pp-glass .site-footer a.ant-typography:hover { color: #1f5bdd !important; }
+.pp-glass .site-footer .footer-divider { border-color: rgba(47, 118, 246, 0.14) !important; }
+.pp-glass .site-footer .footer-record,
+.pp-glass .site-footer .footer-copyright { color: #64748b !important; }
+.pp-glass .site-footer .footer-record { color: #2f76f6 !important; font-weight: 600 !important; }
+
+/* 详情页移动端：公文元信息网格避免撑宽页面 */
+@media (max-width: 768px) {
+  .pp-glass .pd-info-grid {
+    gap: 8px 16px;
+    max-width: 100%;
+  }
+  .pp-glass .pd-info-item { min-width: 0; max-width: 100%; }
+  .pp-glass .pd-doc-main,
+  .pp-glass .pd-info-panel { max-width: 100%; overflow-x: hidden; }
+}

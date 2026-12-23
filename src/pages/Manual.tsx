@@ -86,7 +86,7 @@ const ROLES = [
     items: [
       { text: '在人员组织查看组织架构与人员信息', path: '/app/org' },
       { text: '在制度管理的评审管理处理待评审制度', path: '/app/system' },
-      { text: '用数据大屏看团队籍贯与学历、司龄结构', path: '/app/bigscreen' },
+      { text: '用数据大屏看团队籍贯与学历、司龄结构', path: '/app/bigscreen-glass' },
     ],
   },
   {
@@ -305,7 +305,7 @@ const FUNC_GROUPS = [
         ],
       },
       {
-        id: 'bigscreen',
+        id: 'bigscreen-glass',
         tip: '地图为离线数据，无需联网加载；数据每 1.5 分钟自动刷新一次。',
         steps: [
           '中央为中国地图，鼠标移到任一省份即可查看该省职务人数，右侧榜单同步高亮',

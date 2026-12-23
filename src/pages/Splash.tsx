@@ -76,7 +76,7 @@ const INTEGRATIONS = [
   { title: 'AI+人员', tags: ['人才画像', '组织管理', '权限矩阵'], desc: '多维标签构建人才画像，组织树与角色权限统一管理，功能与数据双层授权，盘点决策有据可依。', app: 'org', icon: <TeamOutlined />, visual: 'people' },
   { title: 'AI+会议', tags: ['智能排期', '空闲推荐', '零弹窗'], desc: '时间轴看清会议室占用，智能推荐空闲时段，零弹窗主检查台快速预订，16 间会议室 30 分钟粒度可订。', app: 'meeting', icon: <CalendarOutlined />, visual: 'meeting' },
   { title: 'AI+文档', tags: ['知识库', '智能问答', '在线预览'], desc: '企业知识库分类沉淀，文档在线预览与多轮智能问答，让散落的知识变成可检索的组织资产。', app: 'docs', icon: <ReadOutlined />, visual: 'docs' },
-  { title: 'AI+数据', tags: ['运行看板', '实时联动', '多维分析'], desc: '运行看板每 2 秒刷新，指标口径统一、多维拆解，一屏看全系统运行状态，辅助管理决策。', app: 'bigscreen', icon: <BarChartOutlined />, visual: 'data' },
+  { title: 'AI+数据', tags: ['运行看板', '实时联动', '多维分析'], desc: '运行看板每 2 秒刷新，指标口径统一、多维拆解，一屏看全系统运行状态，辅助管理决策。', app: 'bigscreen-glass', icon: <BarChartOutlined />, visual: 'data' },
 ]
 
 /* 每张卡右下角：按业务内容设计的不同示意插画 */
@@ -324,7 +324,7 @@ const SCENARIOS = [
     title: '用一块屏，看全系统运行态势',
     desc: '数据大屏离线加载中国地图，展示人员地域分布与核心指标；人物画像多维建模，辅助人才盘点与决策；所有指标口径统一，随业务操作实时联动。',
     points: ['离线地图零 Key，运行时不依赖外部服务', '核心指标每 2 秒刷新，趋势可追溯', '画像多维标签，支撑人才盘点与决策'],
-    app: 'bigscreen',
+    app: 'bigscreen-glass',
     image: '/intro/bigscreen.webp',
     icon: <DatabaseOutlined />,
   },

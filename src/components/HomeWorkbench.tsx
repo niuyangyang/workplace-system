@@ -29,8 +29,8 @@ import {
 } from '../data/news'
 import './homeWorkbench.css'
 
-const HOME_APP_IDS = [
-  'bigscreen',
+export const HOME_APP_IDS = [
+  'bigscreen-glass',
   'persona',
   'policy',
   'system',

@@ -230,9 +230,14 @@ export default function PolicyPortal() {
   )
 
   return (
-    <div className="pp-page">
-      {/* 顶部导航：与首页保持一致（品牌 Logo + 系统名称 + 消息 + 用户），滚动吸顶 */}
-      <Navbar solid blue sticky nav={<PortalNav />} />
+    <div className="pp-page pp-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
+            {/* 顶部导航：与首页保持一致（品牌 Logo + 系统名称 + 消息 + 用户），滚动吸顶 */}
+      <Navbar sticky nav={<PortalNav />} />
 
       {/* 顶部 banner：全局搜索 + 高级检索入口 */}
       <section className="pp-banner">
@@ -436,16 +441,26 @@ export function PolicyPortalDetail() {
   const p = PORTAL_POLICIES.find((x) => x.id === id)
   if (!p) {
     return (
-      <div className="pp-page">
-        <Navbar solid blue sticky nav={<PortalNav />} />
+      <div className="pp-page pp-glass">
+        <div className="home-ambient" aria-hidden="true">
+          <span className="home-orb home-orb-1" />
+          <span className="home-orb home-orb-2" />
+          <span className="home-orb home-orb-3" />
+        </div>
+        <Navbar sticky nav={<PortalNav />} />
         <Empty description="未找到该制度" style={{ marginTop: 120 }} />
         <AppFooter />
       </div>
     )
   }
   return (
-    <div className="pp-page">
-      <Navbar solid blue sticky nav={<PortalNav />} />
+    <div className="pp-page pp-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
+      <Navbar sticky nav={<PortalNav />} />
       <PolicyDetail
         layout="doc"
         versions={buildPolicyVersions(p)}
@@ -530,8 +545,13 @@ export function PolicyDiff() {
 
   if (!p) {
     return (
-      <div className="pp-page">
-        <Navbar solid blue sticky nav={<PortalNav />} />
+      <div className="pp-page pp-glass">
+        <div className="home-ambient" aria-hidden="true">
+          <span className="home-orb home-orb-1" />
+          <span className="home-orb home-orb-2" />
+          <span className="home-orb home-orb-3" />
+        </div>
+        <Navbar sticky nav={<PortalNav />} />
         <Empty description="未找到该制度" style={{ marginTop: 120 }} />
         <AppFooter />
       </div>
@@ -539,8 +559,13 @@ export function PolicyDiff() {
   }
 
   return (
-    <div className="pp-page">
-      <Navbar solid blue sticky nav={<PortalNav />} />
+    <div className="pp-page pp-glass">
+      <div className="home-ambient" aria-hidden="true">
+        <span className="home-orb home-orb-1" />
+        <span className="home-orb home-orb-2" />
+        <span className="home-orb home-orb-3" />
+      </div>
+      <Navbar sticky nav={<PortalNav />} />
       <div className="pd-diff-head">
         <div className="pd-diff-titlerow">
           <span className="pd-diff-name">{p.name}</span>

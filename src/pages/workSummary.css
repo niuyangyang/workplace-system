@@ -561,3 +561,387 @@
 
 .ws-repo-links span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #1f4bc1; }
 .ws-repo-mask-note { color: #94a3b8 !important; font-size: 11px !important; }
+
+/* ==========================================================================
+   工作总结应用：液态玻璃统一视觉（对齐首页 /home 与 /workflow）
+   仅作用于 .ws-liquid，不影响共用 org-layout 的其它后台页
+   ========================================================================== */
+.ws-liquid {
+  --wl-ink: #03053b;
+  --wl-blue: #2f76f6;
+  --wl-body: #3d4b66;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #f4f8ff 0%, #edf4ff 52%, #f1f6ff 100%) !important;
+}
+
+/* 轻盈天蓝环境光晕（与首页 .home-ambient 同款） */
+.ws-liquid .home-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ws-liquid .home-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.52;
+}
+.ws-liquid .home-orb-1 {
+  width: 560px; height: 560px; left: -6%; top: 28%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42) 0%, rgba(147, 197, 253, 0.14) 56%, transparent 76%);
+}
+.ws-liquid .home-orb-2 {
+  width: 600px; height: 560px; right: -6%; top: 40%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.32) 0%, rgba(186, 230, 253, 0.14) 56%, transparent 76%);
+}
+.ws-liquid .home-orb-3 {
+  width: 540px; height: 420px; left: 34%; bottom: -10%;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.46) 0%, rgba(219, 234, 254, 0.16) 56%, transparent 76%);
+}
+
+/* ---- 顶栏：悬浮液态玻璃条 ---- */
+.ws-liquid .site-header {
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(244, 249, 255, 0.34) 100%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 4px 20px rgba(47, 118, 246, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.ws-liquid .brand-logo {
+  filter: drop-shadow(0 4px 10px rgba(47, 118, 246, 0.24));
+}
+.ws-liquid .brand-logo svg rect:first-child { fill: var(--wl-blue); }
+.ws-liquid .brand-name {
+  color: var(--wl-ink) !important;
+  text-shadow: none;
+  font-weight: 800 !important;
+}
+.ws-liquid .header-breadcrumb,
+.ws-liquid .header-breadcrumb .ant-breadcrumb-link,
+.ws-liquid .header-breadcrumb .ant-breadcrumb-separator {
+  color: #64748b !important;
+}
+.ws-liquid .header-breadcrumb .ant-breadcrumb-link:last-child {
+  color: var(--wl-blue) !important;
+  font-weight: 700;
+}
+.ws-liquid .sider-collapse-btn {
+  color: #364561 !important;
+}
+.ws-liquid .sider-collapse-btn:hover {
+  color: var(--wl-blue) !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+}
+.ws-liquid .scaf-header-bell { color: #364561; }
+.ws-liquid .scaf-user-name { color: var(--wl-ink) !important; font-weight: 600; }
+/* 与首页一致：用户信息透明无底，不要白色圆角胶囊 */
+.ws-liquid .scaf-user-trigger {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 8px;
+  box-shadow: none;
+}
+.ws-liquid .scaf-user-entry:hover .scaf-user-trigger {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+}
+.ws-liquid .scaf-user-menu {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(47, 118, 246, 0.15);
+}
+
+/* ---- 左侧菜单：通透玻璃面板 ---- */
+.ws-liquid .org-body { position: relative; z-index: 2; }
+.ws-liquid .org-sider {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(238, 246, 255, 0.34)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-right: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 4px 0 24px rgba(59, 130, 246, 0.06) !important;
+}
+.ws-liquid .org-sider .ant-menu-item {
+  color: #364561;
+  font-weight: 600;
+}
+.ws-liquid .org-sider .ant-menu-item:hover { color: var(--wl-blue); }
+.ws-liquid .org-sider .ant-menu-item-selected {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(47, 118, 246, 0.26), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6);
+}
+.ws-liquid .org-sider .ant-menu-item-selected .anticon { color: #fff !important; }
+.ws-liquid .org-sider .ant-menu-item-selected:hover { color: #fff !important; }
+
+/* ---- 内容区：透明背景，让环境光晕透出 ---- */
+.ws-liquid .org-content { background: transparent !important; }
+.ws-liquid .org-page-title { color: var(--wl-ink) !important; }
+
+/* 通用液态玻璃卡片材质 */
+.ws-liquid .ws-doc,
+.ws-liquid .ws-doc-toc,
+.ws-liquid .ws-repo-map,
+.ws-liquid .ws-branch-graph,
+.ws-liquid .ws-graph-legend,
+.ws-liquid .ws-kv-table,
+.ws-liquid .ws-flow-item,
+.ws-liquid .ws-shot-box,
+.ws-liquid .org-table-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.28) 54%,
+    rgba(219, 238, 255, 0.3) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow:
+    0 12px 34px rgba(59, 130, 246, 0.08),
+    0 2px 8px rgba(15, 35, 95, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 10px rgba(125, 211, 252, 0.14);
+}
+/* 外层卡片是唯一玻璃层：22px 圆角，对齐 PRD 内容区 .ws-doc */
+.ws-liquid .org-table-card {
+  border-radius: 22px !important;
+  overflow: hidden;
+}
+
+/* 文档正文细节 */
+.ws-liquid .ws-doc { padding: 28px 34px; border-radius: 22px; }
+.ws-liquid .ws-doc-meta { color: #64748b; border-bottom-color: rgba(47, 118, 246, 0.12); }
+.ws-liquid .ws-doc-h2 {
+  color: var(--wl-ink);
+  border-left-color: var(--wl-blue);
+  font-weight: 800;
+}
+.ws-liquid .ws-doc-h3 { color: #1e293b; font-weight: 700; }
+.ws-liquid .ws-doc-p,
+.ws-liquid .ws-doc-ul li,
+.ws-liquid .ws-doc-ol li { color: var(--wl-body); }
+.ws-liquid .ws-doc-quote {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(219, 238, 255, 0.34));
+  border-left-color: var(--wl-blue);
+  border-radius: 0 12px 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.86);
+  border-right: 1px solid rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.86);
+  color: #1e293b;
+}
+
+/* 目录卡 */
+.ws-liquid .ws-doc-toc { border-radius: 18px; }
+.ws-liquid .ws-doc-toc-title { color: var(--wl-ink); border-bottom-color: rgba(47, 118, 246, 0.12); }
+.ws-liquid .ws-doc-toc-link { color: #364561; font-weight: 600; }
+.ws-liquid .ws-doc-toc-link:hover { background: rgba(255, 255, 255, 0.6); color: var(--wl-blue); }
+.ws-liquid .ws-doc-toc-link.active {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.92), rgba(47, 118, 246, 0.96));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(47, 118, 246, 0.24);
+}
+.ws-liquid .ws-doc-toc-sub { border-left-color: rgba(47, 118, 246, 0.16); }
+.ws-liquid .ws-doc-toc-sublink { color: #64748b; }
+.ws-liquid .ws-doc-toc-sublink:hover { color: var(--wl-blue); background: rgba(255, 255, 255, 0.6); }
+
+/* 表格：玻璃表头 + 轻量分隔线 */
+.ws-liquid .ws-doc-table th,
+.ws-liquid .ws-kv-k,
+.ws-liquid .ws-matrix thead th,
+.ws-liquid .xl-table .ant-table-thead > tr > th {
+  background: rgba(219, 238, 255, 0.44) !important;
+  color: #1e293b !important;
+}
+.ws-liquid .ws-doc-table th,
+.ws-liquid .ws-doc-table td { border-color: rgba(47, 118, 246, 0.12); }
+.ws-liquid .ws-doc-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.34); }
+.ws-liquid .ws-kv-table { border-radius: 14px; border-color: rgba(255, 255, 255, 0.9); }
+.ws-liquid .ws-kv-table td { border-color: rgba(47, 118, 246, 0.1); }
+.ws-liquid .ws-kv-v { color: var(--wl-body); }
+.ws-liquid .ws-matrix,
+.ws-liquid .ws-matrix th,
+.ws-liquid .ws-matrix td { border-color: rgba(47, 118, 246, 0.12); }
+.ws-liquid .ws-matrix-module { background: rgba(219, 238, 255, 0.34) !important; color: var(--wl-ink) !important; }
+.ws-liquid .ws-matrix-menu,
+.ws-liquid .ws-matrix-object,
+.ws-liquid .ws-matrix-desc { color: var(--wl-body) !important; }
+.ws-liquid .xl-table .ant-table-cell { border-color: rgba(47, 118, 246, 0.12) !important; }
+.ws-liquid .xl-table .ant-table-tbody > tr:nth-child(even) > td { background: rgba(255, 255, 255, 0.32); }
+.ws-liquid .xl-table .ant-table-tbody > tr:hover > td { background: rgba(219, 238, 255, 0.52) !important; }
+.ws-liquid .xl-cell-strong { color: var(--wl-ink); }
+.ws-liquid .ws-desc-text { color: var(--wl-body); }
+
+/* 核心流程图 / 仓库脑图 / 分支图谱 */
+.ws-liquid .ws-flow-item { border-radius: 16px; padding: 16px 18px 12px; }
+.ws-liquid .ws-flow-title { color: var(--wl-ink); }
+.ws-liquid .ws-repo-map { border-radius: 16px; }
+.ws-liquid .ws-branch-graph { border-radius: 16px; border-color: rgba(255, 255, 255, 0.9); }
+.ws-liquid .ws-graph-legend { border-radius: 12px; }
+.ws-liquid .ws-repo-links { border-top-color: rgba(47, 118, 246, 0.12); }
+.ws-liquid .ws-repo-links a,
+.ws-liquid .ws-repo-links span { color: var(--wl-blue); font-weight: 600; }
+.ws-liquid .ws-shot-box {
+  border-color: rgba(47, 118, 246, 0.24);
+  border-style: dashed;
+  border-radius: 14px;
+}
+.ws-liquid .ws-shot-icon { color: var(--wl-blue); }
+.ws-liquid .ws-doc-code { box-shadow: 0 12px 28px rgba(15, 23, 55, 0.18); }
+
+/* ---- 按钮与输入控件：液态玻璃适配（对齐首页 .hh-kpi / .ht-tab.on） ---- */
+.ws-liquid .ant-btn {
+  border-radius: 10px !important;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(235, 245, 255, 0.38)) !important;
+  color: #364561 !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.ws-liquid .ant-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--wl-blue) !important;
+  box-shadow: 0 8px 20px rgba(47, 118, 246, 0.14), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98);
+}
+.ws-liquid .ant-btn-primary {
+  background: linear-gradient(135deg, rgba(91, 157, 255, 0.96), rgba(47, 118, 246, 0.98)) !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(15, 55, 160, 0.25);
+  box-shadow:
+    0 8px 22px rgba(47, 118, 246, 0.28),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 8px rgba(15, 55, 160, 0.2) !important;
+}
+.ws-liquid .ant-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6aa8ff, #2f76f6) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 26px rgba(47, 118, 246, 0.36), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.7) !important;
+}
+.ws-liquid .ant-btn-link,
+.ws-liquid .ws-shot-link {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--wl-blue) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+.ws-liquid .ant-btn-link:hover:not(:disabled),
+.ws-liquid .ws-shot-link:hover:not(:disabled) {
+  transform: none;
+  background: rgba(255, 255, 255, 0.62) !important;
+  color: var(--wl-blue) !important;
+  box-shadow: none !important;
+}
+.ws-liquid .ant-btn-text {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ws-liquid .ant-btn-text:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none !important;
+}
+/* 搜索框：通透玻璃输入 */
+.ws-liquid .ant-input-affix-wrapper,
+.ws-liquid .ant-input {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(235, 245, 255, 0.34)) !important;
+  color: var(--wl-ink) !important;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.06), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9);
+}
+.ws-liquid .ant-input-affix-wrapper:hover,
+.ws-liquid .ant-input:hover {
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+.ws-liquid .ant-input-affix-wrapper-focused,
+.ws-liquid .ant-input:focus {
+  border-color: rgba(47, 118, 246, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(47, 118, 246, 0.12), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9) !important;
+}
+.ws-liquid .ant-input::placeholder { color: #94a3b8; }
+
+/* ---- 表格：外层 .org-table-card 是唯一玻璃层，内层容器全部透明，杜绝双层圆角/白边 ---- */
+.ws-liquid .ws-matrix-wrap,
+.ws-liquid .xl-table .ant-table-container,
+.ws-liquid .ws-doc-table-wrap {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ws-liquid .ws-matrix-wrap {
+  padding: 0;
+  overflow-x: auto;
+}
+
+/* 剥离 AntD 表格与原生 table 的白底，让外层玻璃卡透出 */
+.ws-liquid .ant-table,
+.ws-liquid .ant-table-content,
+.ws-liquid .ant-table-body,
+.ws-liquid .ant-table-tbody,
+.ws-liquid .ws-matrix {
+  background: transparent !important;
+}
+.ws-liquid .ant-table-container { border-radius: 0; overflow: hidden; }
+
+/* 表头：通透浅蓝玻璃 */
+.ws-liquid .ant-table-thead > tr > th,
+.ws-liquid .ws-matrix thead th,
+.ws-liquid .ws-doc-table th,
+.ws-liquid .ws-kv-k {
+  background: rgba(219, 238, 255, 0.5) !important;
+  color: #1e3a8a !important;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(47, 118, 246, 0.18) !important;
+}
+.ws-liquid .ant-table-thead > tr > th::before { display: none !important; }
+
+/* 单元格：透明 + 玻璃斑马纹 + 蓝色 hover */
+.ws-liquid .ant-table-tbody > tr > td,
+.ws-liquid .ws-matrix td,
+.ws-liquid .ws-doc-table td {
+  background: transparent !important;
+  border-color: rgba(47, 118, 246, 0.1) !important;
+  color: var(--wl-body) !important;
+}
+.ws-liquid .ant-table-tbody > tr:nth-child(even) > td,
+.ws-liquid .ws-doc-table tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+.ws-liquid .ant-table-tbody > tr:hover > td,
+.ws-liquid .ws-matrix tbody tr:hover td {
+  background: rgba(219, 238, 255, 0.5) !important;
+  color: var(--wl-ink) !important;
+}
+.ws-liquid .ws-matrix th,
+.ws-liquid .ws-matrix td { border-color: rgba(47, 118, 246, 0.12) !important; }
+.ws-liquid .ws-matrix-module {
+  background: rgba(219, 238, 255, 0.38) !important;
+  color: var(--wl-ink) !important;
+}
+
+/* 窄屏顶栏：隐藏面包屑文本避免与用户信息重叠，保留折叠按钮 */
+@media (max-width: 640px) {
+  .ws-liquid .header-inner { padding: 0 16px; }
+  .ws-liquid .header-breadcrumb { left: 84px !important; }
+  .ws-liquid .header-breadcrumb .ant-breadcrumb { display: none; }
+  .ws-liquid .scaf-user-trigger { padding: 2px 4px; }
+  .ws-liquid .scaf-user-name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-liquid .home-orb { display: none; }
+}
