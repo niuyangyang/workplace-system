@@ -1,0 +1,545 @@
+/* 标准简历风格 · 自上而下、按公司分组展示项目（液态玻璃精装质感） */
+.rs-page {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(155deg, #f4f8ff 0%, #eaf3ff 52%, #f1f6ff 100%);
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  padding-bottom: 72px;
+  scroll-behavior: smooth;
+}
+
+/* 柔和底层光晕 + 星点 */
+.rs-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rs-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  opacity: 0.5;
+}
+.rs-orb-1 {
+  width: 560px;
+  height: 560px;
+  left: -10%;
+  top: -8%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.36), transparent 72%);
+}
+.rs-orb-2 {
+  width: 600px;
+  height: 600px;
+  right: -12%;
+  bottom: -14%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.3), transparent 72%);
+}
+.rs-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* 吸顶极简导航条 */
+.rs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 250, 255, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid rgba(47, 118, 246, 0.12);
+}
+.rs-topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 11px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #03053b;
+}
+.rs-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+.rs-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.rs-nav a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.rs-nav a:hover {
+  color: #2f76f6;
+}
+.rs-top-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(47, 118, 246, 0.25);
+  transition: transform 0.15s ease;
+}
+.rs-top-cta:hover {
+  transform: translateY(-1px);
+}
+
+/* 居中简历主纸张 */
+.rs-sheet {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding: 40px 46px 48px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(244, 249, 255, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  box-shadow:
+    0 20px 54px rgba(30, 64, 175, 0.08),
+    0 2px 10px rgba(15, 23, 42, 0.04),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+}
+
+/* 轻柔渐入动画 */
+.rs-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rs-reveal.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 简历头部 */
+.rs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(47, 118, 246, 0.14);
+}
+.rs-header-main {
+  flex: 1 1 auto;
+}
+.rs-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rs-name-row h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  color: #03053b;
+  letter-spacing: 2px;
+}
+.rs-intent-tag {
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(47, 118, 246, 0.1);
+  color: #2f76f6;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.rs-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+  max-width: 560px;
+}
+.rs-info-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.rs-info-cell label {
+  color: #64748b;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.rs-info-cell span {
+  color: #0f172a;
+  font-weight: 500;
+}
+.rs-copy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  margin-left: -8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.rs-copy-link .anticon {
+  color: #2f76f6;
+  font-size: 13px;
+}
+.rs-copy-link:hover {
+  background: rgba(47, 118, 246, 0.08);
+  color: #2f76f6;
+}
+.rs-avatar-badge {
+  width: 84px;
+  height: 98px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #5b9dff, #2f76f6);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 12px 28px rgba(47, 118, 246, 0.28);
+}
+.rs-avatar-badge span {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+.rs-avatar-badge em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 简历大标题（标准简历左蓝竖条 + 底分割线） */
+.rs-section {
+  margin-top: 28px;
+  scroll-margin-top: 76px;
+}
+.rs-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border-left: 4px solid #2f76f6;
+  background: linear-gradient(90deg, rgba(47, 118, 246, 0.09) 0%, rgba(47, 118, 246, 0.01) 100%);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #03053b;
+}
+.rs-sec-title .anticon {
+  color: #2f76f6;
+  font-size: 15px;
+}
+
+/* 教育背景 */
+.rs-edu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(47, 118, 246, 0.1);
+  font-size: 14.5px;
+}
+.rs-edu-time {
+  font-weight: 700;
+  color: #2f76f6;
+}
+.rs-edu-school {
+  font-size: 15px;
+  color: #03053b;
+}
+.rs-edu-major {
+  font-weight: 600;
+  color: #334155;
+}
+
+/* 技能特长 */
+.rs-skill-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rs-skill-list li {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #334155;
+}
+.rs-skill-list li::marker {
+  color: #2f76f6;
+  font-weight: 700;
+}
+.rs-skill-list b {
+  color: #03053b;
+}
+
+/* 工作经验：按公司分组，最近在上 */
+.rs-company-list {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.rs-company-block {
+  border-radius: 16px;
+  border: 1px solid rgba(47, 118, 246, 0.14);
+  background: rgba(255, 255, 255, 0.74);
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(47, 118, 246, 0.05);
+}
+.rs-company-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 20px;
+  background: linear-gradient(90deg, rgba(219, 238, 255, 0.65), rgba(240, 247, 255, 0.45));
+  border-bottom: 1px solid rgba(47, 118, 246, 0.14);
+}
+.rs-company-period {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2f76f6;
+  white-space: nowrap;
+}
+.rs-company-name {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #03053b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rs-latest-badge {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.rs-company-role {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 118, 246, 0.18);
+}
+
+/* 公司下的项目列表 */
+.rs-project-stack {
+  display: flex;
+  flex-direction: column;
+}
+.rs-project-item {
+  padding: 18px 22px 20px;
+}
+.rs-project-item + .rs-project-item {
+  border-top: 1px dashed rgba(47, 118, 246, 0.2);
+}
+.rs-proj-meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 7px;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.rs-proj-label {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: #03053b;
+}
+.rs-proj-name {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+.rs-proj-val {
+  color: #334155;
+}
+.rs-proj-subhead {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #03053b;
+}
+.rs-duty-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rs-duty-list li {
+  font-size: 13.8px;
+  line-height: 1.8;
+  color: #334155;
+}
+.rs-duty-list li::marker {
+  color: #2f76f6;
+}
+.rs-duty-list b {
+  color: #03053b;
+}
+
+/* 荣誉证书 */
+.rs-honor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rs-honor-pills span {
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(47, 118, 246, 0.16);
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* 自我评价 */
+.rs-eval-text {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(47, 118, 246, 0.1);
+  font-size: 14px;
+  line-height: 1.85;
+  color: #334155;
+}
+
+/* 作品展示 */
+.rs-demo-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(219, 238, 255, 0.52), rgba(255, 255, 255, 0.85));
+  border: 1px solid rgba(47, 118, 246, 0.2);
+}
+.rs-demo-info h3 {
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #03053b;
+}
+.rs-demo-url {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f76f6;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+.rs-demo-url:hover {
+  text-decoration: underline;
+}
+.rs-demo-info p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #475569;
+}
+.rs-demo-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #5b9dff, #2f76f6);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(47, 118, 246, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.rs-demo-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(47, 118, 246, 0.36);
+}
+
+@media (max-width: 760px) {
+  .rs-nav {
+    display: none;
+  }
+  .rs-sheet {
+    margin: 16px 12px 0;
+    padding: 24px 18px 32px;
+  }
+  .rs-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .rs-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .rs-demo-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

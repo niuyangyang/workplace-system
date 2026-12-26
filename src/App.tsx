@@ -20,6 +20,7 @@ import FloorPlan from './pages/FloorPlan'
 import SmartQA from './pages/SmartQA'
 import WorkSummary from './pages/WorkSummary'
 import Workflow from './pages/Workflow'
+import SplashPromoFilm from './components/SplashPromoFilm'
 
 /* 重依赖页面按需加载：docs(wangEditor) / bigscreen(echarts) / building(three)
    / org & system(echarts) / intro(mermaid)。
@@ -82,6 +83,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Splash />} />
+        <Route path="/about" element={<SplashPromoFilm />} />
         <Route path="/home" element={<Home />} />
         {/* 工作流程汇总：需求分析 / 原型设计 / 开发排期 / 测试部署 / 上线运维 */}
         <Route path="/workflow" element={<Workflow />} />

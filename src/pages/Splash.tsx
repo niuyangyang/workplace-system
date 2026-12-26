@@ -13,6 +13,8 @@ import {
   DatabaseOutlined,
   MessageOutlined,
   ReadOutlined,
+  IdcardOutlined,
+  ExportOutlined,
 } from '@ant-design/icons'
 import { withBase } from '../base'
 import './splash.css'
@@ -415,7 +417,18 @@ export default function Splash() {
             </div>
             <div className="kd-hero-actions">
               <button type="button" className="kd-btn-gradient" onClick={enter}>免费体验 <ArrowRightOutlined /></button>
-              <a href="#core" className="kd-hero-link kd-glass" onMouseMove={onGlassMove}>了解产品 <ArrowRightOutlined /></a>
+              <a
+                href={withBase('/about')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kd-hero-link kd-hero-resume kd-glass"
+                onMouseMove={onGlassMove}
+              >
+                <i className="kd-resume-dot" aria-hidden="true" />
+                <IdcardOutlined />
+                <span>查看个人简历</span>
+                <ExportOutlined className="kd-resume-ext" />
+              </a>
             </div>
           </div>
         </div>

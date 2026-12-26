@@ -1458,3 +1458,95 @@
   .kd-topline { transition: none; }
   .kd-orb { animation: none; }
 }
+
+/* 宣传片播完后，/ 欢迎页优雅渐入展示 */
+.splash.is-behind-promo {
+  opacity: 0;
+  transform: translateY(18px) scale(0.992);
+}
+.splash.is-promo-revealed {
+  animation: splashRevealIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+button.kd-hero-link {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 首页「查看个人简历」醒目玻璃入口按钮 */
+.kd-hero-resume {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(47, 118, 246, 0.45) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(219, 238, 255, 0.68)) !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 10px 26px rgba(47, 118, 246, 0.2),
+    0 0 0 3px rgba(47, 118, 246, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.98) !important;
+  animation: kdResumeGlow 3.2s ease-in-out infinite;
+}
+.kd-hero-resume::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.72) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: kdResumeSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.kd-hero-resume:hover {
+  border-color: #2f76f6 !important;
+  background: linear-gradient(135deg, #ffffff, rgba(219, 238, 255, 0.9)) !important;
+  color: #1e40af !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(47, 118, 246, 0.3),
+    0 0 0 4px rgba(47, 118, 246, 0.14) !important;
+}
+.kd-resume-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2f76f6;
+  box-shadow: 0 0 10px rgba(47, 118, 246, 0.85);
+  flex-shrink: 0;
+  animation: kdDotPulse 1.8s ease-in-out infinite;
+}
+.kd-resume-ext {
+  font-size: 12px;
+  opacity: 0.78;
+}
+@keyframes kdResumeGlow {
+  0%, 100% {
+    box-shadow:
+      0 10px 26px rgba(47, 118, 246, 0.18),
+      0 0 0 3px rgba(47, 118, 246, 0.08),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  }
+  50% {
+    box-shadow:
+      0 12px 30px rgba(47, 118, 246, 0.3),
+      0 0 0 5px rgba(47, 118, 246, 0.16),
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+  }
+}
+@keyframes kdResumeSweep {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+@keyframes kdDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.75); opacity: 0.45; }
+}
+@keyframes splashRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
